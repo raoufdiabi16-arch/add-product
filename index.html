@@ -3922,6 +3922,180 @@ section[data-type=newproduct] .np-top{background:color-mix(in srgb,var(--bg) 92%
 .ped-d{flex:none;padding:12px 16px calc(var(--bot) + 14px)}
 .ped-ok{width:100%;height:54px;min-height:0;border-radius:27px;background:#fff;color:#000;font-size:17px;font-weight:700}
 
+/* ---- editor: scroll-to-select strip, cover pill; gallery styles ---- */
+.ped-cvw{flex:none;display:flex;justify-content:center;height:46px;align-items:center}
+.ped-cv{height:36px;min-height:0;padding:0 16px 0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.ped-cv svg{width:17px;height:17px}
+.ped-cv.on{background:#fff;color:#000;pointer-events:none}
+.ped-s{scroll-snap-type:x proximity;padding:0 calc(50% - 28px);gap:12px;height:96px}
+.ped-th,.ped-th.on{width:56px;height:70px;scroll-snap-align:center;transform:scale(.92);transition:transform .22s cubic-bezier(.32,.72,0,1),opacity .2s,box-shadow .2s}
+.ped-th.on{transform:scale(1.16);opacity:1}
+.ped-th.add{scroll-snap-align:none;transform:none}
+.gcount{position:absolute;right:14px;bottom:14px;padding:6px 12px;border-radius:14px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;color:#fff;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.gbars{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:5px}.gbars i{flex:1;height:3.5px;border-radius:2px;background:rgba(255,255,255,.5);transition:background .25s}.gbars i.on{background:#fff}
+.gths{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}.gths::-webkit-scrollbar{display:none}
+.gth{flex:none;width:56px;height:56px;min-height:0;min-width:0;border-radius:13px;overflow:hidden;opacity:.6;transition:opacity .2s,box-shadow .2s}.gth img{width:100%;height:100%;object-fit:cover;display:block}.gth.on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.gs-pv{width:62px!important;height:46px!important;border-radius:11px!important;color:var(--ink)}.gs-pv svg{width:60px!important;height:44px!important}
+.ps-r.gs>svg{width:20px;height:20px;color:var(--ink)}
+.ph-b.ed{right:10px}
+
+/* ---- Niche page, profile layout: round avatar over the cover, actions at the right, name, handle, grey labels ---- */
+.nv-main{margin-top:0;text-align:left}
+.nv-main .nv-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 10px}
+.nv-main .nv-hd .nv-av{flex:none;width:92px;height:92px;margin:-46px 0 0;border-radius:50%;border:4px solid var(--bg);position:relative;z-index:3;box-shadow:none}
+.nv-main .nv-hd .nv-av img,.nv-main .nv-hd .nv-av svg,.nv-main .nv-hd .nv-av .nv-anon{border-radius:50%}
+.nv-main .nv-hd .nv-act{flex:none;display:flex;align-items:center;gap:8px;margin:12px 0 0;width:auto}
+.nv-main .nv-act .nv-fol,.nv-main .nv-act.on .nv-fol{flex:none;width:auto;min-width:0;height:42px;padding:0 24px;border-radius:21px;font-size:15px;margin:0}
+.nv-main .nv-act .nv-ib{flex:none;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 28%,transparent);font-size:0}
+.nv-main .nv-ib svg{width:19px;height:19px}
+.nv-main .nv-id{padding:0;margin:0 0 12px}
+.nv-main .nv-id h1{justify-content:flex-start;margin:0 0 2px;font-size:26px;line-height:1.15;letter-spacing:-.6px}
+.nv-main .nv-own{font-size:15px;font-weight:500;color:var(--ink2);padding:0}.nv-main .nv-own svg{display:none}
+.nv-bio .nv-d{margin:0 0 12px}
+.nv-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;font-size:15px}
+.nv-meta span{color:var(--ink2);text-transform:capitalize}.nv-meta span::before,.nv-meta span::after{content:none!important}
+.nv-meta bdi{color:var(--ink);font-weight:750;margin-right:5px}
+
+/* ---- Niche: soft top bar (text Back with a thin line, share + basket) ---- */
+.nv-soft{align-items:flex-start;padding:calc(var(--top) + 6px) 14px 0 18px;color:#fff;transition:color .25s}
+.nv-soft::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 96px);z-index:-1;background:linear-gradient(rgba(10,10,14,.38),rgba(10,10,14,.16) 55%,rgba(10,10,14,0));pointer-events:none;transition:opacity .25s}
+.nv-soft.nvs{color:var(--ink)}.nv-soft.nvs::before{opacity:0}
+.nv-back{min-height:0;min-width:0;height:44px;padding:0;display:inline-flex;align-items:center;color:inherit;font-size:16.5px;font-weight:650;letter-spacing:-.2px;text-shadow:0 1px 8px rgba(0,0,0,.28)}
+.nv-back span{display:inline-block;padding:3px 0 2px;border-bottom:1.5px solid currentColor}
+.nv-soft.nvs .nv-back{text-shadow:none}
+.nv-tr{display:flex;align-items:center;gap:2px}
+.nv-ti{position:relative;min-height:0;min-width:0;width:44px;height:44px;display:grid;place-items:center;color:inherit;filter:drop-shadow(0 1px 6px rgba(0,0,0,.28))}
+.nv-soft.nvs .nv-ti{filter:none}
+.nv-ti svg{width:23px;height:23px}
+.nv-cbd{position:absolute;top:5px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;font-style:normal;font-size:10.5px;font-weight:750;line-height:17px;text-align:center;color:#fff;background:#E5484D;filter:none}.nv-cbd[hidden]{display:none}
+/* ---- Add to cart chip on product cards ---- */
+.pc .p{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 6px}
+.qadd{flex:none;min-height:0;min-width:0;height:24px;padding:0 7px 0 8px;border-radius:12px;display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:650;letter-spacing:-.1px;white-space:nowrap;color:#000;background:#fff;box-shadow:inset 0 0 0 1.4px #000;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
+.qadd svg{width:12px;height:12px}.qadd .q-c{display:none}
+.qadd:active{transform:scale(.94)}
+.qadd.ok{color:#fff;background:#1E9E57;box-shadow:inset 0 0 0 1.4px #1E9E57}.qadd.ok .q-p{display:none}.qadd.ok .q-c{display:block}
+[data-theme=dark] .qadd{color:#fff;background:#000;box-shadow:inset 0 0 0 1.4px #fff}
+[data-theme=dark] .qadd.ok{color:#fff;background:#1E9E57;box-shadow:inset 0 0 0 1.4px #1E9E57}
+
+/* ---- v2: solid top bar (white / black by theme), back with arrow, cart chip under a stronger price ---- */
+.nv-soft{color:#000;background:#fff;padding:calc(var(--top) + 4px) 12px 4px 14px;align-items:center;box-shadow:0 1px 0 var(--line)}
+[data-theme=dark] .nv-soft{color:#fff;background:#000}
+.nv-soft::before{display:none}
+.nv-soft .nv-back{gap:2px;text-shadow:none;margin-inline-start:-4px}.nv-back svg{width:24px;height:24px;flex:none}
+.nv-soft .nv-ti{filter:none}
+.nv-ttl{position:absolute;left:84px;right:96px;bottom:4px;height:44px;line-height:44px;text-align:center;font-size:16.5px;font-weight:750;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .25s;pointer-events:none}
+.nv-soft.nvs .nv-ttl{opacity:1}
+.nv-bar,.nv-bar.on{opacity:0!important;pointer-events:none}
+.nv-main .nv-hd{margin-top:0}
+.pc .p.pq{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.pc .p.pq>span{font-size:15.5px;font-weight:750;letter-spacing:-.2px;color:var(--ink)}
+.pq .qadd{height:23px;padding:0 7px 0 8px;font-size:11px;font-weight:600;color:color-mix(in srgb,var(--ink) 52%,transparent);background:transparent;box-shadow:inset 0 0 0 1.2px color-mix(in srgb,var(--ink) 26%,transparent)}
+[data-theme=dark] .pq .qadd{color:color-mix(in srgb,var(--ink) 58%,transparent);background:transparent;box-shadow:inset 0 0 0 1.2px color-mix(in srgb,var(--ink) 28%,transparent)}
+.pq .qadd.ok,[data-theme=dark] .pq .qadd.ok{color:#fff;background:#1E9E57;box-shadow:inset 0 0 0 1.2px #1E9E57}
+
+/* ---- Niche page: calmer rhythm (fewer weights, smaller cover, even spacing) ---- */
+.nv .nv-cover{height:196px}
+.nv .nv-fade{height:70px}
+.nv-soft{box-shadow:none}
+.nv-main{padding-left:20px;padding-right:20px}
+.nv-main .nv-hd .nv-av{width:80px;height:80px;margin-top:-40px;border-width:3px}
+.nv-main .nv-hd .nv-act{margin-top:12px}
+.nv-main .nv-act .nv-fol{height:40px;padding:0 22px;font-size:14.5px;font-weight:650}
+.nv-main .nv-act .nv-ib{width:40px;height:40px}
+.nv-main .nv-id{margin:0 0 10px}
+.nv-main .nv-id h1{font-size:23px;font-weight:750;letter-spacing:-.5px;margin-bottom:1px}
+.nv-main .nv-vf{width:20px;height:20px}
+.nv-main .nv-own{font-size:14px;font-weight:450}
+.nv-bio{margin:0}
+.nv-bio .nv-d{font-size:14.5px;line-height:1.5;margin:0 0 14px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.nv-meta{gap:4px 18px;font-size:14px}
+.nv-meta bdi{font-weight:700;margin-right:4px}
+.nv-tabs{margin:22px -20px 18px;padding:0}
+.nv-tabs button{height:42px}.nv-tabs button svg{width:21px;height:21px}
+.nv-tabs button[aria-selected=true]::after{left:30%;right:30%;height:2px;background:var(--ink)}
+.nv-pp .grid{gap:24px 14px}
+.nv-pp .pc{gap:3px}
+.nv-pp .pc .img{margin-bottom:6px}
+.nv-pp .pc .t{font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.nv-pp .pc .p.pq>span{font-size:15px;font-weight:700}
+.nv-pp .pq .qadd{margin-top:1px}
+
+/* ---- Niche: transparent top bar that turns solid on scroll; profile-style tabs ---- */
+.nv-soft{color:#fff;background:transparent;transition:color .25s,background .25s}
+.nv-soft::before{display:block;content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 96px);z-index:-1;background:linear-gradient(rgba(10,10,14,.42),rgba(10,10,14,.16) 55%,rgba(10,10,14,0));pointer-events:none;transition:opacity .25s}
+.nv-soft .nv-back,.nv-soft .nv-ti{text-shadow:0 1px 8px rgba(0,0,0,.3)}.nv-soft .nv-ti{filter:drop-shadow(0 1px 6px rgba(0,0,0,.3))}
+.nv-soft.nvs{color:#000;background:#fff}.nv-soft.nvs::before{opacity:0}
+[data-theme=dark] .nv-soft.nvs{color:#fff;background:#000}
+.nv-soft.nvs .nv-back,.nv-soft.nvs .nv-ti{text-shadow:none;filter:none}
+.nv-soft.nvs{box-shadow:0 1px 0 var(--line)}
+.nv-tabs{justify-content:center;border-bottom:0;margin:20px 0 16px}
+.nv-tabs button{flex:none;width:86px}
+.nv-tabs button[aria-selected=true]::after{left:21px;right:21px}
+
+/* ---- Niche: no top bar, only a floating arrow and basket; share + message are plain icons beside Follow ---- */
+.nv-soft,.nv-soft.nvs,[data-theme=dark] .nv-soft.nvs{background:none;box-shadow:none}
+.nv-soft::before{display:none}
+.nv-soft .nv-ttl,.nv-back span{display:none}
+.nv-soft .nv-back{width:44px;margin-inline-start:-6px;justify-content:center}.nv-back svg{width:27px;height:27px}
+.nv-soft{color:#fff}.nv-soft.nvs{color:var(--ink)}[data-theme=dark] .nv-soft.nvs{color:#fff}
+.nv-soft .nv-back,.nv-soft .nv-ti{filter:drop-shadow(0 1px 5px rgba(0,0,0,.35));text-shadow:none}
+.nv-soft.nvs .nv-back,.nv-soft.nvs .nv-ti{filter:none}
+.nv-main .nv-act .nv-ib{width:40px;height:40px;background:none;box-shadow:none;border-radius:50%}
+.nv-main .nv-act .nv-ib svg{width:23px;height:23px}
+.nv-main .nv-hd .nv-act{gap:2px}.nv-main .nv-act .nv-fol{margin-left:6px}
+
+.nv-soft,.nv-soft.nvs,[data-theme=dark] .nv-soft.nvs{color:#fff;mix-blend-mode:difference}
+.nv-soft .nv-back,.nv-soft .nv-ti,.nv-soft.nvs .nv-back,.nv-soft.nvs .nv-ti{filter:none}
+.nv-soft .nv-cbd{mix-blend-mode:normal}
+
+.nv-soft .nv-cbd{background:#fff;color:#000;top:7px;right:5px;min-width:15px;height:15px;line-height:15px;font-size:10px}
+
+/* ---- Niche: quiet top row on the page colour (back at the left; message, share, cart at the right) ---- */
+.nv-soft,.nv-soft.nvs,[data-theme=dark] .nv-soft.nvs{mix-blend-mode:normal;background:var(--bg);color:var(--ink);box-shadow:none;padding:calc(var(--top) + 2px) 8px 2px 8px;align-items:center}
+.nv-soft::before{display:none}
+.nv-soft .nv-back,.nv-soft .nv-ti{filter:none;text-shadow:none}
+.nv-soft .nv-back{margin-inline-start:0}.nv-back svg{width:28px;height:28px}
+.nv-tr{gap:0}.nv-ti{width:42px}.nv-ti svg{width:24px;height:24px}
+.nv-soft .nv-cbd{background:#E5484D;color:#fff;top:5px;right:2px;min-width:16px;height:16px;line-height:16px;font-size:10px}
+.nv .nv-cover{margin-top:calc(var(--top) + 48px);height:176px}
+.nv-main .nv-hd .nv-act{margin-top:12px}
+.nv-tabs button[aria-selected=true]::after{left:30px;right:30px}
+.nv-pp .grid{padding:0 8px;gap:22px 14px}
+.nv-pp .pc .p.pq{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:6px;margin-top:1px}
+.nv-pp .pc .p.pq>span{font-size:14.5px}
+.pq .qadd{height:22px;padding:0 6px 0 7px;font-size:10.5px;gap:2px}.pq .qadd svg{width:11px;height:11px}
+.nv-pp .pc .t{font-size:14px}
+
+/* ---- Niche: fixed top row, shorter tab line, smaller cover, ringed avatar, 2-up videos; reels without search ---- */
+.nv .nv-cover{height:136px}
+.nv-main .nv-hd .nv-av{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 24%,transparent)}
+.nv-tabs button[aria-selected=true]::after{left:50%!important;right:auto!important;width:22px;margin-left:-11px}
+.nv-vg{grid-template-columns:1fr 1fr;gap:14px 12px}
+.nv-v{aspect-ratio:9/13;border-radius:18px}
+.nv-v .vt{font-size:13.5px;left:12px;right:12px;bottom:12px}
+.nv-v .pl{width:30px;height:30px;top:10px;right:10px}
+#rlScroll [data-vxsearch],.rl [data-vxsearch]{display:none!important}
+
+/* ---- Niche cart sheet + tabs + pane slide ---- */
+.nv-tabs button{width:64px}.nv-tabs button[aria-selected=true]::after{margin-left:-11px}
+.nv-pp.in-l,.nv-pv.in-l{animation:nvL .38s cubic-bezier(.32,.72,0,1)}.nv-pp.in-r,.nv-pv.in-r{animation:nvR .38s cubic-bezier(.32,.72,0,1)}
+@keyframes nvR{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}@keyframes nvL{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:none}}
+#cartSheet .cs-hd{padding:14px 20px 10px}
+#cartSheet .cs-hd h2{display:flex;align-items:center;gap:12px;font-size:21px}
+#cartSheet .cs-bk{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}.cs-bk svg{width:23px;height:23px}
+#cartSheet .cs-tt{display:flex;flex-direction:column;line-height:1.15}#cartSheet .cs-tt small{margin-top:3px;font-size:13px;font-weight:500;color:var(--ink2);letter-spacing:0}
+#cartSheet .cs-hd h2>em{margin-left:2px;font-style:normal;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:10px;color:var(--ink2);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#cartSheet .cs-item{padding:12px 0;gap:14px;border-bottom:0}
+#cartSheet .cs-th{width:64px;height:64px;border-radius:18px}
+#cartSheet .cs-tx b{font-size:15.5px;font-weight:650}
+#cartSheet .cs-tx span{color:var(--ink);font-weight:700;font-size:14.5px}
+#cartSheet .cs-ft{padding-top:10px;border-top:1px solid var(--line);margin:4px 16px 0;padding-left:0;padding-right:0}
+#cartSheet .cs-tot b{color:var(--ink)}
+#cartSheet .cs-cta{background:var(--ink);color:var(--bg);box-shadow:none;height:52px}
+#cartSheet .cs-empty .ce-ic{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+
+#cartSheet .cs-ft[hidden]{display:none}
+#cartSheet .cs-browse{background:var(--ink);color:var(--bg);box-shadow:none}
+
 /* ---- Market niche card: cover, small overlapping avatar, name and Follow underneath ---- */
 .car.nk-car{align-items:flex-start}
 .niche.nk{width:min(292px,80%);height:auto;overflow:visible;border-radius:0;background:none;box-shadow:none}
@@ -4474,9 +4648,16 @@ function npPanel(el,kind){
     if(b.dataset.pw){S.np.city=WILAYAS[+b.dataset.pw];$('#np-city',el).innerHTML=`<b>${esc(S.np.city)}</b>`+chev;npUpdate();exit()}};
   q.addEventListener('input',e=>{e.stopPropagation();draw(1)});
   main.hidden=true;pan.hidden=false;bar.hidden=true;sc.classList.add('pnl');sc.scrollTo(0,0);draw(1)}
+const NP_GAL=[['thumbs','Big photo + thumbnails','Small photos under the main one'],['dots','Dots','Swipe, with dots that follow you'],['count','Counter','A small 1 / 6 in the corner'],['bars','Story bars','Thin bars at the bottom, like stories']];
+const galLabel=v=>(NP_GAL.find(x=>x[0]===v)||NP_GAL[1])[1];
+const GAL_PV={
+ thumbs:'<rect x="4" y="3" width="52" height="26" rx="4" fill="currentColor" opacity=".55"/><rect x="4" y="33" width="11" height="9" rx="2.5" fill="currentColor" opacity=".35"/><rect x="18" y="33" width="11" height="9" rx="2.5" fill="currentColor" opacity=".35"/><rect x="32" y="33" width="11" height="9" rx="2.5" fill="currentColor" opacity=".35"/><rect x="46" y="33" width="10" height="9" rx="2.5" fill="currentColor" opacity=".35"/>',
+ dots:'<rect x="4" y="3" width="52" height="36" rx="4" fill="currentColor" opacity=".45"/><rect x="21" y="32" width="10" height="4" rx="2" fill="#fff"/><circle cx="36" cy="34" r="2" fill="#fff" opacity=".7"/><circle cx="42" cy="34" r="2" fill="#fff" opacity=".7"/>',
+ count:'<rect x="4" y="3" width="52" height="36" rx="4" fill="currentColor" opacity=".45"/><rect x="38" y="29" width="15" height="8" rx="4" fill="#000" opacity=".6"/><text x="45.5" y="35" font-size="5.5" font-weight="700" text-anchor="middle" fill="#fff">1/6</text>',
+ bars:'<rect x="4" y="3" width="52" height="36" rx="4" fill="currentColor" opacity=".45"/><rect x="9" y="33" width="12" height="2.5" rx="1.2" fill="#fff"/><rect x="24" y="33" width="12" height="2.5" rx="1.2" fill="#fff" opacity=".5"/><rect x="39" y="33" width="12" height="2.5" rx="1.2" fill="#fff" opacity=".5"/>'};
 const NP_COND=[['new','New'],['like','Like new'],['great','Very good'],['good','Good'],['fair','Acceptable'],['parts','For parts']];
 const condLabel=v=>(NP_COND.find(x=>x[0]===v)||[0,''])[1];
-const npBlank=()=>({name:'',cat:'',sub:'',brand:'',nobrand:false,cond:'',city:'',commune:'',price:'',cmp:'',neg:'fixed',cost:'',qty:1,hasVars:false,vars:[],sku:'',min:'',max:'',weight:'',l:'',w:'',h:'',short:'',desc:'',box:'',tags:[],orig:false,niche:'',colors:[],photos:[]});
+const npBlank=()=>({name:'',cat:'',sub:'',brand:'',nobrand:false,cond:'',city:'',commune:'',price:'',cmp:'',neg:'fixed',cost:'',qty:1,hasVars:false,vars:[],sku:'',min:'',max:'',weight:'',l:'',w:'',h:'',short:'',desc:'',box:'',tags:[],orig:false,niche:'',colors:[],gal:'dots',photos:[]});
 S.np=npBlank();S.npTry=false;
 const num=v=>parseFloat(String(v).replace(',','.'))||0;
 function npMissing(){const n=S.np;return[
@@ -4506,6 +4687,7 @@ function newProdView(){
   const stages={
     1:()=>`<div class="np-fr" id="npFr"><div class="np-view" id="npMain">
         <div id="npSecPh"><div id="npPh"></div><p class="np-e" id="e-photos"></p></div>
+        <div class="np-f" id="f-gal"><label class="np-l"><span>Photo display</span></label><button type="button" class="np-in cat-f" id="np-gal" data-np="galstyle"><b>${galLabel(n.gal)}</b>${catIco('<path d="m9 6 6 6-6 6"/>')}</button></div>
         <input type="file" id="npCam" accept="image/jpeg,image/png" capture="environment" hidden><input type="file" id="npGal" accept="image/jpeg,image/png" multiple hidden>
         ${fld('name','Name',inp('name','Product name','maxlength="80" dir="auto" autocomplete="off"'))}
         <div class="np-f" id="f-desc"><label class="np-l" for="np-desc"><span>Description</span></label><div class="np-dw" id="npDw"><textarea class="np-in" id="np-desc" data-f="desc" rows="1" maxlength="1000" dir="auto" placeholder="Optional">${esc(n.desc)}</textarea><button type="button" class="np-dok" data-np="descok">Done</button></div></div>
@@ -4524,7 +4706,7 @@ function newProdView(){
       return `<div class="np-fr rv"><div class="rv-ph">${m0?`<img src="${m0.url}" alt="">`:''}</div>
         ${n.photos.length>1?`<div class="rv-th">${n.photos.slice(1).map(x=>`<img src="${x.url}" alt="">`).join('')}</div>`:''}
         <h2 class="rv-n" dir="auto">${esc(n.name)}</h2><div class="rv-p">${p?money(p):'—'}</div>
-        <div class="rv-l">${r('Category',esc(n.sub)+(n.cat?` <small>${esc(n.cat)}</small>`:''))}${r('Condition',condLabel(n.cond))}${r('Wilaya',esc(n.city))}${r('Weight',num(n.weight)+' kg')}${r('Delivery fee',ch?'About '+money(NP_FEE(ch)):'')}${r('Niche',nich?esc(nich.name||'My new niche'):'')}</div>
+        <div class="rv-l">${r('Category',esc(n.sub)+(n.cat?` <small>${esc(n.cat)}</small>`:''))}${r('Condition',condLabel(n.cond))}${r('Wilaya',esc(n.city))}${r('Weight',num(n.weight)+' kg')}${r('Delivery fee',ch?'About '+money(NP_FEE(ch)):'')}${r('Niche',nich?esc(nich.name||'My new niche'):'')}${r('Photo display',galLabel(n.gal))}</div>
         ${n.desc.trim()?`<div class="rv-b"><span>Description</span><p dir="auto">${esc(n.desc.trim())}</p></div>`:''}
         ${cols.length?`<div class="rv-b"><span>Colors</span>${cols.map(c=>`<div class="rv-c">${c.photo?`<img src="${c.photo.url}" alt="">`:'<i></i>'}<b>${esc(c.name||'Color')}</b><em>${num(c.price)?money(num(c.price)):money(p)}</em></div>`).join('')}</div>`:''}
         ${n.tags.length?`<div class="rv-b"><span>Tags</span><div class="np-tags">${n.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
@@ -4556,8 +4738,8 @@ function npGo(step,back){
 function npPrev(){if(S.npStep===1||!S.npHist.length){pop();return}npGo(S.npHist.pop(),true)}
 function npPhotos(){const n=S.np,g=$('#npPh');if(!g)return;
   const m=n.photos[0],act=NP_CAMERA_ONLY?'cam':'gal';
-  g.innerHTML=`<div class="ph-main${m?'':' empty'}">${m?`<img src="${m.url}" alt="Main photo" data-np="open" data-i="0"><button type="button" class="ph-b ed" data-np="edph" data-i="0" aria-label="Edit photo">${ic('pen','sm')}</button><button type="button" class="ph-b rm" data-np="rmph" data-i="0" aria-label="Remove photo">${ic('x','sm')}</button>${m.low?'<span class="np-low">Low quality</span>':''}`:`<button type="button" class="ph-em" data-np="${act}" aria-label="Add photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg><span>Add photos</span></button>`}</div>`
-   +(m?`<div class="ph-row">${n.photos.map((p,i)=>`<button type="button" class="ph-t${i?'':' on'}" data-np="main" data-i="${i}" aria-label="Photo ${i+1}"><img src="${p.url}" alt=""></button>`).join('')}${n.photos.length<8?`<button type="button" class="ph-t add" data-np="${act}" aria-label="Add photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg></button>`:''}</div>`:'')}
+  g.innerHTML=`<div class="ph-main${m?'':' empty'}">${m?`<img src="${m.url}" alt="Main photo" data-np="open" data-i="0"><button type="button" class="ph-b ed" data-np="open" data-i="0" aria-label="Edit photos">${ic('pen','sm')}</button>${m.low?'<span class="np-low">Low quality</span>':''}`:`<button type="button" class="ph-em" data-np="${act}" aria-label="Add photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg><span>Add photos</span></button>`}</div>`
+   +(m?`<div class="ph-row">${n.photos.map((p,i)=>`<button type="button" class="ph-t${i?'':' on'}" data-np="main" data-i="${i}" aria-label="Photo ${i+1}"><img src="${p.url}" alt=""></button>`).join('')}</div>`:'')}
 function npCols(){const n=S.np,b=$('#npCols');if(!b)return;
   b.innerHTML=n.colors.map((c,i)=>`<div class="cl-r"><button type="button" class="cl-ph" data-np="colph" data-i="${i}" aria-label="Photo of this color">${c.photo?`<img src="${c.photo.url}" alt="">`:ic('plus','sm')}</button><input class="np-in" data-c="${i}" data-ck="name" value="${esc(c.name)}" placeholder="Color name" maxlength="24" dir="auto" aria-label="Color name"><div class="np-cur" data-c="DA"><input class="np-in" inputmode="numeric" data-c="${i}" data-ck="price" value="${esc(c.price)}" placeholder="Price" aria-label="Price of this color"></div><button type="button" class="cl-x" data-np="rmcol" data-i="${i}" aria-label="Remove color">${ic('x','sm')}</button></div>`).join('')}
 function npVars(){const n=S.np,b=$('#npVars');if(!b)return;
@@ -4661,32 +4843,38 @@ function npPickSheet(){
   $('#sheet').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;const k=b.dataset.pk;closeSheet();document.getElementById(k==='cam'?'npCam':'npGal').click()}}
 function npEditor(list,at){
   const host=document.querySelector('section[data-type=newproduct]');if(!host||!list.length)return;
-  const n=S.np,L=list.map(x=>({...x}));let k=Math.max(0,Math.min(at,L.length-1));
+  const n=S.np,L=list.map(x=>({...x}));let k=Math.max(0,Math.min(at,L.length-1)),lock=false,lt=0;
   const old=document.getElementById('npEd');if(old)old.remove();
   const o=document.createElement('div');o.id='npEd';o.className='ped';host.appendChild(o);S.npEd=L;
   L.forEach(x=>{if(x.low===undefined){const im=new Image();im.onload=()=>{x.low=Math.min(im.naturalWidth,im.naturalHeight)<560};im.src=x.url}});
   const close=()=>{S.npEd=null;o.classList.remove('on');setTimeout(()=>o.remove(),250)};
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const centerTo=(i,smooth)=>{const t=$$('.ped-th[data-i]',o)[i],s2=$('.ped-s',o);if(t&&s2){lock=true;clearTimeout(lt);lt=setTimeout(()=>lock=false,smooth?520:60);s2.scrollTo({left:t.offsetLeft+t.offsetWidth/2-s2.clientWidth/2,behavior:smooth?'smooth':'auto'})}};
   const render=()=>{
     o.innerHTML=`<div class="ped-t"><button type="button" class="ped-i" data-e="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="ped-c"></span><div class="ped-a"><button type="button" class="ped-i" data-e="edit" aria-label="Edit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button><button type="button" class="ped-i" data-e="del" aria-label="Remove photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div>
+      <div class="ped-cvw"><button type="button" class="ped-cv" data-e="cover"></button></div>
       <div class="ped-m"><img alt=""></div><p class="ped-cap"></p>
       <div class="ped-s">${L.map((p,i)=>`<button type="button" class="ped-th" data-e="go" data-i="${i}" aria-label="Photo ${i+1}"><img src="${p.url}" alt=""></button>`).join('')}${L.length<8?`<button type="button" class="ped-th add" data-e="more" aria-label="Add photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>`:''}</div>
       <div class="ped-d"><button type="button" class="ped-ok" data-e="ok">Continue</button></div>`;
-    show(true)};
-  const show=first=>{
-    const m=$('.ped-m img',o);m.src=L[k].url;
+    const sc=$('.ped-s',o);let raf=0;
+    sc.addEventListener('scroll',()=>{if(lock||raf)return;raf=requestAnimationFrame(()=>{raf=0;const mid=sc.scrollLeft+sc.clientWidth/2;let b=k,bd=1e9;$$('.ped-th[data-i]',sc).forEach(t=>{const d=Math.abs(t.offsetLeft+t.offsetWidth/2-mid);if(d<bd){bd=d;b=+t.dataset.i}});if(b!==k){k=b;buzz();show()}})},{passive:true});
+    show();centerTo(k,false)};
+  const show=()=>{
+    $('.ped-m img',o).src=L[k].url;
     $('.ped-c',o).textContent=(k+1)+' / '+L.length;
-    $('.ped-cap',o).textContent=(k===0?'Cover photo':'Photo '+(k+1))+(L[k].low?' · Low quality':'');
-    $$('.ped-th[data-i]',o).forEach(t=>t.classList.toggle('on',+t.dataset.i===k));
-    const t=$('.ped-th.on',o),s2=$('.ped-s',o);if(t){const x=t.offsetLeft-(s2.clientWidth-t.offsetWidth)/2;s2.scrollTo({left:x,behavior:first?'auto':'smooth'})}};
+    $('.ped-cap',o).textContent=L[k].low?'Low quality':'';
+    const cv=$('.ped-cv',o);cv.classList.toggle('on',k===0);cv.innerHTML=k===0?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cover photo':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>Set as cover';
+    $$('.ped-th[data-i]',o).forEach(t=>t.classList.toggle('on',+t.dataset.i===k))};
   o.onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
-    if(a==='go'){k=+b.dataset.i;show()}
+    if(a==='go'){const i=+b.dataset.i;if(i!==k){k=i;buzz();show()}centerTo(i,true)}
     else if(a==='x')close();
     else if(a==='ok'){n.photos=L.map(x=>({url:x.url,low:!!x.low}));close();npPhotos();npUpdate()}
     else if(a==='more')npPickSheet();
+    else if(a==='cover'){if(k>0){L.unshift(L.splice(k,1)[0]);k=0;buzz();render()}}
     else if(a==='del'){L.splice(k,1);if(!L.length){n.photos=[];close();npPhotos();npUpdate();return}k=Math.min(k,L.length-1);render()}
     else if(a==='edit')peOpen(L[k].url,{ratio:4/5,ratios:PE_PRODUCT,title:'Edit photo'}).then(r=>{if(r){L[k].url=r.url;L[k].low=r.w<700;render()}})};
   let x0=null;o.addEventListener('touchstart',e=>{x0=e.target.closest('.ped-m')?e.touches[0].clientX:null},{passive:true});
-  o.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){k=Math.max(0,Math.min(L.length-1,k+(d<0?1:-1)));show()}},{passive:true});
+  o.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){const nk=Math.max(0,Math.min(L.length-1,k+(d<0?1:-1)));if(nk!==k){k=nk;buzz();show();centerTo(k,true)}}},{passive:true});
   render();requestAnimationFrame(()=>o.classList.add('on'))}
 function npUpdate(){
   const n=S.np,q=id=>document.getElementById(id),st=S.npStep;
@@ -4715,7 +4903,7 @@ function npPublish(){
   const cs=n.colors.filter(c=>c.name.trim()||c.photo);
   Promise.all([Promise.all(n.photos.map(x=>imgToData(x.url))),Promise.all(cs.map(c=>c.photo?imgToData(c.photo.url):''))]).then(([ph,cp])=>{S.npBusy=false;npPublishGo(n,ph.filter(Boolean),cs.map((c,i)=>({name:c.name.trim()||'Color',price:num(c.price)||null,photo:cp[i]||null})))}).catch(()=>{S.npBusy=false;toast('Could not read the photos. Try again.')})}
 function npPublishGo(n,photos,colors){
-  const prod={id:'u'+Date.now(),art:'mug',h:24,name:n.name.trim(),price:num(n.price),wt:Math.round(num(n.weight)*1000),rt:null,at:Date.now(),cmp:num(n.cmp)||null,cat:n.cat,sub:n.sub,niche:n.niche||null,seller:DB.me.id,icon:'box',desc:n.desc.trim()||n.short.trim(),photos,cond:n.cond,city:n.city,tags:n.tags.slice(),colors:colors||[]};
+  const prod={id:'u'+Date.now(),art:'mug',h:24,name:n.name.trim(),price:num(n.price),wt:Math.round(num(n.weight)*1000),rt:null,at:Date.now(),cmp:num(n.cmp)||null,cat:n.cat,sub:n.sub,niche:n.niche||null,seller:DB.me.id,icon:'box',desc:n.desc.trim()||n.short.trim(),photos,cond:n.cond,city:n.city,gal:n.gal,tags:n.tags.slice(),colors:colors||[]};
   DB.products.unshift(prod);API.push('product',prod);notify('tag','Your product is live',prod.name);clearTimeout(S.npT);try{localStorage.removeItem(NP_KEY)}catch(e){}
   pop();renderMarket(S.cat,'');setTimeout(()=>{
     openSheet(`<h3>Your product is live</h3><p class="muted">${esc(prod.name)} is now on the market.</p>
@@ -4738,6 +4926,8 @@ function npInit(el){
     if(a==='cat'||a==='wil'){npPanel(el,a);return}
     if(a==='cond'){const tk=catIco('<path d="m5 12.5 4.5 4.5L19 7.5"/>');openSheet(`<h3>Condition</h3><div class="cd-l">${NP_COND.map(([v,l])=>`<button type="button" class="pn-r${n.cond===v?' on':''}" data-cv="${v}"><span class="t"><b>${l}</b></span>${n.cond===v?tk:''}</button>`).join('')}</div>`);
       $('#sheet').onclick=ev=>{const r=ev.target.closest('[data-cv]');if(!r)return;n.cond=r.dataset.cv;const f=$('#np-cond',el);if(f)f.innerHTML=`<b>${condLabel(n.cond)}</b>`+catIco('<path d="m9 6 6 6-6 6"/>');npUpdate();closeSheet()};return}
+    if(a==='galstyle'){const tk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';openSheet(`<div class="ps"><h3>Photo display</h3><p class="ps-n">How buyers browse your photos</p>${NP_GAL.map(([v,t,d])=>`<button type="button" class="ps-r gs${n.gal===v?' on':''}" data-gs="${v}"><i class="gs-pv"><svg viewBox="0 0 60 44" aria-hidden="true">${GAL_PV[v]}</svg></i><span><b>${t}</b><small>${d}</small></span>${n.gal===v?tk:''}</button>`).join('')}</div>`);
+      $('#sheet').onclick=ev=>{const r=ev.target.closest('[data-gs]');if(!r)return;n.gal=r.dataset.gs;const f=$('#np-gal',el);if(f)f.innerHTML=`<b>${galLabel(n.gal)}</b>`+catIco('<path d="m9 6 6 6-6 6"/>');npUpdate();closeSheet()};return}
     if(a==='descok'){const dw=$('#npDw',el);dw.classList.remove('open');$('#np-desc',el).blur();return}
     if(a==='noop')return;
     if(a==='next'){if(!npFirstMissing())npGo(4);return}
@@ -4860,9 +5050,9 @@ const sh=(t,link)=>`<div class="sh"><h2>${t}</h2>${link?`<button class="link" da
 const feeOf=p=>NP_FEE((p.wt||500)/1000);
 const wtLabel=g=>g>=1000?(g/1000).toFixed(1).replace(/\.0$/,'')+'kg':g+'g';
 const agoLabel=ts=>{const h=Math.floor((Date.now()-(ts||Date.now()))/36e5);if(h<1)return'Just now';if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<30)return d+'d ago';const m=Math.floor(d/30);return m<12?m+'mo ago':Math.floor(m/12)+'y ago'};
-const prodCard=p=>{const u=prodImg(p);
+const prodCard=(p,q)=>{const u=prodImg(p);const qa=q===true&&p.seller!==DB.me.id;
   return `<article class="pc"${pcOwnAttr(p)} data-open="product:${p.id}" tabindex="0" role="link" aria-label="${esc(p.name)}, ${money(p.price)}"><div class="img">${u?`<img src="${u}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:scene(p.art,p.h)}</div>
-    <b class="t">${esc(p.name)}</b><div class="p">${money(p.price)}</div></article>`};
+    <b class="t">${esc(p.name)}</b><div class="p${qa?' pq':''}"><span>${money(p.price)}</span>${!qa?'':`<button type="button" class="qadd${S.cart.includes(p.id)?' ok':''}" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to cart"><span>Add to cart</span><svg class="q-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="q-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`}</div></article>`};
 const nAv=n=>{const sl=seller(n.seller);if(n.avatar)return `<span class="cav"><img src="${n.avatar}" alt=""></span>`;return sl.av?`<span class="cav">${scene(sl.av.art,sl.av.h,2)}</span>`:`<span class="cav">${esc((sl.name||'?')[0])}</span>`};
 const sh2=(i,t,right='')=>`<div class="sh2"><span class="sh2-i ${i}">${i==='flame'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.6-1.8 5.2-3.4 7.2C7.2 11.4 6.5 13 6.5 14.7A5.5 5.5 0 0 0 12 20.5a5.5 5.5 0 0 0 5.5-5.8c0-2.2-1-3.7-2.1-5-.3 1.3-.9 2.2-1.9 2.7.5-3.1-.2-6.3-1.5-9.9z"/></svg>':ic(i)}</span><b>${t}</b><span class="sh2-r">${right}</span></div>`;
 function marketView(cat='All',q=''){
@@ -4881,6 +5071,7 @@ function marketView(cat='All',q=''){
 function skeleton(){return `<div class="sk" style="height:48px;border-radius:24px;margin-bottom:12px"></div><div class="sk" style="height:200px"></div><h2>&nbsp;</h2><div class="grid">${'<div class="sk" style="aspect-ratio:4/5"></div>'.repeat(4)}</div>`}
 function renderMarket(cat,q){ $('#market').innerHTML=marketView(cat,q); S.cat=cat||'All'; try{const b=document.querySelector('[data-mksrch]');if(b)b.classList.toggle('has',!!(q&&String(q).trim()))}catch(e){} }
 
+const nvCartN=nid=>S.cart.filter(id=>(DB.products.find(p=>p.id===id)||{}).niche===nid).length;
 function nicheBody(n,ps,on){
   if(isOwnN(n))ps=pcNicheOrder(n,ps);
   const sl=seller(n.seller);
@@ -4893,17 +5084,16 @@ function nicheBody(n,ps,on){
   const vth=v=>{const o=v.ref[0]==='niche'?n:DB.products.find(p=>p.id===v.ref[1]),pr=v.ref[0]==='niche'?(ps[0]||o):o;return v.media?`${v.cover?`<img src="${v.cover}" alt="">`:`<video src="${v.media.url}" muted playsinline preload="metadata"></video>`}`:scene(pr.art,pr.h,1)};
   const byl='by '+esc(sellerName(sl));
   return `<div class="nv-cover"${mine?pcSeasonAttr():''}>${cover}<div class="nv-fade"></div></div>
-    <div class="nv-main" data-t="products"><div class="nv-hd"><div class="nv-av">${av}</div><div class="nv-id"><h1>${esc(n.name)}${n.verified?shield:''}</h1>${nvOwner(n,sl)}</div></div>
+    <div class="nv-main" data-t="products"><div class="nv-hd"><div class="nv-av">${av}</div>${nvAct(n,on,mine)}</div><div class="nv-id"><h1>${esc(n.name)}${n.verified?shield:''}</h1>${nvOwner(n,sl)}</div>
       <div class="nv-bio"><p class="nv-d">${esc(n.desc)}</p>${mine&&PC.nst.stats===false?'':`<p class="nv-meta"><span><bdi>${n.followers}</bdi> followers</span><span><bdi>${ps.length}</bdi> ${ps.length===1?'post':'posts'}</span><span><bdi>${sellerStats(n.seller).trust}%</bdi> trust</span></p>`}</div>
-      ${nvAct(n,on,mine)}
       <div class="nv-tabs" role="tablist"><button role="tab" data-nvtab="products" aria-selected="true" aria-label="Posts">${ic('grid')}</button><button role="tab" data-nvtab="videos" aria-selected="false" aria-label="Videos">${ic('play')}</button></div>
       <div class="nv-pp">${mine&&n.id.charAt(0)!=='~'&&!n._draft?`<div class="nv-sec"><button data-addniche="${n.id}">+ Add to Niche</button></div>`:''}
-      <div class="grid${mine?' nv-l-'+PC.nst.lay:''}">${ps.map(prodCard).join('')}</div></div>
+      <div class="grid${mine?' nv-l-'+PC.nst.lay:''}">${ps.map(p=>prodCard(p,true)).join('')}</div></div>
       <div class="nv-pv"><div class="nv-vg">${vids.length?vids.map(v=>`<button class="nv-v" data-reel="${v.id}" data-rctx="${vids.map(x=>x.id).join(',')}" aria-label="Watch ${esc(v.title)}">${vth(v)}<span class="pl">${ic('play')}</span><span class="vt">${esc(v.title)}</span></button>`).join(''):`<div class="nv-ve"><b>No videos yet</b>${mine?'Add a feed and it shows here.':'This niche has not posted a video.'}</div>`}</div></div></div>`}
 function nicheView(id){
   const n=DB.niches.find(x=>x.id===id),ps=nProds(id);
   return `<div class="scroll nv">${nicheBody(n,ps,S.followed.has(n.id))}</div>
-    <div class="nv-bar" aria-hidden="true"><span>${esc(n.name)}</span></div><div class="nv-top"><button class="gbtn glass" data-act="back" aria-label="Back">${ic('back')}</button><button class="gbtn glass" data-toast="Link copied" aria-label="Share">${ic('share')}</button></div>`}
+    <div class="nv-bar" aria-hidden="true"><span>${esc(n.name)}</span></div><div class="nv-top nv-soft"><button type="button" class="nv-back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Back</span></button><span class="nv-ttl">${esc(n.name)}</span><div class="nv-tr">${(n.seller===DB.me.id||n._draft)?'':`<button type="button" class="nv-ti" data-nvmsg="${n.seller}" aria-label="Message the seller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></button>`}<button type="button" class="nv-ti" data-toast="Link copied" aria-label="Share">${ic('share')}</button><button type="button" class="nv-ti" data-nvcart="${n.id}" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg><em class="nv-cbd" data-n="${n.id}"${nvCartN(n.id)?'':' hidden'}>${nvCartN(n.id)}</em></button></div></div>`}
 function feedView(){
   const nid=v=>v.ref[0]==='niche'?v.ref[1]:(DB.products.find(p=>p.id===v.ref[1])||{}).niche;
   const vids=DB.videos.filter(v=>!(v.mine&&(DB.products.find(p=>p.id===v.ref[1])||{}).hidden)).filter(v=>S.fmode!=='fol'||S.followed.has(nid(v))).filter(v=>v.ref[0]!=='niche'||nVisible(DB.niches.find(n=>n.id===v.ref[1])));
@@ -5696,7 +5886,8 @@ document.addEventListener('click',()=>setTimeout(saveState,0));
 $('#scrim').onclick=()=>openSide(false); $('#scrim2').onclick=closeSheet;
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTab(b.dataset.t);setTimeout(()=>openSide(false),260)}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value;renderMarket(S.cat,v);const i=$('#q');i.focus();i.setSelectionRange(v.length,v.length)}});
-document.addEventListener('scroll',e=>{const g=e.target;if(g.id==='gal'){const i=Math.round(g.scrollLeft/g.clientWidth);$$('.dots i',g.parentNode).forEach((d,k)=>d.classList.toggle('on',k===i))}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-gth]');if(t){const g=$('#gal');if(g)g.scrollTo({left:g.clientWidth*(+t.dataset.gth),behavior:'smooth'})}});
+document.addEventListener('scroll',e=>{const g=e.target;if(g.id==='gal'){const i=Math.round(g.scrollLeft/g.clientWidth);$$('.dots i,.gbars i',g.parentNode).forEach((d,k)=>d.classList.toggle('on',k===i));const gc=$('.gcount',g.parentNode);if(gc)gc.textContent=(i+1)+' / '+g.children.length;$$('.gth').forEach((d,k)=>d.classList.toggle('on',k===i))}},true);
 const dkLast={};function dockScroll(g){const k=g.id||(g.closest('.screen')||{dataset:{}}).dataset.type||'x',st=g.scrollTop,d=st-(dkLast[k]||0);dkLast[k]=st;const b=$('#bar');if(st>48&&d>6)b.classList.add('sm')}
 document.addEventListener('scroll',e=>{const g=e.target;if(g.id==='market'||g.id==='feed'||g.id==='create'||(g.classList.contains('scroll')&&dockPage()))dockScroll(g);if(g.id==='aiScroll')$('#top').classList.toggle('sm',g.scrollTop>24);if(g.id==='feed'){const st=g.scrollTop,d=st-S.lastFeed;if(d>6&&st>20)feedHdr(false);else if(d<-6)feedHdr(true);S.lastFeed=st}},true);
 /* Liquid Glass tab bar. Rest: flat thumb behind the active tab. Press/drag: a glass lens grows, follows the finger
@@ -8957,7 +9148,7 @@ function dropProdMedia(pid){
   refreshFeed(true);renderStories()}
 document.addEventListener('click',e=>{
   const r=e.target.closest('[data-reel]');if(r){e.preventDefault();e.stopPropagation();openReels(r.dataset.reel,r.dataset.rctx);return}
-  const t=e.target.closest('[data-nvtab]');if(t){const m=t.closest('.nv-main');m.dataset.t=t.dataset.nvtab;t.parentNode.querySelectorAll('[data-nvtab]').forEach(b=>b.setAttribute('aria-selected',b===t));return}
+  const t=e.target.closest('[data-nvtab]');if(t){nvSetTab(t.closest('.nv-main'),t.dataset.nvtab);return}
   const g=e.target.closest('[data-nvmsg]');if(g){push('chat',g.dataset.nvmsg)}},true);
 /* a separate page with videos (opened from a niche or a product): back arrow on the left, scroll for more */
 function openReels(vid,ctx){
@@ -8974,9 +9165,16 @@ function rlSync(el){const f=el.querySelector?el.querySelector('.rl')||el:el;if(!
 function rlInit(el,vid){const f=el.querySelector('.rl');if(!f)return;
   const a=f.querySelector('.reel[data-vid="'+vid+'"]');if(a)f.scrollTop=a.offsetTop;
   let t;f.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>rlSync(f),90)});setTimeout(()=>rlSync(f),200)}
+document.addEventListener('click',e=>{
+  const q=e.target.closest('[data-qadd]');
+  if(q){e.stopPropagation();e.preventDefault();const id=q.dataset.qadd;const had=S.cart.includes(id);if(had)S.cart=S.cart.filter(x=>x!==id);else S.cart.push(id);saveState();try{hdrUpdate()}catch(_){}
+    $$('.nv-cbd').forEach(b=>{const c=nvCartN(b.dataset.n);b.hidden=!c;b.textContent=c});
+    $$('[data-qadd="'+id+'"]').forEach(b=>b.classList.toggle('ok',!had));return}
+  const cb=e.target.closest('[data-nvcart]');if(cb){e.stopPropagation();openCartSheet(cb.dataset.nvcart)}
+},true);
 document.addEventListener('scroll',e=>{const sc=e.target;if(!(sc instanceof Element)||!sc.classList.contains('nv'))return;
   const h=sc.querySelector('.nv-main h1'),bar=sc.parentNode&&sc.parentNode.querySelector('.nv-bar');if(!h||!bar)return;
-  bar.classList.toggle('on',h.getBoundingClientRect().bottom<bar.getBoundingClientRect().bottom-6)},true);
+  const on=h.getBoundingClientRect().bottom<bar.getBoundingClientRect().bottom-6;bar.classList.toggle('on',on);const tp=sc.parentNode.querySelector('.nv-soft');if(tp)tp.classList.toggle('nvs',on||sc.scrollTop>118)},true);
 function showReel(vid){
   closeSheet();while(S.stack.length)pop();S.fmode='all';$$('#feedTop [data-ftab]').forEach(b=>b.classList.toggle('on',b.dataset.ftab==='all'));
   setTab('feed');refreshFeed(true);
@@ -9115,6 +9313,11 @@ function adCard(p,n){
 function relBlock(p){
   const L=(p.rel||[]).map(i=>DB.products.find(x=>x.id===i)).filter(q=>q&&!q.hidden&&q.id!==p.id).slice(0,12);if(!L.length)return'';
   return `<section class="rel" aria-label="${esc(p.relT||'Keep browsing')}"><h3>${esc(p.relT||'Keep browsing')}</h3><div class="rel-r">${L.map(q=>{const u=prodImg(q);return `<button type="button" class="rel-c" data-open="product:${q.id}" aria-label="${esc(q.name)}, ${money(q.price)}"><div class="rel-i">${u?`<img src="${u}" alt="">`:scene(q.art,q.h,0)}</div><b>${esc(q.name)}</b><span>${money(q.price)}</span></button>`}).join('')}</div></section>`}
+function galInd(p){const N=(p.photos||[0,1,2]).length,st=p.gal||'dots';if(N<2&&st!=='dots')return'';
+  if(st==='count')return `<div class="gcount">1 / ${N}</div>`;
+  if(st==='bars')return `<div class="gbars">${Array.from({length:N},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+  if(st==='thumbs')return '';
+  return `<div class="dots">${Array.from({length:N},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
 function productView(id){
   const p=DB.products.find(x=>x.id===id),n=DB.niches.find(x=>x.id===p.niche),own=isOwnP(p),ab=own?pcAB(p):null,bb=pcBuy(p,own,ab);
   const title=esc((ab&&ab.title)||p.name),desc=esc((ab&&ab.desc)||p.desc);
@@ -9132,7 +9335,7 @@ function productView(id){
   if(!order.includes('det')){const k=order.indexOf('desc');order.splice(k<0?0:k+1,0,'det')}
   const inl=bb.pos==='each',html=order.filter(k=>!hide[k]&&parts[k]).map(k=>parts[k]+(inl?bb.inline:'')).join('');
   const pg=pgData(p);
-  return `<div class="scroll${pg?' pg':''}"${pg?pgSty(pg):''}>${pg?pgBrand(pg)+pgGalStart(p,pg):''}<div class="galw"><div class="gal" id="gal">${(p.photos||[0,1,2]).map((v,i)=>`<div class="slide">${prodImg(p,i)?`<img src="${prodImg(p,i)}" alt="" style="width:100%;height:100%;object-fit:${String(p.id)[0]==='u'?'contain;background:var(--fill)':'cover'};display:block">`:scene(p.art,p.h,i)}</div>`).join('')}</div>${stkPhoto(p)}<div class="dots">${(p.photos||[0,1,2]).map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>${pg?pgGalEnd(p,pg):''}
+  return `<div class="scroll${pg?' pg':''}"${pg?pgSty(pg):''}>${pg?pgBrand(pg)+pgGalStart(p,pg):''}<div class="galw"><div class="gal" id="gal">${(p.photos||[0,1,2]).map((v,i)=>`<div class="slide">${prodImg(p,i)?`<img src="${prodImg(p,i)}" alt="" style="width:100%;height:100%;object-fit:${String(p.id)[0]==='u'?'contain;background:var(--fill)':'cover'};display:block">`:scene(p.art,p.h,i)}</div>`).join('')}</div>${stkPhoto(p)}${galInd(p)}</div>${p.gal==='thumbs'&&(p.photos||[]).length>1?`<div class="gths">${p.photos.map((u,i)=>`<button type="button" class="gth${i?'':' on'}" data-gth="${i}" aria-label="Photo ${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}${pg?pgGalEnd(p,pg):''}
   <div class="body">${stkSlot(p,'under')}${bb.pos==='afterimg'?bb.inline:''}<div class="ptr"><h1 style="font-size:28px;letter-spacing:-.6px">${title}</h1><b class="pp">${money(p.price)}</b></div>${pg?pgInfo(p,pg):''}<div style="margin:6px 0 0">${own?sellerLabel(p.seller):''}</div>${stkSlot(p,'price')}${own?adCard(p,n):''}${own?`<div class="pcb-row">${pcBadgesFor(p,'page').map(b=>`<span class="pcb ${b.sh==='ribbon'?'rib':b.sh==='tag'?'tg':''}" style="--bc:${pcBc(b.c)}">${esc(b.t)}</span>`).join('')}</div>`:''}
   ${html}${bb.pos==='each'&&!html?bb.inline:''}${own?'':paySummary(p)+sellerCard(p)+adCard(p,n)}${stkSlot(p,'bottom')}${relBlock(p)}</div></div>
   ${topBtns(p.id)}
@@ -9402,7 +9605,7 @@ function receiveOrder(o){
   notify('box','New order',p.name+' · Order #'+o.id.toUpperCase());try{renderMenu()}catch(e){}
   if(nAlert('ntSell')){SFX.order();showBanner({title:'New order received',body:p.name+' · Order #'+o.id.toUpperCase(),onTap:()=>{openSide(false);S.odId='all';push('orders','all')}})}}
 
-const cartItems=()=>S.cart.map(id=>DB.products.find(p=>p.id===id)).filter(Boolean);
+const cartItems=()=>S.cart.map(id=>DB.products.find(p=>p.id===id)).filter(Boolean).filter(p=>!S.cartScope||p.niche===S.cartScope);
 function cartView(){
   const L=cartItems(),fee=L.reduce((a,p)=>a+feeOf(p),0),tot=L.reduce((a,p)=>a+p.price,0);
   const row=p=>`<div class="ct-r" data-open="product:${p.id}"><span class="ct-t">${pimg(p)}</span><span class="ct-x"><b>${esc(p.name)}</b><span>${money(p.price)} on delivery · fee ${money(feeOf(p))}</span></span><button class="ct-d" data-ct="rm" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ic('x','sm')}</button></div>`;
@@ -9416,7 +9619,7 @@ function placeOrder(p,x){x=x||{};const o={id:'o'+(DB.orders.length+1)+Date.now()
   if(p.seller===DB.me.id)setTimeout(()=>{const no='Order #'+o.id.toUpperCase();notify('box','New order',p.name+' · '+no);try{renderMenu()}catch(e){}SFX.order();showBanner({title:'New order received',body:p.name+' · '+no,onTap:()=>{openSide(false);S.odId='all';push('orders','all')}})},900)}
 function cartInit(el){el.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;e.stopPropagation();
   if(b.dataset.ct==='rm'){S.cart=S.cart.filter(x=>x!==b.dataset.id);saveState();hdrUpdate();el.innerHTML=cartView();return}
-  if(b.dataset.ct==='pay'){const L=cartItems();L.forEach(placeOrder);S.cart=[];saveState();hdrUpdate();pop();toast(L.length+' order'+(L.length===1?'':'s')+' placed. Delivery fees paid.');qkUpdate()}})}
+  if(b.dataset.ct==='pay'){const L=cartItems();L.forEach(placeOrder);S.cart=S.cart.filter(id=>!L.some(p=>p.id===id));S.cartScope=null;saveState();hdrUpdate();pop();toast(L.length+' order'+(L.length===1?'':'s')+' placed. Delivery fees paid.');qkUpdate()}})}
 /* ---- location (Market top panel) ---- */
 const LOC_KEY='blex.loc';
 S.loc=(()=>{try{const v=localStorage.getItem(LOC_KEY);return v===null?'Algeria':(v===''?null:v)}catch(e){return'Algeria'}})();
@@ -9599,10 +9802,15 @@ function nvOwner(n,sl){
 
 /* Follow / Contact row. Following: both buttons take half the row; Following opens the notification sheet. */
 function nvAct(n,on,mine){
-  const canMsg=!(mine||n._draft);
-  if(mine)return `<div class="nv-act"><button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'Follow'}</button></div>`;
-  if(on&&canMsg)return `<div class="nv-act on" data-nid="${n.id}"><button class="nv-fol on" data-nvfm="${n.id}" aria-haspopup="dialog" aria-label="Following. Notification settings">Following</button><button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller">Message</button></div>`;
-  return `<div class="nv-act" data-nid="${n.id}"><button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'Follow'}</button>${canMsg?`<button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller">Message</button>`:''}</div>`}
+  const sh='',canMsg=!(mine||n._draft),mb='',_mb=canMsg?`<button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></button>`:'';
+  if(mine)return `<div class="nv-act">${sh}<button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'Follow'}</button></div>`;
+  if(on&&canMsg)return `<div class="nv-act on" data-nid="${n.id}">${sh}${mb}<button class="nv-fol on" data-nvfm="${n.id}" aria-haspopup="dialog" aria-label="Following. Notification settings">Following</button></div>`;
+  return `<div class="nv-act" data-nid="${n.id}">${sh}${mb}<button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'Follow'}</button></div>`}
+function nvSetTab(m,tab){if(!m||m.dataset.t===tab)return;const dir=tab==='videos'?'r':'l';m.dataset.t=tab;m.querySelectorAll('[data-nvtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.nvtab===tab));
+  const pane=m.querySelector(tab==='videos'?'.nv-pv':'.nv-pp');if(pane){pane.classList.remove('in-r','in-l');void pane.offsetWidth;pane.classList.add('in-'+dir)}}
+(function(){let x0=0,y0=0,m0=null;
+  document.addEventListener('touchstart',e=>{const p=e.target.closest&&e.target.closest('.nv-pp,.nv-pv');m0=p?p.closest('.nv-main'):null;if(m0){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',e=>{if(!m0)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0,m=m0;m0=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.5){nvSetTab(m,dx<0?'videos':'products')}},{passive:true})})();
 function nvRefreshAct(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const on=S.followed.has(id);
   document.querySelectorAll('.nv-act[data-nid="'+id+'"]').forEach(el=>{const t=document.createElement('div');t.innerHTML=nvAct(n,on,false);const nw=t.firstElementChild;nw.classList.add('swap');el.replaceWith(nw)});
   document.querySelectorAll('.nc-fol[data-follow="'+id+'"]').forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.textContent=on?'Following':'Follow'});
@@ -9971,17 +10179,20 @@ document.addEventListener('click',e=>{
 function csRemoveCart(id){
   S.cart=S.cart.filter(x=>x!==id);
   saveState();hdrUpdate();
-  openCartSheet();
+  $$('.nv-cbd').forEach(b=>{const c=nvCartN(b.dataset.n);b.hidden=!c;b.textContent=c});$$('[data-qadd="'+id+'"]').forEach(b=>b.classList.remove('ok'));
+  openCartSheet(S.cartScope);
 }
-function openCartSheet(){
-  const L=cartItems();
+function openCartSheet(nid){
+  S.cartScope=nid||null;const L=cartItems();
+  const hd=document.querySelector('#cartSheet .cs-hd h2'),nn=nid?DB.niches.find(x=>x.id===nid):null;
+  if(hd)hd.innerHTML=`<span class="cs-bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg></span><span class="cs-tt"><b>Cart</b>${nn?`<small>${esc(nn.name)}</small>`:''}</span>${L.length?`<em>${L.length}</em>`:''}`;
   const body=document.getElementById('cartSheetBody');
   const ft=document.getElementById('cartSheetFt');
   if(!L.length){
     body.innerHTML=`<div class="cs-empty">
-      <span class="ce-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.1-.028a1 1 0 0 1 1.008.815L6.848 17.18A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span>
+      <span class="ce-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg></span>
       <b>Your cart is empty</b>
-      <p>Tap the bag on a product to add it here.</p>
+      <p>Tap Add to cart on a product to see it here.</p>
       <button class="cs-browse" onclick="closeCartSheet();setTab('market')">Browse the market</button>
     </div>`;
     ft.hidden=true;
