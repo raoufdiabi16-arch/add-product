@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F0F1F5">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Blex"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ============ 1. DESIGN TOKENS ============ */
 :root{
@@ -979,7 +979,7 @@ html[data-pc-fbd] [data-own] .np-in{box-shadow:inset 0 0 0 1.5px var(--pc-fbd)}
 .dock.ik-create [data-ik=create] .ic .up{animation:ikLid 1s both}
 .dock.ik-create [data-ik=create] .ic .dn{animation:ikTray 1s both}
 @keyframes ikMk{0%{transform:none}30%{transform:translateY(-4px) scale(1.18) rotate(-8deg)}62%{transform:translateY(0) scale(.96) rotate(4deg)}100%{transform:none}}
-@keyframes ikFd{0%{transform:none}45%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes ikFd{0%{transform:none}40%{transform:scale(1.18)}70%{transform:scale(.96)}100%{transform:none}}
 @keyframes ikBy{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes ikLid{0%{transform:none;animation-timing-function:cubic-bezier(.2,.9,.3,1)}32%{transform:translateY(-5.5px)}60%{transform:translateY(-5.5px);animation-timing-function:cubic-bezier(.3,1.35,.5,1)}100%{transform:none}}
 @keyframes ikTray{0%{transform:none;animation-timing-function:cubic-bezier(.2,.9,.3,1)}32%{transform:translateY(1.6px)}60%{transform:translateY(1.6px);animation-timing-function:cubic-bezier(.3,1.35,.5,1)}100%{transform:none}}
@@ -4184,6 +4184,274 @@ html[data-theme=dark] body .screen.detail[data-type=offers] :is(.scroll,.ms-hd){
 .ms-ss .off-sr{display:flex;flex-direction:column;gap:10px;padding:0 16px}
 .ms-ss .off-sr .off-sh:first-child{margin-top:4px}
 </style>
+<style>
+/* ---- Niche page order: avatar | name, handle, stats  ->  Follow + Contact row  ->  bio  ->  tabs  ->  grid ---- */
+html body .nv-main{margin-top:-48px}
+html body .nv-main .nv-hd{display:flex;align-items:flex-start;justify-content:flex-start;gap:16px;margin:0 0 14px}
+html body .nv-main .nv-hd .nv-av{flex:none;width:96px;height:96px;margin:0;border-radius:50%;overflow:visible;border:4px solid var(--bg);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 20%,transparent);position:relative}
+html body .nv-main .nv-av>:not(.vbg){border-radius:50%;overflow:hidden}
+html body .nv-main .nv-av .vbg{right:-1px!important;bottom:3px!important}
+html body .nv-main .nv-hi{flex:1;min-width:0;padding-top:62px}
+html body .nv-main .nv-hi h1{display:block;margin:0;font-size:19px;font-weight:750;line-height:1.2;letter-spacing:-.3px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .nv-main .nv-hi .nv-own{display:block;max-width:100%;margin:2px 0 0;padding:0;font-size:13.5px;font-weight:500;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .nv-main .nv-hi .nv-own svg{display:none}
+html body .nv-main .nv-hi .nv-own span{display:inline}
+html body .nv-main .nv-hi .nv-meta{display:grid;grid-template-columns:repeat(3,1fr);justify-content:stretch;gap:0 6px;margin:14px 0 0;padding:0;text-align:center}
+html body .nv-main .nv-hi .nv-meta span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;font-weight:550;color:var(--ink2);text-transform:capitalize;white-space:nowrap}
+html body .nv-main .nv-hi .nv-meta bdi{display:block;margin:0;font-size:17.5px;font-weight:750;letter-spacing:-.3px;color:var(--ink)}
+html body .nv-main .nv-actrow{margin:0 0 16px}
+html body .nv-main .nv-actrow .nv-act{display:flex;gap:12px;margin:0}
+html body .nv-main .nv-actrow .nv-act .nv-fol,html body .nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main .nv-actrow .nv-act .nv-ib{box-sizing:border-box;flex:1 1 0;min-width:0;width:auto;height:48px;min-height:0;margin:0;padding:0 14px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:16px;font-weight:700;letter-spacing:-.1px}
+html body .nv-main .nv-actrow .nv-act .nv-ib{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 28%,transparent)}
+html body .nv-main .nv-bio{margin:0 0 4px}
+html body .nv-main .nv-tabs{margin:14px 0 16px}
+</style>
+<style>
+/* ---- Niche action row: smaller, slimmer, refined type; "Following" in the verified-badge navy ---- */
+html body .nv-main .nv-actrow .nv-act{gap:10px;justify-content:flex-start}
+html body .nv-main .nv-actrow .nv-act .nv-fol,html body .nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main .nv-actrow .nv-act .nv-ib{flex:0 0 auto;width:auto;min-width:124px;height:34px;padding:0 22px;border-radius:10px;font-family:"Jost","Avenir Next","Futura","Century Gothic",system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.35px;line-height:1}
+html body .nv-main .nv-actrow .nv-act .nv-ib{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 24%,transparent)}
+html body .nv-main .nv-actrow .nv-act .nv-fol.on,html body .nv-main .nv-actrow .nv-act.on .nv-fol{color:#fff;background:#12384D;box-shadow:none}
+html body .nv-main .nv-actrow .nv-act .nv-fol:active,html body .nv-main .nv-actrow .nv-act .nv-ib:active{transform:scale(.97)}
+html body .nv-main .nv-actrow{margin:0 0 14px}
+</style>
+<style>
+/* ---- Niche stats: left-aligned row ---- */
+html body .nv-main .nv-hi .nv-meta{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:0 26px;text-align:left}
+html body .nv-main .nv-hi .nv-meta span{align-items:flex-start;text-align:left;gap:2px}
+html body .nv-main .nv-hi .nv-meta bdi{line-height:1.1}
+</style>
+<style>
+/* ---- Niche: stats on their own row, flush left above the Follow/Contact row; Following in a serif ---- */
+html body .nv-main .nv-hd{margin:0 0 10px}
+html body .nv-main>.nv-meta{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:0 30px;margin:0 0 14px;padding:0;text-align:left}
+html body .nv-main>.nv-meta span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px;font-weight:550;color:var(--ink2);text-transform:capitalize;white-space:nowrap}
+html body .nv-main>.nv-meta bdi{display:block;margin:0;font-size:18px;font-weight:750;letter-spacing:-.3px;line-height:1.1;color:var(--ink)}
+html body .nv-main .nv-actrow .nv-act .nv-fol.on,html body .nv-main .nv-actrow .nv-act.on .nv-fol{font-family:"Cormorant Garamond","Playfair Display","Iowan Old Style",Georgia,serif;font-size:17px;font-weight:700;font-style:italic;letter-spacing:.3px}
+</style>
+<style>
+/* ---- Follow = filled navy; Following = no fill, white outline ---- */
+html body .nv-main .nv-actrow .nv-act .nv-fol:not(.on){color:#fff;background:#12384D;box-shadow:none}
+html body .nv-main .nv-actrow .nv-act .nv-fol.on,html body .nv-main .nv-actrow .nv-act.on .nv-fol{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.2px var(--ink)}
+html[data-theme=dark] body .nv-main .nv-actrow .nv-act .nv-fol.on,html[data-theme=dark] body .nv-main .nv-actrow .nv-act.on .nv-fol{color:#fff;box-shadow:inset 0 0 0 1.2px #fff}
+</style>
+<style>
+/* ---- Following sheet: name, "You follow this niche", Unfollow (no fill, white outline) ---- */
+.nfs.nfs-min .nfs-h{display:block;text-align:center;padding:10px 8px 22px}
+.nfs.nfs-min .nfs-h b{font-size:21px;font-weight:750;letter-spacing:-.4px;margin-bottom:5px}
+.nfs.nfs-min .nfs-h span{display:block;font-size:14px;color:var(--ink2)}
+.nfs.nfs-min .nfs-un{height:48px;margin-top:0;border-radius:14px;font-size:16px;font-weight:650;letter-spacing:-.1px;color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.2px var(--ink)}
+html[data-theme=dark] .nfs.nfs-min .nfs-un{color:#fff;box-shadow:inset 0 0 0 1.2px #fff}
+</style>
+<style>
+/* ---- Following sheet: calm grouped notification switches ---- */
+.nfs.nfs-min .nfs-h{padding:6px 8px 16px}
+.nfs.nfs-min .nfs-grp{margin:0 0 16px;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.nfs.nfs-min .nfs-r{padding:13px 16px;gap:14px;border-top:0}
+.nfs.nfs-min .nfs-r+.nfs-r{border-top:1px solid var(--line)}
+.nfs.nfs-min .nfs-r b{font-size:15px;font-weight:600;letter-spacing:-.15px}
+.nfs.nfs-min .nfs-r small{margin-top:3px;font-size:12.5px;font-weight:450;line-height:1.35;color:var(--ink2)}
+.nfs.nfs-min .sw.on{background:#12384D}
+html[data-theme=dark] .nfs.nfs-min .sw.on{background:#2F7AA3}
+</style>
+<style>
+.nfs.nfs-min .sw{width:42px;height:26px;border-radius:13px}
+.nfs.nfs-min .sw::after{top:3px;left:3px;width:20px;height:20px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.nfs.nfs-min .sw.on::after{transform:translateX(16px)}
+</style>
+<style>
+/* ======================= Niche page: design refinement =======================
+   One margin system (18px), one radius family (10 / 16), one type family for actions,
+   calmer rhythm between identity, actions and products. */
+/* top bar: equal icon size + hit area */
+html body .nv-top{padding-left:12px;padding-right:12px}
+html body .nv-top .nv-ti{width:44px;height:44px}
+html body .nv-top .nv-ti svg{width:22px;height:22px;stroke-width:1.9}
+html body .nv-top .nv-tr{gap:2px;margin-right:0}
+/* cover: shorter, smooth blend into the page, no hard edge */
+html body .nv-cover{height:172px}
+html body .nv .nv-fade,html body .nv-fade{height:88px;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 18%,transparent) 30%,color-mix(in srgb,var(--bg) 62%,transparent) 62%,var(--bg) 100%)}
+/* page margins */
+html body .nv-main{margin-top:-44px;padding-left:18px;padding-right:18px}
+/* identity */
+html body .nv-main .nv-hd{gap:14px;margin:0 0 12px}
+html body .nv-main .nv-hd .nv-av{width:92px;height:92px;border:3px solid var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
+html body .nv-main .nv-av .vbg{width:22px!important;height:22px!important;right:3px!important;bottom:3px!important;box-shadow:0 0 0 2px var(--bg)!important}
+html body .nv-main .nv-av .vbg svg{width:16px!important;height:16px!important}
+html body .nv-main .nv-hi{padding-top:52px}
+html body .nv-main .nv-hi h1{font-size:21px;font-weight:650;line-height:1.15;letter-spacing:-.4px}
+html body .nv-main .nv-hi .nv-own{margin-top:3px;font-size:14.5px;font-weight:450;line-height:1.2;color:var(--ink2)}
+/* stats: three equal, left-aligned columns, identical number/label rhythm */
+html body .nv-main>.nv-meta{display:grid;grid-template-columns:repeat(3,max-content);gap:0 30px;margin:0 0 14px}
+html body .nv-main>.nv-meta span{gap:3px;font-size:12.5px;font-weight:500;line-height:1.1;color:var(--ink2)}
+html body .nv-main>.nv-meta bdi{font-size:18px;font-weight:700;line-height:1.1;letter-spacing:-.3px}
+/* actions: same family, height, radius, border logic */
+html body .nv-main.nv-main .nv-actrow{margin:0 0 14px}
+html body .nv-main.nv-main .nv-actrow .nv-act{gap:8px;justify-content:stretch}
+html body .nv-main.nv-main .nv-actrow .nv-act .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act .nv-ib{flex:1 1 0;min-width:0;width:auto;height:36px;padding:0 12px;border-radius:10px;font-family:var(--font);font-size:14.5px;font-weight:600;font-style:normal;letter-spacing:0;line-height:1}
+html body .nv-main.nv-main .nv-actrow .nv-act .nv-fol.on,html body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act .nv-ib{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:none}
+html[data-theme=dark] body .nv-main.nv-main .nv-actrow .nv-act .nv-fol.on,html[data-theme=dark] body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol{color:var(--ink);box-shadow:none}
+
+
+/* bio: quieter than the name */
+html body .nv-main .nv-bio{margin:0 0 2px}
+html body .nv-main .nv-bio .nv-d{font-size:15px;line-height:1.45;color:color-mix(in srgb,var(--ink) 78%,transparent);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* tabs: indicator centred under the icon, fixed gap */
+html body .nv-main .nv-tabs{margin:10px 0 14px;border-bottom:1px solid var(--line)}
+html body .nv-main .nv-tabs button{height:44px}
+html body .nv-main .nv-tabs button svg{width:23px;height:23px}
+html body .nv-main .nv-tabs button[aria-selected=true]::after{left:50%!important;right:auto!important;width:24px!important;height:2px!important;margin-left:-12px!important;bottom:-1px;border-radius:2px;background:var(--ink)!important}
+/* product grid: wider cards, calmer captions, price leads */
+html body .nv-pp .grid{padding:0;gap:20px 12px}
+html body .nv-main .pc .img{border-radius:16px;margin-bottom:10px;box-shadow:none}
+html body .nv-main .pc .t{font-size:14.5px;font-weight:500;line-height:1.3;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+html body .nv-main .pc .p{margin:3px 0 0;font-size:16px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+/* Following sheet: standard calm destructive action */
+html body .nfs.nfs-min.nfs-min .nfs-un{height:46px;border-radius:12px;font-size:15.5px;font-weight:600;color:#E5334F;background:rgba(229,51,79,.1);box-shadow:none}
+html[data-theme=dark] body .nfs.nfs-min.nfs-min .nfs-un{color:#FF6B81;background:rgba(255,107,129,.12);box-shadow:none}
+</style>
+<style>
+/* ======= Niche header, channel-page layout: inset rounded banner / avatar + name + handle + stats / one-line bio / pill actions ======= */
+html body .nv-top{color:var(--ink)}
+html body .nv-soft .nv-back,html body .nv-soft .nv-ti,html body .nv-top .nv-ti,html body .nv-top .nv-back{filter:none;text-shadow:none;color:var(--ink)}
+html body .scroll.nv>.nv-cover{height:118px;margin:calc(var(--top) + 58px) 16px 0;border-radius:14px}
+html body .scroll.nv .nv-fade{display:none}
+html body .scroll.nv .nv-main{margin-top:16px;padding-left:16px;padding-right:16px}
+html body .scroll.nv .nv-main .nv-hd{align-items:center;gap:16px;margin:0 0 12px}
+html body .scroll.nv .nv-main .nv-hd .nv-av{width:80px;height:80px;border:0;box-shadow:none}
+html body .scroll.nv .nv-main .nv-av .vbg{width:20px!important;height:20px!important;right:0!important;bottom:0!important;box-shadow:0 0 0 2px var(--bg)!important}
+html body .scroll.nv .nv-main .nv-av .vbg svg{width:14px!important;height:14px!important}
+html body .scroll.nv .nv-main .nv-hi{padding-top:0}
+html body .scroll.nv .nv-main .nv-hi h1{font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.4px}
+html body .scroll.nv .nv-main .nv-hi .nv-own{margin-top:4px;font-size:14px;font-weight:500;color:var(--ink)}
+html body .scroll.nv .nv-main .nv-hi .nv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:5px 0 0;font-size:13px;color:var(--ink2)}
+html body .scroll.nv .nv-main .nv-hi .nv-meta span{display:inline;flex-direction:row;gap:0;font-size:13px;font-weight:450;line-height:1.35;color:var(--ink2);text-transform:none;white-space:nowrap}
+html body .scroll.nv .nv-main .nv-hi .nv-meta span+span::before{content:"\00b7";margin:0 6px}
+html body .scroll.nv .nv-main .nv-hi .nv-meta bdi{display:inline;margin:0 3px 0 0;font-size:13px;font-weight:600;letter-spacing:0;line-height:1.35;color:var(--ink2)}
+/* bio: one line + "more" */
+html body .nv-main .nv-bio{display:flex;align-items:baseline;gap:6px;margin:0 0 12px}
+html body .nv-main .nv-bio .nv-d{flex:0 1 auto;min-width:0;margin:0;font-size:14px;line-height:1.4;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+html body .nv-main .nv-bio .nv-more{flex:none;min-height:0;height:auto;padding:0;background:none;box-shadow:none;font-size:14px;font-weight:700;color:var(--ink)}
+html body .nv-main .nv-bio.open{display:block}
+html body .nv-main .nv-bio.open .nv-d{white-space:normal;overflow:visible;text-overflow:clip;color:var(--ink2)}
+html body .nv-main .nv-bio.open .nv-more{display:none}
+/* actions: pills */
+html body .nv-main.nv-main .nv-actrow{margin:0 0 4px}
+html body .nv-main.nv-main .nv-actrow .nv-act{gap:10px}
+html body .nv-main.nv-main .nv-actrow .nv-act .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act .nv-ib{height:44px;border-radius:22px;font-size:15px;font-weight:600}
+html body .nv-main .nv-tabs{margin:8px 0 14px}
+</style>
+<style>
+/* ---- Niche: description more/less, precise stats columns, black Follow, profile-style tabs with sliding panes ---- */
+html body .nv-main .nv-bio .nv-less{display:none}
+html body .nv-main .nv-bio.open{display:block}
+html body .nv-main .nv-bio.open .nv-d{display:inline;white-space:normal;overflow:visible;text-overflow:clip}
+html body .nv-main .nv-bio.open .nv-less{display:inline;margin-left:6px;padding:0;min-height:0;height:auto;background:none;box-shadow:none;font-size:14px;font-weight:700;color:var(--ink)}
+/* stats */
+html body .scroll.nv .nv-main>.nv-meta{display:grid;grid-template-columns:repeat(3,max-content);gap:0 34px;align-items:start;margin:0 0 12px;padding:0}
+html body .scroll.nv .nv-main>.nv-meta span{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0;font-size:12.5px;font-weight:500;line-height:1.1;color:var(--ink2);text-transform:capitalize;white-space:nowrap}
+html body .scroll.nv .nv-main>.nv-meta span+span::before{content:none}
+html body .scroll.nv .nv-main>.nv-meta bdi{display:block;margin:0;font-size:19px;font-weight:700;line-height:1.1;letter-spacing:-.3px;color:var(--ink)}
+/* Follow = black; Following = black frame + down arrow */
+html body .screen:not([data-own]) .nv-main.nv-main .nv-actrow .nv-act .nv-fol:not(.on){color:#fff;background:#000;box-shadow:none}
+html[data-theme=dark] body .screen:not([data-own]) .nv-main.nv-main .nv-actrow .nv-act .nv-fol:not(.on){color:#fff;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
+html body .screen .nv-main.nv-main.nv-main .nv-actrow .nv-act .nv-fol.on,html body .screen .nv-main.nv-main.nv-main .nv-actrow .nv-act.on .nv-fol{gap:6px;color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+html body .nv-main.nv-main .nv-actrow .nv-act .nv-fol.on::after,html body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol::after{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+/* tabs: same size, spacing and indicator as the profile page */
+html body .nv-main.nv-main .nv-tabs{justify-content:center;gap:10px;margin:6px 0 8px;padding:0;border-bottom:0}
+html body .nv-main.nv-main .nv-tabs button{flex:none;width:76px;height:46px;opacity:1;color:color-mix(in srgb,var(--ink) 42%,var(--bg))}
+html body .nv-main.nv-main .nv-tabs button[aria-selected=true]{color:var(--ink)}
+html body .nv-main.nv-main .nv-tabs button svg{width:24px;height:24px}
+html body .nv-main.nv-main .nv-tabs button::after{content:"";position:absolute;left:22%!important;right:22%!important;width:auto!important;margin-left:0!important;bottom:-1px;height:2px!important;border-radius:3px 3px 0 0;background:var(--ink)!important;transform:scaleX(0);transition:transform .22s}
+html body .nv-main.nv-main .nv-tabs button[aria-selected=true]::after{transform:scaleX(1)}
+/* sliding panes */
+html body .nv-main[data-t] .nv-pp,html body .nv-main[data-t] .nv-pv{display:block}
+html body .nv-main .nv-mp{overflow:hidden;margin:0 -16px}
+html body .nv-main .nv-tr{display:flex;align-items:flex-start;transition:transform .38s cubic-bezier(.32,.72,0,1);will-change:transform}
+html body .nv-main .nv-tr>.nv-pp,html body .nv-main .nv-tr>.nv-pv{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 16px;animation:none}
+html body .nv-main .nv-tr>.off{height:0;overflow:hidden;visibility:hidden}
+</style>
+<style>
+/* ---- Niche: bio first, then "followers · posts" with purchases + reliability icons, rectangular Follow / Contact ---- */
+html body .scroll.nv .nv-main .nv-srow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+html body .scroll.nv .nv-main .nv-srow .nv-meta{display:flex;flex-wrap:nowrap;align-items:center;margin:0;padding:0;min-width:0;font-size:15px;line-height:1.3;color:var(--ink2)}
+html body .scroll.nv .nv-main .nv-srow .nv-meta span{display:inline;margin:0;font-size:15px;font-weight:450;line-height:1.3;color:var(--ink2);text-transform:none;white-space:nowrap}
+html body .scroll.nv .nv-main .nv-srow .nv-meta span+span::before{content:"\00b7";margin:0 7px}
+html body .scroll.nv .nv-main .nv-srow .nv-meta bdi{display:inline;margin:0 4px 0 0;font-size:15px;font-weight:450;letter-spacing:0;line-height:1.3;color:var(--ink2)}
+.nv-sqs{display:flex;gap:2px;margin-right:-8px;flex:none}
+.nv-sq{position:relative;width:42px;height:42px;min-height:0;display:grid;place-items:center;border-radius:50%;background:none;box-shadow:none;color:var(--ink)}
+.nv-sq svg{width:26px;height:26px}
+.nv-sq:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.nv-sq i{position:absolute;top:3px;right:1px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:700;color:var(--bg);background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+html body .nv-main .nv-bio{margin:0 0 6px}
+/* buttons */
+html body .nv-main.nv-main .nv-actrow .nv-act{gap:12px}
+html body .nv-main.nv-main .nv-actrow .nv-act .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act .nv-ib{height:46px;border-radius:12px;font-size:16px;font-weight:650}
+html body .screen .nv-main.nv-main.nv-main .nv-actrow .nv-act .nv-ib{color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 16%,transparent)}
+html[data-theme=dark] body .screen .nv-main.nv-main.nv-main .nv-actrow .nv-act .nv-ib{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24)}
+/* sheets */
+.srt-sb{margin:-8px 8px 14px;text-align:center;font-size:14px;color:var(--ink2)}
+.srt-em{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 16px 10px;color:var(--ink2)}.srt-em b{font-size:17px;color:var(--ink)}.srt-em span{font-size:14px;line-height:1.45}
+.pur-r{height:68px;gap:12px}
+.pur-th{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.pur-th svg,.pur-th img{display:block;width:100%;height:100%;object-fit:cover}
+.pur-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pur-tx b{font-size:15.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pur-tx small{font-size:12.5px;color:var(--ink2)}
+.pur-pr{flex:none;font-size:15px;font-weight:700}
+.rel-hd{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 18px}.rel-hd b{font-size:44px;font-weight:750;letter-spacing:-1.5px;line-height:1}.rel-hd span{font-size:14px;font-weight:600;color:var(--ink2)}
+.rel-r{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 18px;font-size:15.5px}.rel-r+.rel-r{border-top:1px solid var(--line)}.rel-r b{font-weight:700}
+.rel-n{margin:14px 8px 4px;font-size:13px}
+</style>
+<style>
+/* ---- Niche: verified badge beside the name, slimmer buttons, tighter icon pair, icon on top of the two sheets ---- */
+html body .nv-main .nv-hi h1{display:flex;align-items:center;gap:6px;overflow:visible}
+html body .nv-main .nv-hi h1 .nv-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .nv-main .nv-hi h1 .vbg{position:static!important;flex:none;display:grid!important;place-items:center;width:20px!important;height:20px!important;margin:0;right:auto!important;bottom:auto!important;border-radius:50%;background:var(--vb)!important;box-shadow:none!important}
+html body .nv-main .nv-hi h1 .vbg svg{width:14px!important;height:14px!important;filter:none!important}
+html body .nv-main.nv-main .nv-actrow .nv-act{gap:10px}
+html body .nv-main.nv-main .nv-actrow .nv-act .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act.on .nv-fol,html body .nv-main.nv-main .nv-actrow .nv-act .nv-ib{height:36px;border-radius:10px;font-size:15px;font-weight:600}
+.nv-sqs{gap:0;margin-right:-5px}
+.nv-sq{width:32px;height:36px}
+.nv-sq svg{width:26px;height:26px}
+.nv-sq i{right:-1px}
+.srt-ic{width:56px;height:56px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.srt-ic svg{width:28px;height:28px}
+</style>
+<style>
+/* ---- Niche: aligned name, tight icon trio, standalone purchases page, tidy reliability sheet ---- */
+html body .nv-main .nv-hi h1{justify-content:flex-start;text-align:left}
+html body .nv-main .nv-hi h1 .nv-nm{flex:0 1 auto;text-align:left}
+html body .nv-main .nv-hi .nv-own{display:block;text-align:left;padding:0;background:none;cursor:default}
+.nv-sqs{gap:2px;margin-right:-4px}
+html body .nv-sq{min-width:0;width:30px;height:36px}
+html body .nv-sq svg{width:25px;height:25px}
+/* reliability */
+.srt.rel{text-align:center}
+.srt.rel .rel-ic{display:grid;place-items:center;margin:2px auto 8px;color:var(--ink)}.srt.rel .rel-ic svg{width:34px;height:34px}
+.srt.rel h3{margin:0 0 14px}
+.srt.rel .rel-hd{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:0 0 12px}
+.srt.rel .rel-hd b{font-size:46px;font-weight:750;letter-spacing:-1.6px;line-height:1}.srt.rel .rel-hd span{font-size:15px;font-weight:600;color:var(--ink2)}
+.rel-bar{height:6px;border-radius:3px;margin:0 6px 18px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.rel-bar i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.rel-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.rel-t b{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.1}.rel-t span{font-size:13px;color:var(--ink2)}
+.srt.rel .rel-n{margin:14px 8px 2px;font-size:13px;color:var(--ink2)}
+/* purchases page */
+:root:not([data-theme=dark]) section[data-type=purch]{--bg:#fff;--card:#fff;--ink:#000;--ink2:#8e8e8e;--line:rgba(0,0,0,.08);--fill:#f5f5f5;--edge:rgba(0,0,0,.1);background:#fff}
+[data-theme=dark] section[data-type=purch]{--bg:#000;--card:#101010;--ink:#f3f5f7;--ink2:#8a8a8a;--line:rgba(255,255,255,.12);--fill:#1a1a1a;--edge:rgba(255,255,255,.12);background:#000}
+html[data-theme=dark] body .screen.detail[data-type=purch] :is(.scroll,.ms-hd){background-color:#000}
+.purp .pu-sub{display:flex;align-items:center;gap:12px;margin:6px 16px 16px}
+.purp .pu-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px var(--line)}.purp .pu-ic svg{width:26px;height:26px}
+.purp .pu-sub b{display:block;font-size:17px;font-weight:700;letter-spacing:-.2px}.purp .pu-sub div span{display:block;margin-top:2px;font-size:13.5px;color:var(--ink2)}
+.purp .pu-list{display:flex;flex-direction:column;gap:10px;padding:0 16px 40px}
+.purp .pu-c{display:flex;align-items:center;gap:14px;width:100%;min-height:0;padding:12px;border-radius:18px;text-align:left;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.purp .pu-c:active{background:color-mix(in srgb,var(--ink) 5%,var(--card))}
+.purp .pu-th{flex:none;width:68px;height:68px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.purp .pu-th svg,.purp .pu-th img{display:block;width:100%;height:100%;object-fit:cover}
+.purp .pu-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.purp .pu-tx b{max-width:100%;font-size:16px;font-weight:600;letter-spacing:-.15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.purp .pu-st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.purp .pu-tx small{font-size:12.5px;color:var(--ink2)}
+.purp .pu-pr{flex:none;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.purp .pu-em{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:70px 28px;color:var(--ink2)}.purp .pu-em b{font-size:18px;color:var(--ink)}.purp .pu-em span{font-size:14px;line-height:1.45;max-width:260px}
+</style>
 </head>
 <body>
 <!-- ICON SET: one sprite, stroke 1.75 (see .ic). No emoji. -->
@@ -4210,7 +4478,7 @@ html[data-theme=dark] body .screen.detail[data-type=offers] :is(.scroll,.ms-hd){
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-shop" viewBox="0 0 24 24"><path d="M7.2 3.4H16.8L20.4 9.2L19.6 10A2.4 1.9 0 0 1 14.8 10A2.4 1.9 0 0 1 10 10A2.4 1.9 0 0 1 5.2 10L3.6 9.2Z"/><path d="M5 10.6V18.8A2.2 2.2 0 0 0 7.2 21H16.8A2.2 2.2 0 0 0 19 18.8V10.6"/><path pathLength="100" d="M9.1 15.1Q12 17.7 14.9 15.1"/></symbol>
-<symbol id="i-feed" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 7.38 16.75"/><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><path d="M2.5 8.875a10 10 0 0 0-.5 3"/><path d="M2.83 16a10 10 0 0 0 2.43 3.4"/><path d="M4.636 5.235a10 10 0 0 1 .891-.857"/><path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/></symbol>
+<symbol id="i-feed" viewBox="0 0 24 24"><path d="M15.033 11.44a.65.65 0 0 1 0 1.12l-4.065 2.352a.65.65 0 0 1-.968-.56V9.648a.65.65 0 0 1 .967-.56z"/><rect x="5" y="2" width="14" height="20" rx="2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
@@ -4255,8 +4523,8 @@ html[data-theme=dark] body .screen.detail[data-type=offers] :is(.scroll,.ms-hd){
   <!-- Floating Liquid Glass bar -->
   <div class="dock" id="bar" aria-label="Main">
     <nav class="dk-bar" id="dkBar"><div class="dk-row" id="dkRow">
-      <button class="item" data-tab="market" data-ik="market" aria-current="true"><svg class="ic nav shop" viewBox="0 0 24 24" aria-hidden="true"><path class="fa aw" d="M7.2 3.4H16.8L20.4 9.2L19.6 10A2.4 1.9 0 0 1 14.8 10A2.4 1.9 0 0 1 10 10A2.4 1.9 0 0 1 5.2 10L3.6 9.2Z"/><path d="M5 10.6V18.8A2.2 2.2 0 0 0 7.2 21H16.8A2.2 2.2 0 0 0 19 18.8V10.6"/><path class="sm" pathLength="100" d="M9.1 15.1Q12 17.7 14.9 15.1"/></svg>Market</button>
-      <button class="item" data-tab="feed" data-ik="feed" aria-current="false"><svg class="ic nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 7.38 16.75"/><path d="M2.5 8.875a10 10 0 0 0-.5 3"/><path d="M2.83 16a10 10 0 0 0 2.43 3.4"/><path d="M4.636 5.235a10 10 0 0 1 .891-.857"/><path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/><path class="fa" d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/></svg>Feed</button>
+      <button class="item" data-tab="market" data-ik="market" aria-current="true"><svg class="ic nav shop" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6.2 2H17.8A4.2 4.2 0 0 1 22 6.2V9.4Q22 11.3 20.6 12.1V19.8A1.4 1.4 0 0 1 19.2 21.2H17.6A1.4 1.4 0 0 1 16.2 19.8V14.9A1.2 1.2 0 0 0 15 13.7H9A1.2 1.2 0 0 0 7.8 14.9V19.8A1.4 1.4 0 0 1 6.4 21.2H4.8A1.4 1.4 0 0 1 3.4 19.8V12.1Q2 11.3 2 9.4V6.2A4.2 4.2 0 0 1 6.2 2ZM3.5 6.3A2.8 2.8 0 0 1 6.3 3.5H17.7A2.8 2.8 0 0 1 20.5 6.3V9.3A2.8 1.9 0 0 1 14.9 9.3A2.9 1.9 0 0 1 9.1 9.3A2.8 1.9 0 0 1 3.5 9.3Z"/></svg>Market</button>
+      <button class="item" data-tab="feed" data-ik="feed" aria-current="false"><svg class="ic nav" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path class="fa" d="M15.033 11.44a.65.65 0 0 1 0 1.12l-4.065 2.352a.65.65 0 0 1-.968-.56V9.648a.65.65 0 0 1 .967-.56z"/></svg>Feed</button>
       <button class="item" data-dk="buys" data-ik="buys" aria-current="false"><svg class="ic nav swp" viewBox="19 8 140 140" aria-hidden="true"><defs><path id="swpShape" pathLength="100" d="M21.02 61.67L21.18 61.17L22.00 60.94L40.33 60.94L41.17 60.81L41.74 60.50L42.05 59.67L41.97 36.83L42.70 33.33L43.79 30.50L45.96 27.17L49.09 24.00L52.67 21.88L55.33 20.92L59.26 20.17L93.00 20.10L99.50 20.87L104.33 22.19L106.83 23.16L110.84 25.17L115.12 28.17L117.83 30.66L120.33 33.33L122.67 36.56L125.15 41.17L126.86 45.67L126.98 47.33L126.67 47.62L123.83 43.80L122.17 42.08L120.67 40.87L117.00 38.88L114.33 38.05L111.17 37.50L61.33 37.50L60.37 37.83L60.00 38.26L59.88 38.83L59.90 59.83L60.10 60.50L60.67 60.82L61.67 60.93L79.50 60.92L80.56 61.17L80.78 61.67L79.32 63.17L68.46 76.00L57.38 88.50L54.67 91.93L51.57 95.33L51.00 95.63L50.33 95.51L49.50 94.76ZM59.84 125.00L56.33 120.29L54.33 116.70L52.27 111.33L52.14 110.50L52.33 109.81L52.83 110.03L54.33 112.26L55.96 114.17L57.50 115.60L61.33 117.88L63.83 118.82L68.00 119.71L117.00 119.80L118.17 119.71L118.93 119.33L119.35 118.67L119.46 117.83L119.45 97.67L119.17 96.79L118.50 96.34L117.50 96.20L99.67 96.17L98.83 95.91L98.63 95.33L113.21 78.33L124.25 65.83L126.20 63.33L127.44 62.00L128.00 61.63L128.50 61.59L129.00 61.84L131.18 64.17L158.12 95.33L157.99 95.83L157.17 96.18L139.17 96.20L138.00 96.37L137.35 96.83L137.10 97.83L137.15 118.67L136.80 122.50L136.18 124.67L134.94 127.50L132.17 131.34L130.75 132.67L129.00 133.91L127.17 134.98L124.67 136.02L120.50 136.91L117.83 137.05L85.83 137.04L79.50 136.20L74.17 134.73L71.67 133.70L67.83 131.68L63.90 128.83Z"/><clipPath id="swpClip"><use href="#swpShape"/></clipPath></defs><use href="#swpShape" class="sf" clip-path="url(#swpClip)"/></svg>Purchases</button>
       <button class="item" data-dk="create" data-ik="create" aria-current="false"><span class="dk-av" id="dkAv"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E4F6FE%22/%3E%3Cpath%20d%3D%22M35%2074V28h18a13.5%2013.5%200%200%201%200%2027H35M52%2055l15%2019%22%20fill%3D%22none%22%20stroke%3D%22%2358C8F4%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"></span>Profile</button>
       
@@ -4362,6 +4630,8 @@ const ic=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
   const W={p1:680,p2:520,p3:900,p4:150,p5:640,p6:360,p7:420,p8:210},RT={p1:4.9,p2:4.8,p3:4.7,p4:4.6,p5:4.8,p6:4.9,p7:4.7,p8:4.8};
   const H={p1:3,p2:26,p3:120,p4:456,p5:1680,p6:9,p7:960,p8:48};
   DB.products.forEach(p=>{p.wt=W[p.id]||500;p.rt=RT[p.id]||4.8;p.at=Date.now()-(H[p.id]||48)*36e5})})();
+const purOf=n=>myPurchases().filter(o=>{const p=DB.products.find(x=>x.id===o.product);return p&&p.seller===n.seller});
+const purN=n=>purOf(n).length;
 const nProds=id=>DB.products.filter(p=>p.niche===id||(p.feat&&p.feat.includes(id)));
 const money=n=>Math.round(+n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+'\u00A0DA';
 const seller=id=>id===DB.me.id?DB.me:DB.sellers[id];
@@ -5093,9 +5363,9 @@ function fxClose(el){const{hero,rest}=fxParts(el),card=fxCard(el),sc=$('.scroll'
   own.forEach(x=>fxFade(x,1,0,{duration:D*.3}));fxFade(g,0,1,{duration:D*.4,delay:D*.4})}
 function push(type,id,src){
   const z=type==='fin'?null:zoomState(src);                       /* measure BEFORE inserting, so the first computed style is the zoom start */
-  const el=document.createElement('section'); el.className='screen detail '+(z?'zm':type==='chat'||type==='chats'||type==='notifs'||type==='budel'||type==='idv'||type==='offers'||type==='orders'||type==='fin'?'sl-r':'zf'); el.dataset.type=type;el.dataset.id=id||'';
+  const el=document.createElement('section'); el.className='screen detail '+(z?'zm':type==='chat'||type==='chats'||type==='notifs'||type==='budel'||type==='idv'||type==='offers'||type==='purch'||type==='orders'||type==='fin'?'sl-r':'zf'); el.dataset.type=type;el.dataset.id=id||'';
   if(type==='product')trk(id,'v');if(type==='niche')trk('n:'+id,'v');
-  el.innerHTML=type==='idv'?idvView():type==='offers'?offersView():type==='fin'?finView():type==='mylist'?mylistView(id):type==='create'?activityView():type==='landing'?landingView(id):type==='notifs'?notifsView():type==='cart'?cartView():type==='manage'?manageView(id):type==='chat'?chatView(id):type==='chats'?chatsView():type==='buys'?buysView():type==='budel'?budelView():type==='budet'?budetView(id):type==='newniche'?newNicheView():type==='orders'?ordersView(id):type==='newproduct'?newProdView():type==='product'?productView(id):type==='seller'?sellerView(id):type==='saved'?savedView():type==='reels'?reelsView(id):nicheView(id);
+  el.innerHTML=type==='idv'?idvView():type==='offers'?offersView():type==='purch'?purchView(id):type==='fin'?finView():type==='mylist'?mylistView(id):type==='create'?activityView():type==='landing'?landingView(id):type==='notifs'?notifsView():type==='cart'?cartView():type==='manage'?manageView(id):type==='chat'?chatView(id):type==='chats'?chatsView():type==='buys'?buysView():type==='budel'?budelView():type==='budet'?budetView(id):type==='newniche'?newNicheView():type==='orders'?ordersView(id):type==='newproduct'?newProdView():type==='product'?productView(id):type==='seller'?sellerView(id):type==='saved'?savedView():type==='reels'?reelsView(id):nicheView(id);
   $('#app').appendChild(el); S.stack.push(el); el._src=src; if(type==='newproduct')npInit(el);if(type==='newniche')nnInit(el);if(type==='chat')chatInit(el,id);if(type==='manage')mgInit(el);if(type==='landing')landingInit(el,id);pcPageInit(el,type,id);if(type==='cart')cartInit(el);if(type==='reels')rlInit(el,id);if(type==='buys')buysInit(el);if(type==='chats')msInit(el);if(type==='offers')offInit(el);
   void el.offsetWidth; el.classList.add('in');
   if(z)zmRun(el,z,1);
@@ -5163,7 +5433,7 @@ const wtLabel=g=>g>=1000?(g/1000).toFixed(1).replace(/\.0$/,'')+'kg':g+'g';
 const agoLabel=ts=>{const h=Math.floor((Date.now()-(ts||Date.now()))/36e5);if(h<1)return'Just now';if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<30)return d+'d ago';const m=Math.floor(d/30);return m<12?m+'mo ago':Math.floor(m/12)+'y ago'};
 const prodCard=(p,q)=>{const u=prodImg(p);const qa=q===true&&p.seller!==DB.me.id;
   return `<article class="pc"${pcOwnAttr(p)} data-open="product:${p.id}" tabindex="0" role="link" aria-label="${esc(p.name)}, ${money(p.price)}"><div class="img">${u?`<img src="${u}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:scene(p.art,p.h)}</div>
-    <b class="t">${esc(p.name)}</b><div class="p${qa?' pq':''}"><span>${money(p.price)}</span>${!qa?'':`<button type="button" class="qadd${S.cart.includes(p.id)?' ok':''}" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to cart"><span>Add to cart</span><svg class="q-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="q-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`}</div></article>`};
+    <b class="t">${esc(p.name)}</b><div class="p${qa?' pq':''}"><span>${money(p.price)}</span>${!qa?'':`<button type="button" class="qadd${S.cart.includes(p.id)?' ok':''}" data-qadd="${p.id}" aria-label="Add ${esc(p.name)} to cart"><span>Add to cart</span><svg class="q-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="q-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`}${q===true?`<button type="button" class="pc-more" data-pcmore="${p.id}" aria-label="More options for ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>`:''}</div></article>`};
 const nAv=n=>{const bd=n.verified?'<span class="vbg"><svg viewBox="0 0 48 48" role="img" aria-label="Verified"><circle cx="19" cy="14" r="8" fill="#08B9F0"/><path d="M4 40c0-9 6-14 15-14 3 0 5.5.6 7.5 1.8A12 12 0 0 0 24 36c0 1.6.3 3.2.9 4.6L25 41H8a4 4 0 0 1-4-4z" fill="#08B9F0"/><circle cx="34.5" cy="33.5" r="10" fill="#08B9F0" stroke="var(--vb)" stroke-width="3.5"/><path d="m29.5 33.7 3.5 3.5 6-6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'';return '<span class="cav-w">'+nAv0(n)+bd+'</span>'};
 const nAv0=n=>{const sl=seller(n.seller);if(n.avatar)return `<span class="cav"><img src="${n.avatar}" alt=""></span>`;return sl.av?`<span class="cav">${scene(sl.av.art,sl.av.h,2)}</span>`:`<span class="cav">${esc((sl.name||'?')[0])}</span>`};
 const sh2=(i,t,right='')=>`<div class="sh2"><span class="sh2-i ${i}">${i==='flame'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.6-1.8 5.2-3.4 7.2C7.2 11.4 6.5 13 6.5 14.7A5.5 5.5 0 0 0 12 20.5a5.5 5.5 0 0 0 5.5-5.8c0-2.2-1-3.7-2.1-5-.3 1.3-.9 2.2-1.9 2.7.5-3.1-.2-6.3-1.5-9.9z"/></svg>':ic(i)}</span><b>${t}</b><span class="sh2-r">${right}</span></div>`;
@@ -5196,16 +5466,20 @@ function nicheBody(n,ps,on){
   const vth=v=>{const o=v.ref[0]==='niche'?n:DB.products.find(p=>p.id===v.ref[1]),pr=v.ref[0]==='niche'?(ps[0]||o):o;return v.media?`${v.cover?`<img src="${v.cover}" alt="">`:`<video src="${v.media.url}" muted playsinline preload="metadata"></video>`}`:scene(pr.art,pr.h,1)};
   const byl='by '+esc(sellerName(sl));
   return `<div class="nv-cover"${mine?pcSeasonAttr():''}>${cover}<div class="nv-fade"></div></div>
-    <div class="nv-main" data-t="products"><div class="nv-hd"><div class="nv-av">${av}${vbadge}</div>${mine&&PC.nst.stats===false?'':`<p class="nv-meta"><span><bdi>${n.followers}</bdi> followers</span><span><bdi>${ps.length}</bdi> ${ps.length===1?'post':'posts'}</span><span><bdi>${sellerStats(n.seller).trust}%</bdi> trust</span></p>`}</div><div class="nv-id"><div class="nv-nr"><h1>${esc(n.name)}</h1>${nvAct(n,on,mine)}</div>${nvOwner(n,sl)}</div>
-      <div class="nv-bio"><p class="nv-d">${esc(n.desc)}</p></div>
-      <div class="nv-tabs" role="tablist"><button role="tab" data-nvtab="products" aria-selected="true" aria-label="Posts">${ic('grid')}</button><button role="tab" data-nvtab="videos" aria-selected="false" aria-label="Videos">${ic('play')}</button></div>
+    <div class="nv-main" data-t="products"><div class="nv-hd"><div class="nv-av">${av}</div><div class="nv-hi"><h1><span class="nv-nm">${esc(n.name)}</span>${vbadge}</h1>${nvOwner(n,sl)}</div></div>
+      
+      <div class="nv-bio"><p class="nv-d">${esc(n.desc)}</p>${(n.desc||'').length>34?'<button type="button" class="nv-more" data-nvmore>more</button><button type="button" class="nv-less" data-nvless>less</button>':''}</div>
+      <div class="nv-srow">${mine&&PC.nst.stats===false?'':`<p class="nv-meta"><span><bdi>${n.followers}</bdi> followers</span><span><bdi>${ps.length}</bdi> ${ps.length===1?'post':'posts'}</span></p>`}<div class="nv-sqs"><button type="button" class="nv-sq" data-nvpur="${n.id}" aria-label="Your purchases from this store">${NV_ICP}${purN(n)?`<i>${purN(n)}</i>`:''}</button><button type="button" class="nv-sq" data-nvrel="${n.id}" aria-label="Reliability ${sellerStats(n.seller).trust}%">${NV_ICR}</button><button type="button" class="nv-sq" data-toast="Link copied" aria-label="Share this niche">${ic('share')}</button></div></div>
+      <div class="nv-actrow">${nvAct(n,on,mine)}</div>
+      <div class="nv-tabs" role="tablist"><button role="tab" data-nvtab="products" data-nid="${n.id}" aria-selected="true" aria-label="Products, sort options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><svg class="nv-chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button role="tab" data-nvtab="videos" aria-selected="false" aria-label="Videos">${ic('play')}</button></div>
+      <div class="nv-mp"><div class="nv-tr">
       <div class="nv-pp">${mine&&n.id.charAt(0)!=='~'&&!n._draft?`<div class="nv-sec"><button data-addniche="${n.id}">+ Add to Niche</button></div>`:''}
-      <div class="grid${mine?' nv-l-'+PC.nst.lay:''}">${ps.map(p=>prodCard(p,true)).join('')}</div></div>
-      <div class="nv-pv"><div class="nv-vg">${vids.length?vids.map(v=>`<button class="nv-v" data-reel="${v.id}" data-rctx="${vids.map(x=>x.id).join(',')}" aria-label="Watch ${esc(v.title)}">${vth(v)}<span class="pl">${ic('play')}</span><span class="vt">${esc(v.title)}</span></button>`).join(''):`<div class="nv-ve"><b>No videos yet</b>${mine?'Add a feed and it shows here.':'This niche has not posted a video.'}</div>`}</div></div></div>`}
+            <div class="grid${mine?' nv-l-'+PC.nst.lay:''}">${ps.map(p=>prodCard(p,true)).join('')}</div></div>
+      <div class="nv-pv off"><div class="nv-vg">${vids.length?vids.map(v=>`<button class="nv-v" data-reel="${v.id}" data-rctx="${vids.map(x=>x.id).join(',')}" aria-label="Watch ${esc(v.title)}">${vth(v)}<span class="pl">${ic('play')}</span><span class="vt">${esc(v.title)}</span></button>`).join(''):`<div class="nv-ve"><b>No videos yet</b>${mine?'Add a feed and it shows here.':'This niche has not posted a video.'}</div>`}</div></div></div></div></div>`}
 function nicheView(id){
   const n=DB.niches.find(x=>x.id===id),ps=nProds(id);
   return `<div class="scroll nv">${nicheBody(n,ps,S.followed.has(n.id))}</div>
-    <div class="nv-bar" aria-hidden="true"><span>${esc(n.name)}</span></div><div class="nv-top nv-soft"><button type="button" class="nv-back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Back</span></button><span class="nv-ttl">${esc(n.name)}</span><div class="nv-tr"><button type="button" class="nv-ti" data-toast="Link copied" aria-label="Share">${ic('share')}</button><button type="button" class="nv-ti" data-nvcart="${n.id}" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.048 18.566A2 2 0 0 0 4 21h16a2 2 0 0 0 1.952-2.434l-2-9A2 2 0 0 0 18 8H6a2 2 0 0 0-1.952 1.566z"/><path d="M8 11V6a4 4 0 0 1 8 0v5"/></svg><em class="nv-cbd" data-n="${n.id}"${nvCartN(n.id)?'':' hidden'}>${nvCartN(n.id)}</em></button></div></div>`}
+    <div class="nv-bar" aria-hidden="true"><span>${esc(n.name)}</span></div><div class="nv-top nv-soft"><button type="button" class="nv-back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Back</span></button><span class="nv-ttl">${esc(n.name)}</span><div class="nv-tr"><button type="button" class="nv-ti" data-nvcart="${n.id}" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.048 18.566A2 2 0 0 0 4 21h16a2 2 0 0 0 1.952-2.434l-2-9A2 2 0 0 0 18 8H6a2 2 0 0 0-1.952 1.566z"/><path d="M8 11V6a4 4 0 0 1 8 0v5"/></svg><em class="nv-cbd" data-n="${n.id}"${nvCartN(n.id)?'':' hidden'}>${nvCartN(n.id)}</em></button></div></div>`}
 function feedView(){
   const nid=v=>v.ref[0]==='niche'?v.ref[1]:(DB.products.find(p=>p.id===v.ref[1])||{}).niche;
   const vids=DB.videos.filter(v=>!(v.mine&&(DB.products.find(p=>p.id===v.ref[1])||{}).hidden)).filter(v=>S.fmode!=='fol'||S.followed.has(nid(v))).filter(v=>v.ref[0]!=='niche'||nVisible(DB.niches.find(n=>n.id===v.ref[1])));
@@ -9260,7 +9534,7 @@ function dropProdMedia(pid){
   refreshFeed(true);renderStories()}
 document.addEventListener('click',e=>{
   const r=e.target.closest('[data-reel]');if(r){e.preventDefault();e.stopPropagation();openReels(r.dataset.reel,r.dataset.rctx);return}
-  const t=e.target.closest('[data-nvtab]');if(t){nvSetTab(t.closest('.nv-main'),t.dataset.nvtab);return}
+  const t=e.target.closest('[data-nvtab]');if(t){if(t.dataset.nvtab==='products'&&t.getAttribute('aria-selected')==='true'&&t.dataset.nid&&typeof nvSortSheet==='function'){nvSortSheet(t.dataset.nid);return}nvSetTab(t.closest('.nv-main'),t.dataset.nvtab);return}
   const g=e.target.closest('[data-nvmsg]');if(g){push('chat',g.dataset.nvmsg)}},true);
 /* a separate page with videos (opened from a niche or a product): back arrow on the left, scroll for more */
 function openReels(vid,ctx){
@@ -9910,19 +10184,31 @@ const sellerHandle=(sid)=>'@'+String(sid===DB.me.id?(DB.me.name||'You'):sellerNa
 
 /* line under the niche name: ↪ @Owner  (opens the owner's page) */
 function nvOwner(n,sl){
-  return `<button type="button" class="nv-own" data-seller="${n.seller}" aria-label="Owner of this niche, ${esc(sellerName(sl))}. Open profile">${NV_ARROW}<span>${esc(sellerHandle(n.seller))}</span></button>`}
+  return `<span class="nv-own">${esc(sellerHandle(n.seller))}</span>`}
 
 /* Follow / Contact row. Following: both buttons take half the row; Following opens the notification sheet. */
 function nvAct(n,on,mine){
-  const sh='',canMsg=!(mine||n._draft),_mb=canMsg?`<button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></button>`:'';
+  const sh='',canMsg=!(mine||n._draft),_mb=canMsg?`<button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller">Send message</button>`:'';
   if(mine)return `<div class="nv-act">${sh}<button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'Follow'}</button></div>`;
   if(on&&canMsg)return `<div class="nv-act on" data-nid="${n.id}">${sh}<button class="nv-fol on" data-nvfm="${n.id}" aria-haspopup="dialog" aria-label="Following. Notification settings">Following</button>${_mb}</div>`;
   return `<div class="nv-act" data-nid="${n.id}">${sh}<button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'Follow'}</button>${_mb}</div>`}
-function nvSetTab(m,tab){if(!m||m.dataset.t===tab)return;const dir=tab==='videos'?'r':'l';m.dataset.t=tab;m.querySelectorAll('[data-nvtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.nvtab===tab));
-  const pane=m.querySelector(tab==='videos'?'.nv-pv':'.nv-pp');if(pane){pane.classList.remove('in-r','in-l');void pane.offsetWidth;pane.classList.add('in-'+dir)}}
-(function(){let x0=0,y0=0,m0=null;
-  document.addEventListener('touchstart',e=>{const p=e.target.closest&&e.target.closest('.nv-pp,.nv-pv');m0=p?p.closest('.nv-main'):null;if(m0){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
-  document.addEventListener('touchend',e=>{if(!m0)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0,m=m0;m0=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.5){nvSetTab(m,dx<0?'videos':'products')}},{passive:true})})();
+function nvSetTab(m,tab,instant){if(!m)return;const tr=m.querySelector('.nv-tr'),pp=m.querySelector('.nv-pp'),pv=m.querySelector('.nv-pv');if(!tr||!pp||!pv)return;
+  m.dataset.t=tab;m.querySelectorAll('[data-nvtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.nvtab===tab));
+  pp.classList.remove('off');pv.classList.remove('off');
+  tr.style.transition=instant?'none':'';tr.style.transform='translate3d('+(tab==='videos'?-100:0)+'%,0,0)';
+  clearTimeout(tr._t);tr._t=setTimeout(()=>{(tab==='videos'?pp:pv).classList.add('off');tr.style.transition=''},instant?0:420)}
+(function(){let g=null,drag=0;
+  document.addEventListener('pointerdown',e=>{g=null;if(e.pointerType==='mouse'&&e.button!==0)return;const mp=e.target.closest&&e.target.closest('.nv-mp');if(!mp)return;const m=mp.closest('.nv-main'),tr=mp.querySelector('.nv-tr');if(!m||!tr)return;
+    g={id:e.pointerId,m,tr,mp,x:e.clientX,y:e.clientY,w:mp.clientWidth,lock:0,dx:0,t:Date.now(),base:m.dataset.t==='videos'?-1:0}});
+  document.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.lock){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dx)>Math.abs(dy)*1.15){g.lock=1;g.m.querySelectorAll('.nv-pp,.nv-pv').forEach(x=>x.classList.remove('off'));g.tr.style.transition='none';g.tr.classList.add('drag');try{g.mp.setPointerCapture(e.pointerId)}catch(_){}}else{g=null;return}}
+    let d=dx;const atStart=g.base===0&&d>0,atEnd=g.base===-1&&d<0;if(atStart||atEnd)d*=.22;g.dx=d;g.t2=Date.now();g.tr.style.transform='translate3d('+(g.base*g.w+d)+'px,0,0)'});
+  const end=e=>{if(!g||(e&&e.pointerId!==g.id))return;const o=g;g=null;if(o.lock!==1)return;drag=Date.now();o.tr.classList.remove('drag');
+    const v=Math.abs(o.dx)/Math.max(1,Date.now()-o.t),go=Math.abs(o.dx)>o.w*.2||v>.45;let tab=o.base===-1?'videos':'products';
+    if(go){if(o.dx<0&&o.base===0)tab='videos';else if(o.dx>0&&o.base===-1)tab='products'}
+    o.tr.style.transition='';nvSetTab(o.m,tab)};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('click',e=>{if(Date.now()-drag<80&&e.target.closest&&e.target.closest('.nv-mp')){e.stopPropagation();e.preventDefault()}},true)})();
 function nvRefreshAct(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const on=S.followed.has(id);
   document.querySelectorAll('.nv-act[data-nid="'+id+'"]').forEach(el=>{const t=document.createElement('div');t.innerHTML=nvAct(n,on,false);const nw=t.firstElementChild;nw.classList.add('swap');el.replaceWith(nw)});
   document.querySelectorAll('.nc-fol[data-follow="'+id+'"]').forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.textContent=on?'Following':'Follow'});
@@ -9931,8 +10217,8 @@ function nvRefreshAct(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;cons
 /* notification sheet */
 function nvSheet(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const f=nfGet(id);
   const row=(k,t,d)=>`<div class="nfs-r"><div><b>${t}</b><small>${d}</small></div><button type="button" class="sw${f[k]?' on':''}" role="switch" aria-checked="${f[k]}" aria-label="${t}" data-nfk="${k}"></button></div>`;
-  openSheet(`<div class="nfs" data-nid="${id}" role="dialog" aria-label="Notifications for ${esc(n.name)}"><div class="nfs-h">${nAv(n)}<div><b>${esc(n.name)}</b><span>You follow this niche</span></div></div>
-    ${row('p','New products','Notify me for every new product')}${row('a','Everything','Notify me about all activity')}${row('f','New videos','Notify me for every new video in Feed')}
+  openSheet(`<div class="nfs nfs-min" data-nid="${id}" role="dialog" aria-label="${esc(n.name)}"><div class="nfs-h"><div><b>${esc(n.name)}</b><span>You follow this niche</span></div></div>
+    <div class="nfs-grp">${row('p','New products','Notify me for every new product')}${row('a','Everything','Notify me about all activity')}${row('f','New videos','Notify me for every new video in Feed')}</div>
     <button type="button" class="nfs-un" data-nvunf="${id}">Unfollow</button></div>`)}
 function nfSync(sh){const id=sh.dataset.nid,f=nfGet(id);sh.querySelectorAll('[data-nfk]').forEach(b=>{b.classList.toggle('on',!!f[b.dataset.nfk]);b.setAttribute('aria-checked',!!f[b.dataset.nfk])})}
 
@@ -11323,7 +11609,7 @@ html[data-theme=dark] body .screen.detail:is([data-type=orders],[data-type=notif
 /* ---- swipe to go back: Messages, a conversation, Notifications, All orders, a niche. The page always leaves to the right, the way it came.
    Works with a finger, a mouse drag and a two-finger trackpad swipe. ---- */
 (()=>{
-  const BOTH=['chat','chats','notifs','orders','fin','idv','offers'],TYPES=BOTH.concat('niche');
+  const BOTH=['chat','chats','notifs','orders','fin','idv','offers','purch'],TYPES=BOTH.concat('niche');
   let g=null,done=0;
   const top=tg=>{if(S.side||!tg||!tg.closest)return null;const el=S.stack[S.stack.length-1];return el&&TYPES.includes(el.dataset.type)&&el.contains(tg)?el:null};
   const scrollsX=n=>{for(;n&&n.nodeType===1;n=n.parentElement){if(n.matches('input,textarea,select,[data-noswipe]'))return true;
@@ -11402,6 +11688,89 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 .sv-ic{animation:svPop .5s cubic-bezier(.34,1.56,.64,1) .12s both}
 @keyframes svPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sv-ic{animation:none}}
+</style>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nvmore],[data-nvless]');if(!b)return;e.stopPropagation();const w=b.closest('.nv-bio');if(w)w.classList.toggle('open',b.hasAttribute('data-nvmore'))},true);
+</script>
+<script id="nv-products-ui">
+/* Niche products: sort sheet + per-product "more" sheet */
+
+function purchView(id){const n=DB.niches.find(x=>x.id===id)||{name:'Store',seller:''},L=purOf(n).slice().sort((a,b)=>(b.placedAt||0)-(a.placedAt||0));
+  const tot=L.reduce((t,o)=>{const p=DB.products.find(x=>x.id===o.product);return t+(p?+p.price||0:0)},0);
+  const rows=L.map(o=>{const p=DB.products.find(x=>x.id===o.product);if(!p)return'';const d=o.placedAt?new Date(o.placedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+    return `<button type="button" class="pu-c" data-pcact="open:${p.id}"><span class="pu-th">${scene(p.art,p.h,1)}</span><span class="pu-tx"><b>${esc(p.name)}</b><span class="pu-st">${esc(o.status||'Ordered')}</span><small>${d}</small></span><span class="pu-pr">${money(p.price)}</span></button>`}).join('');
+  return `<div class="scroll np purp"><header class="ms-hd"><button type="button" class="ms-bk" data-act="back" aria-label="Back">${msI('back')}</button><h1>Your purchases</h1></header>
+    <div class="pu-sub"><span class="pu-ic">${NV_ICP}</span><div><b>${esc(n.name)}</b><span>${L.length?`${L.length} ${L.length===1?'order':'orders'} \u00b7 ${money(tot)}`:'No orders yet'}</span></div></div>
+    <div class="pu-list">${L.length?rows:`<div class="pu-em"><b>No purchases yet</b><span>Things you buy from this store will appear here.</span></div>`}</div></div>`}
+function nvRelSheet(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const st=sellerStats(n.seller),lvl=st.sales===0?'New seller':st.trust>=95?'Highly trusted':st.trust>=85?'Trusted':'Fair',pc=v=>v==null?'\u2014':v+'%';
+  openSheet(`<div class="srt rel"><div class="rel-ic">${NV_ICR}</div><h3>Reliability</h3><div class="rel-hd"><b>${st.trust}%</b><span>${lvl}</span></div><div class="rel-bar"><i style="width:${Math.max(4,Math.min(100,st.trust))}%"></i></div><div class="rel-g"><div class="rel-t"><b>${pc(st.ok)}</b><span>Completed orders</span></div><div class="rel-t"><b>${pc(st.ret)}</b><span>Returns</span></div><div class="rel-t"><b>${st.comp}</b><span>Complaints</span></div><div class="rel-t"><b>${st.sales}</b><span>Total sales</span></div></div><p class="rel-n">Based on completed orders, returns and complaints.</p></div>`)}
+const NV_ICP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 2.5h11.6a1 1 0 0 1 .8.4l2.1 2.9a1 1 0 0 1 .2.6V19a2.5 2.5 0 0 1-2.5 2.5H5.6A2.5 2.5 0 0 1 3.1 19V6.4a1 1 0 0 1 .2-.6l2.1-2.9a1 1 0 0 1 .8-.4Z"/><path d="M3.2 6.3h17.6"/><path d="m9 14.2 2.2 2.2 4-4.4"/></svg>',NV_ICR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.8 5.7v5.6c0 4.5 3 8 7.2 9.9 4.2-1.9 7.2-5.4 7.2-9.9V5.7Z"/><path d="m8.8 11.9 2.4 2.4 4.1-4.5"/></svg>';
+const nvSortBy={};
+const NV_SORTS=[['default','Featured'],['lo','Price: low to high'],['hi','Price: high to low']];
+function nvSortSheet(id){const cur=nvSortBy[id]||'default',ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  openSheet(`<div class="srt"><h3>Sort by</h3><div class="srt-g">${NV_SORTS.map(([k,l])=>`<button type="button" class="srt-r${cur===k?' on':''}" data-nvsortset="${id}:${k}"><span>${l}</span>${cur===k?ck:''}</button>`).join('')}</div></div>`)}
+function nvSorted(id){const n=DB.niches.find(x=>x.id===id);let ps=nProds(id);if(n&&isOwnN(n))ps=pcNicheOrder(n,ps);const m=nvSortBy[id]||'default';
+  if(m==='lo')ps=ps.slice().sort((a,b)=>a.price-b.price);else if(m==='hi')ps=ps.slice().sort((a,b)=>b.price-a.price);return ps}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-nvsort],[data-nvsortset],[data-pcmore],[data-pcact],[data-nvpur],[data-nvrel]');if(!t)return;
+  e.stopPropagation();e.preventDefault();const d=t.dataset;
+  if(d.nvpur){closeSheet();push('purch',d.nvpur);return}if(d.nvrel){nvRelSheet(d.nvrel);return}
+  if(d.nvsort){nvSortSheet(d.nvsort);return}
+  if(d.nvsortset){const[id,k]=d.nvsortset.split(':');nvSortBy[id]=k;closeSheet();
+    document.querySelectorAll('.nv-tabs [data-nvtab="products"][data-nid="'+id+'"]').forEach(b=>{const mn=b.closest('.nv-main'),g=mn&&mn.querySelector('.nv-pp .grid');if(g)g.innerHTML=nvSorted(id).map(p=>prodCard(p,true)).join('')});return}
+  if(d.pcmore){const p=DB.products.find(x=>x.id===d.pcmore);if(!p)return;const qa=p.seller!==DB.me.id,inCart=S.cart.includes(p.id);
+    openSheet(`<div class="srt"><h3>${esc(p.name)}</h3><div class="srt-g">${qa?`<button type="button" class="srt-r" data-pcact="cart:${p.id}"><span>${inCart?'Remove from cart':'Add to cart'}</span></button>`:''}<button type="button" class="srt-r" data-pcact="open:${p.id}"><span>View product</span></button><button type="button" class="srt-r" data-pcact="link:${p.id}"><span>Copy link</span></button></div></div>`);return}
+  if(d.pcact){const[a,id]=d.pcact.split(':');closeSheet();
+    if(a==='cart'){const b=document.querySelector('.pc [data-qadd="'+id+'"]');if(b)b.click()}
+    else if(a==='open')push('product',id,null);else toast('Link copied')}
+},true);
+</script>
+<style>
+/* ---- Niche products section: tabs, "Products / N items" row, calm cards ---- */
+.nv-sh{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.nv-sh b{font-size:21px;font-weight:700;letter-spacing:-.4px;color:var(--ink)}
+.nv-cnt{display:inline-flex;align-items:center;gap:4px;min-height:0;height:32px;padding:0 0 0 8px;background:none;box-shadow:none;font-size:15px;font-weight:450;color:var(--ink2)}
+.nv-cnt svg{width:17px;height:17px}
+html body .nv-pp .grid{gap:22px 12px}
+html body .nv-main .pc .img{border-radius:14px;margin-bottom:10px}
+html body .nv-main .pc .t{font-size:15px;font-weight:400;line-height:1.3;color:var(--ink)}
+html body .nv-main .pc .p{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 0;font-size:19px;font-weight:700;letter-spacing:-.3px}
+html body .nv-main .pc .qadd{display:none}
+html body .nv-main .pc .pc-more{flex:none;min-height:0;min-width:0;width:32px;height:28px;margin-right:-6px;display:grid;place-items:center;background:none;box-shadow:none;color:var(--ink2)}
+html body .nv-main .pc .pc-more svg{width:20px;height:20px}
+/* sheets */
+.srt h3{margin:4px 8px 14px;font-size:19px;font-weight:700;letter-spacing:-.3px;text-align:center}
+.srt-g{border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.srt-r{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:0;height:54px;padding:0 18px;background:none;border:0;font:inherit;font-size:16px;font-weight:550;color:var(--ink);text-align:start}
+.srt-r+.srt-r{border-top:1px solid var(--line)}
+.srt-r:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.srt-r svg{width:19px;height:19px}.srt-r.on span{font-weight:700}
+</style>
+<style>
+/* ---- Niche: tab bar profile-style (no rule under it), tighter rhythm, wider action row, smooth pointer swipe ---- */
+html body .nv-main.nv-main .nv-tabs{justify-content:center;gap:10px;margin:4px 0 0;padding:0;border-bottom:0;box-shadow:none}
+html body .nv-main.nv-main .nv-tabs button{flex:none;width:76px;height:44px}
+html body .nv-main.nv-main .nv-tabs button svg{width:24px;height:24px}
+html body .nv-main.nv-main .nv-tabs button::after{left:22%!important;right:22%!important;width:auto!important;margin-left:0!important;height:2px!important;bottom:0;background:var(--ink)!important}
+html body .nv-main.nv-main .nv-tabs button[aria-selected=true]::after{transform:scaleX(1)}
+html body .nv-main.nv-main .nv-actrow{margin:0 -4px 6px}
+html body .nv-main .nv-sh{margin:12px 0 12px}
+html body .nv-main .nv-bio{margin:0 0 4px}
+html body .scroll.nv .nv-main .nv-hd{margin:0 0 8px}
+html body .scroll.nv .nv-main .nv-srow{margin:0 0 10px}
+html body .nv-main .nv-mp{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+html body .nv-main .nv-tr.drag{cursor:grabbing}
+html body .nv-main .nv-tr>.nv-pp,html body .nv-main .nv-tr>.nv-pv{-webkit-user-drag:none}
+</style>
+<style>
+/* ---- Niche: sort arrow on the active products tab; videos laid out like products ---- */
+html body .nv-main.nv-main .nv-tabs button .nv-chv{display:none;width:14px;height:14px;margin-left:1px;flex:none}
+html body .nv-main.nv-main .nv-tabs button[data-nvtab=products][aria-selected=true]{display:flex;align-items:center;justify-content:center;gap:2px}
+html body .nv-main.nv-main .nv-tabs button[data-nvtab=products][aria-selected=true] .nv-chv{display:block}
+html body .nv-main .nv-tr>.nv-pp,html body .nv-main .nv-tr>.nv-pv{padding-top:12px}
+html body .nv-main .nv-vg{gap:20px 12px;padding:0}
+html body .nv-main .nv-v{aspect-ratio:4/5;border-radius:14px}
+html body .nv-main .nv-v .vt{font-size:14px;left:12px;right:12px;bottom:12px}
 </style>
 </body>
 
