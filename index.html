@@ -4467,7 +4467,7 @@ html[data-theme=dark] body .screen.detail[data-type=purch] :is(.scroll,.ms-hd){b
   <section class="screen" id="create" aria-label="Profile"></section>
 
   <!-- Global top bar: menu button + glass search (shrinks on scroll) -->
-  <div id="top" data-tab="market"><div class="pn"><div class="tb-row mkb"><button type="button" class="mkb-b" data-mkmenu aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 15.5h10"/></svg></button><span class="mkb-lg" aria-hidden="true"></span><div class="mkb-s" role="search"><button type="button" class="mkb-q" data-mksq aria-label="Search on Blex"><span class="mkb-t blex-logo" aria-hidden="true"></span><span class="mkb-qt">Search on <b>Blex</b></span></button><button type="button" class="mkb-cam" data-mkcam aria-label="Search with a photo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button></div><div class="mkb-r"><button type="button" class="mkb-b mkb-bell" data-mkbell aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em class="mkb-c" aria-hidden="true" hidden></em></button><button type="button" class="mkb-b" data-mkadd aria-label="Create" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><input id="q" type="hidden" aria-hidden="true"><img id="ttlPeek" alt="" hidden aria-hidden="true"></div></div>
+  <div id="top" data-tab="market"><div class="pn"><div class="tb-row mkb"><button type="button" class="mkb-b mkb-lb" data-mkmenu aria-label="Menu" aria-haspopup="dialog"><span class="mkb-lo blex-logo" aria-hidden="true"></span><svg class="mkb-mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 15.5h10"/></svg></button><span class="mkb-lg" aria-hidden="true"></span><div class="mkb-s" role="search"><button type="button" class="mkb-q" data-mksq aria-label="Search on Blex"><svg class="mkb-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="mkb-qt">Search on <b>Blex</b></span></button><button type="button" class="mkb-cam" data-mkcam aria-label="Search with a photo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button></div><div class="mkb-r"><button type="button" class="mkb-b mkb-bell" data-mkbell aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em class="mkb-c" aria-hidden="true" hidden></em></button><button type="button" class="mkb-b" data-mkadd aria-label="Create" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><input id="q" type="hidden" aria-hidden="true"><img id="ttlPeek" alt="" hidden aria-hidden="true"></div></div>
 <div id="pmScrim" hidden></div>
 <div id="pmenu" role="menu" hidden><button class="pm-i" role="menuitem" data-pm="chats"><svg class="ic"><use href="#i-chat"/></svg><span class="grow">Chats</span><span class="pm-n" id="pmChats" hidden></span></button><button class="pm-i" role="menuitem" data-pm="cart"><svg class="ic"><use href="#i-cart"/></svg><span class="grow">Cart</span><span class="pm-n" id="pmCart" hidden></span></button><button class="pm-i" role="menuitem" data-pm="notifs"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="grow">Notifications</span><span class="pm-n" id="pmNotifs" hidden></span></button><div class="pm-hr"></div><button class="pm-i" role="menuitem" data-pm="products"><svg class="ic"><use href="#i-box"/></svg><span class="grow">My products</span></button><button class="pm-i" role="menuitem" data-pm="niches"><svg class="ic"><use href="#i-grid"/></svg><span class="grow">My niches</span></button></div>
   <!-- Feed header (centered title + Explore / Following), hides on scroll down -->
@@ -10369,7 +10369,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
   function draw(){cur=null;d=null;busy=false;seq++;
     m.innerHTML=`<div class="lm-hd"><h2>Explore</h2><div class="lm-ha"><button type="button" class="lm-hi" data-lm="new" aria-label="Create">${HI.add}</button><button type="button" class="lm-hi" data-lm="find" aria-label="Search">${HI.find}</button></div></div>
     <div class="lm-bd"><div class="lm-q"><button type="button" class="lm-qb lm-qt" data-lm="saved" aria-label="Saved">${HI.book}<span>Saved</span></button><button type="button" class="lm-qb lm-qt" data-lm="notifs" aria-label="Notifications"><i class="lm-qi">${HI.bell}<b id="lmNfN" hidden></b></i><span>Notifications</span></button></div>
-      <section class="lm-c"><div class="lm-ls" id="lmG"></div><div class="lm-sp" id="lmSp"></div></section>
+      <h3 class="lm-ft" id="lmFt">Filter your search</h3><section class="lm-c" aria-labelledby="lmFt"><div class="lm-ls" id="lmG"></div><div class="lm-sp" id="lmSp"></div></section>
       <div class="lm-rs"><button type="button" class="lm-rc" id="lmClr" data-lm="reset">Clear filters</button></div></div>`;sync()}
 
   /* ---- open / close: one progress value p (0 = closed, 1 = open) drives the Explore page and the Market page together,
@@ -11404,7 +11404,7 @@ function pfTabBody(k){
   const E=(ico,t,sub,btn)=>`<div class="pf-emp"><span class="pf-emi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg></span><b>${t}</b>${sub?`<small>${sub}</small>`:''}${btn||''}</div>`;
   if(k==='f'){
     const V=DB.videos.filter(v=>v.mine&&(!window.asVidOwn||asVidOwn(v)===(S.as||null)));
-    if(!V.length)return E('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.8v6.4l5.2-3.2z"/>','No videos yet','Videos you publish with a product show here.');
+    if(!V.length)return E('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.8v6.4l5.2-3.2z"/>','No videos yet','','<p class="pf-nx">Show a product in action. <button type="button" class="pf-lk" data-pffeed>Post a video</button> and buyers see it here and in the Feed.</p>');
     return `<div class="pf-vg">${V.map(v=>{const p=v.ref&&v.ref[0]==='product'?prod(v.ref[1]):null;return `<button type="button" class="pf-vt"${p?` data-open="product:${p.id}"`:''} aria-label="${esc(v.title||'Video')}">${p?pimg(p):''}<span class="pf-vlk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${esc(String(v.likes||0))}</span></button>`}).join('')}</div>`}
   if(k==='s'){
     const v=savedItems();
@@ -11419,6 +11419,7 @@ function pfTabBody(k){
   if(!P.length)return E('<rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/>','No products yet','','<p class="pf-nx">Have something new to sell? <button type="button" class="pf-lk" data-pfpub>Publish a product</button> and buyers near you will see it.</p>');
   return pfGrid(P)}
 window.pfTabBody=pfTabBody;
+if(!window.pfGrid)window.pfGrid=P=>`<div class="pgx">${P.map(p=>`<button type="button" class="pgx-t" data-open="product:${p.id}" aria-label="${esc(p.name)}, ${money(p.price)}">${pimg(p)}</button>`).join('')}</div>`;   /* v88: defined early so a Profile drawn at start-up never fails */
 function pfTabs(){
   const n=pfTodo().length,T=S.as?[['p','Products'],['f','Feed'],['x','Sold']]:[['p','Products'],['f','Feed'],['s','Saved'],['h','History']],k=T.some(x=>x[0]===S.pfTab)?S.pfTab:'p';
   const TI={p:'<rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/>',h:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',f:'<rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M10 8.8v6.4l5.2-3.2z"/>',s:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',n:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',t:'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/>'};
@@ -17790,6 +17791,7 @@ html body .asx-a{position:absolute;width:1px;height:1px;overflow:hidden;clip:rec
       +`</div>`);
     const sh=document.getElementById('sheet');if(sh)sh.setAttribute('aria-label','New feed')}
 
+  window.blexFeedSheet=feedSheet;   /* v88: the Profile's empty Feed tab opens it */
   /* My purchase details: the form straight away; Back, Cancel and Save close it */
   function details(){try{openSide(true);meOpen();meEditStart();S.meCx=true}catch(e){console.error(e)}}
   const _mo=meOpen;meOpen=function(){S.meCx=false;return _mo.apply(this,arguments)};
@@ -20183,6 +20185,272 @@ html body #mkFab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #ob .au2-ca svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){#ob .au2-prog i.c::after{animation:none;transform:none}#ob .au2-card,#ob .au2-scrim{transition:none}}
 </style>
+<style id="v84">
+/* ===== v84: Messages — a bigger title; All + a light + under the search; conversation statuses (filter, long press, chat header) ===== */
+/* ---- the title ---- */
+html body section[data-type=chats] .ms-hd h1{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:30px}
+/* ---- the status colours: calm, soft, one hue each ---- */
+.cst-wait{--c:#E3A13B}.cst-conf{--c:#45A878}.cst-unconf{--c:#8C87DC}.cst-rej{--c:#E1727B}.cst-lost{--c:#8597AE}.cst-noint{--c:#B39E88}
+html[data-theme=dark] .cst-wait{--c:#EFB458}html[data-theme=dark] .cst-conf{--c:#5BC190}html[data-theme=dark] .cst-unconf{--c:#A39FF0}html[data-theme=dark] .cst-rej{--c:#EE8890}html[data-theme=dark] .cst-lost{--c:#9DAEC3}html[data-theme=dark] .cst-noint{--c:#C6B29C}
+.cst-dt{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,#9a9a9a);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#9a9a9a) 16%,transparent)}
+/* ---- the row under the search: All, the chosen status, the light + ---- */
+html body section[data-type=chats] .cst-row{display:flex;align-items:center;gap:8px;margin:0;padding:14px 16px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+html body section[data-type=chats] .cst-row::-webkit-scrollbar{display:none}
+html body section[data-type=chats] .cst-c{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:33px;min-width:0;min-height:0;margin:0;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;letter-spacing:0;line-height:1;white-space:nowrap;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 15%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s,box-shadow .18s,opacity .15s}
+html body section[data-type=chats] .cst-c[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 18.5%,transparent)}
+html[data-theme=dark] body section[data-type=chats] .cst-c{box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 22%,transparent)}
+html[data-theme=dark] body section[data-type=chats] .cst-c[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 28%,transparent)}
+html body section[data-type=chats] .cst-c:active{opacity:.6}
+html body section[data-type=chats] .cst-c .cst-dt{width:8px;height:8px;box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c) 18%,transparent)}
+html body section[data-type=chats] .cst-c.cst-in{animation:cstIn .36s cubic-bezier(.3,1.4,.5,1)}
+@keyframes cstIn{from{opacity:0;transform:scale(.72)}}
+html body section[data-type=chats] .cst-add{flex:none;display:grid;place-items:center;width:40px;height:33px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 3.5%,transparent);color:color-mix(in srgb,var(--ink) 32%,transparent);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+html[data-theme=dark] body section[data-type=chats] .cst-add{background:color-mix(in srgb,var(--ink) 7%,transparent);color:color-mix(in srgb,var(--ink) 40%,transparent)}
+html body section[data-type=chats] .cst-add svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+html body section[data-type=chats] .cst-add[aria-expanded=true]{color:color-mix(in srgb,var(--ink) 58%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body section[data-type=chats] .cst-add[aria-expanded=true] svg{transform:rotate(45deg)}
+html body section[data-type=chats] .cst-add:active{opacity:.6}
+/* a status is chosen: the Offers line steps aside, the list shows only that status */
+html body section[data-type=chats].cst-on .ms-ofw{display:none}
+html body section[data-type=chats] .cst-emp{display:flex;flex-direction:column;align-items:center;margin:54px 36px 0;text-align:center}
+html body section[data-type=chats] .cst-emp .cst-dt{width:14px;height:14px;margin-bottom:16px;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 14%,transparent)}
+html body section[data-type=chats] .cst-emp b{font-size:16px;font-weight:600;line-height:21px;color:var(--ink)}
+html body section[data-type=chats] .cst-emp p{margin:5px 0 0;font-size:14px;line-height:19px;color:var(--ink2)}
+/* ---- the dot on the photo ---- */
+html body section[data-type=chats] .ms-list .cst-rd{grid-area:av;grid-row:1/3;align-self:end;justify-self:end;position:relative;z-index:1;display:block;width:13px;height:13px;margin:0 0 1px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px var(--bg);pointer-events:none}
+html body section[data-type=chats] .ms-list .cst-rd.cst-new{animation:cstPop .46s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cstPop{from{transform:scale(0)}}
+/* ---- long press on a conversation ---- */
+html body section[data-type=chats] #chRows .ms-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .38s cubic-bezier(.3,.9,.4,1)}
+html body section[data-type=chats] #chRows .ms-r.cst-pr{transform:scale(.97)}
+html body section[data-type=chats] #chRows .ms-r.cst-lift{visibility:hidden}
+html body section[data-type=chats] .ms-list.cst-cw{position:absolute;z-index:71;margin:0;padding:0 10px;box-sizing:border-box;border-radius:18px;background:var(--bg);box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 16px 40px -14px rgba(0,0,0,.28);transform:scale(.97);transition:transform .42s cubic-bezier(.3,1.3,.5,1),opacity .2s ease;pointer-events:none}
+html[data-theme=dark] body section[data-type=chats] .ms-list.cst-cw{background:#1E2125;box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 16px 40px -14px rgba(0,0,0,.7)}
+html[data-theme=dark] body section[data-type=chats] .ms-list.cst-cw .cst-rd{box-shadow:0 0 0 2.5px #1E2125}
+html body section[data-type=chats] .ms-list.cst-cw.on{transform:scale(1.025)}
+html body section[data-type=chats] .ms-list.cst-cw.out{opacity:0;transform:scale(1);transition:opacity .2s ease,transform .2s ease}
+html body section[data-type=chats] .ms-list.cst-cw .ms-r{border:0;transform:none}
+/* ---- the window that drops down ---- */
+.cst-scr{position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.035);opacity:0;transition:opacity .24s ease;-webkit-tap-highlight-color:transparent}
+.cst-scr.deep{background:rgba(0,0,0,.12);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html[data-theme=dark] .cst-scr{background:rgba(0,0,0,.28)}
+html[data-theme=dark] .cst-scr.deep{background:rgba(0,0,0,.45)}
+.cst-scr.on{opacity:1}
+.cst-scr.out{opacity:0;transition:opacity .2s ease}
+.cst-pop{position:absolute;z-index:72;width:256px;max-width:calc(100% - 32px);box-sizing:border-box;padding:6px;border-radius:20px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 2px 8px rgba(0,0,0,.04),0 24px 54px -16px rgba(0,0,0,.3);transform-origin:var(--ox,24px) var(--oy,0px);opacity:0;transform:scale(.5);transition:opacity .16s ease,transform .4s cubic-bezier(.3,1.22,.45,1);outline:none}
+html[data-theme=dark] .cst-pop{background:#1E2125;box-shadow:0 0 0 .5px rgba(255,255,255,.09),0 24px 54px -16px rgba(0,0,0,.75)}
+.cst-pop.on{opacity:1;transform:none}
+.cst-pop.out{opacity:0;transform:scale(.92);transition:opacity .16s ease,transform .2s ease}
+.cst-pop .cst-h{margin:0;padding:9px 12px 6px;font-size:12.5px;font-weight:600;line-height:16px;letter-spacing:.1px;color:var(--ink2)}
+.cst-pop .cst-o{display:flex;align-items:center;gap:14px;width:100%;height:44px;min-width:0;min-height:0;margin:0;padding:0 12px 0 15px;border:0;border-radius:13px;background:none;box-shadow:none;color:var(--ink);font:inherit;font-size:15px;font-weight:400;letter-spacing:-.1px;line-height:1;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.cst-pop.on .cst-o{animation:cstO .32s cubic-bezier(.3,1,.5,1) calc(var(--i,0) * 22ms + 40ms) both}
+@keyframes cstO{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.cst-pop .cst-o:active,.cst-pop .cst-o:focus-visible{background:color-mix(in srgb,var(--ink) 5%,transparent);outline:none}
+html[data-theme=dark] .cst-pop .cst-o:active,html[data-theme=dark] .cst-pop .cst-o:focus-visible{background:rgba(255,255,255,.07)}
+.cst-pop .cst-l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cst-pop .cst-o[aria-checked=true] .cst-l{font-weight:600}
+.cst-pop .cst-o em{flex:none;font-style:normal;font-size:13px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cst-pop .cst-ck{flex:none;width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cst-pop .cst-dt{width:10px;height:10px;box-shadow:0 0 0 3.5px color-mix(in srgb,var(--c) 15%,transparent)}
+.cst-pop .cst-dt.cst-none{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 28%,transparent)}
+.cst-pop .cst-hr{height:.5px;margin:5px 12px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.cst-pop .cst-rm{color:var(--ink2)}
+/* ---- the status at the top of the chat ---- */
+html body section[data-type=chat] .np-tr small.cst-sm{display:flex;align-items:center;min-width:0;white-space:nowrap}
+html body section[data-type=chat] .np-tr .cst-w{flex:none}
+html body section[data-type=chat] .np-tr .cst-hb{position:relative;flex:0 1 auto;display:inline-flex;align-items:center;gap:4px;min-width:0;min-height:0;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+html body section[data-type=chat] .np-tr .cst-hb::before{content:"";position:absolute;inset:-12px -8px}
+html body section[data-type=chat] .np-tr .cst-hb:active{opacity:.55}
+html body section[data-type=chat] .np-tr .cst-hs{flex:none;margin:0 0 0 4px}
+html body section[data-type=chat] .np-tr .cst-hb .cst-dt{width:7px;height:7px;box-shadow:none}
+html body section[data-type=chat] .np-tr .cst-hl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body section[data-type=chat] .np-tr .cst-hl.on{color:color-mix(in srgb,var(--ink) 84%,transparent)}
+html body section[data-type=chat] .np-tr .cst-cv{flex:none;width:12px;height:12px;margin-left:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.3,1.2,.5,1)}
+html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.cst-pop,.cst-pop.on .cst-o,.cst-scr,html body section[data-type=chats] .ms-list.cst-cw,html body section[data-type=chats] .cst-c.cst-in,html body section[data-type=chats] .ms-list .cst-rd.cst-new{transition:opacity .01s;animation:none}.cst-pop.on .cst-o{opacity:1;transform:none}}
+</style>
+<script id="v84-js">
+/* ===== v84: conversation statuses — All + a light + on Messages, a window that drops down, long press on a conversation, the status at the top of the chat ===== */
+(function(){
+  const ST=[['wait','Awaiting confirmation'],['conf','Confirmed'],['unconf','Not confirmed'],['rej','Rejected'],['lost','Lost customer'],['noint','Not interested']];
+  const KEY='blex.chst';
+  let M={};try{M=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){M={}}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+  const get=sid=>{const k=M[String(sid)];return ST.some(s=>s[0]===k)?k:''};
+  const lab=k=>(ST.find(s=>s[0]===k)||['',''])[1];
+  const dot=(k,cls)=>`<i class="cst-dt${cls?' '+cls:''} cst-${k}" aria-hidden="true"></i>`;
+  const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const CK='<svg class="cst-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const DN='<svg class="cst-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const secC=()=>S.stack.find(e=>e.dataset.type==='chats');
+  S.cstF='';
+
+  /* ---- the row under the search ---- */
+  const rowHTML=()=>{const k=S.cstF||'';
+    return `<div class="cst-row" role="toolbar" aria-label="Conversation status"><button type="button" class="cst-c" data-cst="all" aria-pressed="${!k}">All</button>`+
+      (k?`<button type="button" class="cst-c cst-sel" data-cst="pick" aria-pressed="true" aria-haspopup="menu" aria-label="${lab(k)}, change the status">${dot(k)}<span>${lab(k)}</span></button>`:'')+
+      `<button type="button" class="cst-add" data-cst="add" aria-haspopup="menu" aria-expanded="false" aria-label="Filter by status">${PLUS}</button></div>`};
+  const _cv=chatsView;chatsView=function(){S.cstF='';const h=_cv.apply(this,arguments),at=h.indexOf('<div class="ms-ofw">')>=0?'<div class="ms-ofw">':'<div id="chRows">';return h.replace(at,rowHTML()+at)};
+  const _cp=chPass;chPass=function(x){return _cp.apply(this,arguments)&&(!S.cstF||get(x.c.sid)===S.cstF)};
+  const _cl=chList;chList=function(){const h=_cl.apply(this,arguments);
+    return h.replace(/(<button type="button" class="ms-r[^"]*" data-open="chat:([^"]*)">)/g,(m,a,sid)=>{const k=get(sid);return k?a+`<i class="cst-rd cst-${k}" role="img" aria-label="${lab(k)}"></i>`:a})};
+  const _cr=chRows;chRows=function(){const h=_cr.apply(this,arguments);
+    if(!S.cstF||/class="ms-r/.test(h)||(S.chQ||'').trim())return h;const k=S.cstF;
+    return `<div class="cst-emp">${dot(k)}<b>No “${lab(k)}” conversations</b><p>Long press a conversation, or tap its status at the top of the chat, to give it one.</p></div>`};
+  function applyF(sec,fresh){sec=sec||secC();if(!sec)return;sec.classList.toggle('cst-on',!!S.cstF);
+    const r=sec.querySelector('.cst-row');if(r){r.outerHTML=rowHTML();const s=sec.querySelector('.cst-row .cst-sel');if(s&&fresh)s.classList.add('cst-in')}
+    try{chRefresh()}catch(e){}}
+
+  /* ---- the status at the top of the chat ---- */
+  const hbIn=sid=>{const k=get(sid);return `<span class="cst-hs" aria-hidden="true">·</span>`+(k?`${dot(k)}<span class="cst-hl on">${lab(k)}</span>`:`<span class="cst-hl">Add status</span>`)+DN};
+  const hbAria=sid=>{const k=get(sid);return k?`Status: ${lab(k)}. Change`:'Add a status to this conversation'};
+  const _chv=chatView;chatView=function(sid){const h=_chv.apply(this,arguments);
+    return h.replace(/<small>(Buyer|Seller)<\/small>/,(m,w)=>`<small class="cst-sm"><span class="cst-w">${w}</span><button type="button" class="cst-hb" data-csth="" data-sid="${esc(String(sid))}" aria-haspopup="menu" aria-expanded="false" aria-label="${hbAria(sid)}">${hbIn(sid)}</button></small>`)};
+  function hdrUp(sid){document.querySelectorAll('section[data-type=chat] .cst-hb').forEach(b=>{if(b.dataset.sid===String(sid)){b.innerHTML=hbIn(sid);b.setAttribute('aria-label',hbAria(sid))}})}
+
+  function setSt(sid,k){sid=String(sid);if(k)M[sid]=k;else delete M[sid];save();
+    try{chRefresh()}catch(e){}
+    if(k)document.querySelectorAll('section[data-type=chats] #chRows .ms-r').forEach(r=>{if(r.dataset.open==='chat:'+sid){const d=r.querySelector('.cst-rd');if(d)d.classList.add('cst-new')}});
+    hdrUp(sid)}
+  window.chStatus={list:ST,get,label:lab,set:setSt};
+
+  /* ---- the window ---- */
+  let MN=null;
+  function close(fast){if(!MN)return;const m=MN;MN=null;if(m.sec.scrollLeft)m.sec.scrollLeft=0;
+    if(m.anchor&&m.anchor.hasAttribute('aria-expanded'))m.anchor.setAttribute('aria-expanded','false');
+    if(m.row)m.row.classList.remove('cst-lift');
+    [m.pop,m.scr,m.cw].forEach(e=>{if(!e)return;if(fast){e.remove();return}e.classList.remove('on');e.classList.add('out');setTimeout(()=>e.remove(),230)});
+    if(m.ret&&m.ret.isConnected&&!fast)try{m.ret.focus({preventScroll:true})}catch(e){}}
+  function open(o){close(true);
+    const sec=o.sec;if(!sec)return;const sr=sec.getBoundingClientRect(),filt=o.mode==='filter',cur=filt?(S.cstF||''):get(o.sid);
+    const cnt={};if(filt)try{chItems().forEach(x=>{const k=get(x.c.sid);if(k)cnt[k]=(cnt[k]||0)+1})}catch(e){}
+    const items=ST.map(([k,l],i)=>`<button type="button" role="menuitemradio" aria-checked="${k===cur}" class="cst-o" data-csto="${k}" style="--i:${i}">${dot(k)}<span class="cst-l">${l}</span>${k===cur?CK:(filt&&cnt[k]?`<em aria-label="${cnt[k]} conversation${cnt[k]>1?'s':''}">${cnt[k]}</em>`:'')}</button>`).join('');
+    const foot=!filt&&cur?`<div class="cst-hr" aria-hidden="true"></div><button type="button" role="menuitem" class="cst-o cst-rm" data-csto="" style="--i:6"><i class="cst-dt cst-none" aria-hidden="true"></i><span class="cst-l">Remove status</span></button>`:'';
+    const scr=document.createElement('div');scr.className='cst-scr'+(o.row?' deep':'');scr.setAttribute('aria-hidden','true');sec.appendChild(scr);
+    let cw=null;
+    if(o.row){const rr=o.row.getBoundingClientRect();cw=document.createElement('div');cw.className='ms-list cst-cw';cw.setAttribute('aria-hidden','true');
+      const c=o.row.cloneNode(true);c.removeAttribute('data-open');c.classList.remove('cst-pr');c.tabIndex=-1;cw.appendChild(c);
+      Object.assign(cw.style,{left:(rr.left-sr.left-10)+'px',top:(rr.top-sr.top)+'px',width:(rr.width+20)+'px'});sec.appendChild(cw);o.row.classList.add('cst-lift')}
+    const pop=document.createElement('div');pop.className='cst-pop';pop.setAttribute('role','menu');pop.tabIndex=-1;
+    pop.setAttribute('aria-label',filt?'Filter by status':'Set status');
+    pop.innerHTML=`<p class="cst-h">${filt?'Filter by status':'Set status'}</p>${items}${foot}`;sec.appendChild(pop);
+    const W=sr.width,H=sr.height,pw=pop.offsetWidth,ph=pop.offsetHeight,ar=(cw||o.anchor).getBoundingClientRect();
+    const ax=ar.left-sr.left,ay=ar.top-sr.top,ab=ar.bottom-sr.top;
+    let left=o.row?ax+10+64:ax-4;left=Math.max(16,Math.min(left,W-16-pw));
+    const bot=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bot'))||0;
+    let top=ab+8,up=false;if(top+ph>H-16-bot&&ay-8-ph>16){top=ay-8-ph;up=true}
+    if(top+ph>H-16)top=Math.max(16,H-16-ph);
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    const ox=Math.max(14,Math.min(pw-14,(o.row?ax+10+64+18:ax+ar.width/2)-left));pop.style.setProperty('--ox',ox+'px');pop.style.setProperty('--oy',up?ph+'px':'0px');
+    MN={sec,pop,scr,cw,row:o.row||null,mode:o.mode,sid:o.sid,anchor:o.anchor,ret:o.ret||o.anchor};
+    if(o.anchor&&o.anchor.hasAttribute('aria-expanded'))o.anchor.setAttribute('aria-expanded','true');
+    if(o.mode==='filter'){const a=sec.querySelector('.cst-add');if(a)a.setAttribute('aria-expanded','true')}
+    pop.offsetWidth;requestAnimationFrame(()=>{scr.classList.add('on');pop.classList.add('on');if(cw)cw.classList.add('on')});
+    try{pop.focus({preventScroll:true})}catch(e){}}
+
+  /* ---- taps ---- */
+  let LPF=0;
+  const ROW='section[data-type=chats] #chRows .ms-r[data-open^="chat:"]';
+  document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+    if(Date.now()-LPF<700&&T.closest(ROW)){e.preventDefault();e.stopPropagation();return}
+    const o=T.closest('.cst-o');if(o&&MN&&MN.pop.contains(o)){e.preventDefault();e.stopPropagation();const k=o.dataset.csto,m=MN;
+      if(m.mode==='filter'){const was=S.cstF;S.cstF=k===was?'':k;close();applyF(m.sec,!!S.cstF&&S.cstF!==was);const sc=m.sec.querySelector('.ms-pg');if(sc&&sc.scrollTop>0)sc.scrollTo({top:0,behavior:'smooth'})}
+      else{close();setSt(m.sid,k)}return}
+    if(T.closest('.cst-scr')){e.preventDefault();e.stopPropagation();close();return}
+    if(MN&&MN.pop.contains(T)){e.stopPropagation();return}
+    const c=T.closest('section[data-type=chats] [data-cst]');if(c){e.preventDefault();e.stopPropagation();const sec=c.closest('section');
+      if(c.dataset.cst==='all'){if(S.cstF){S.cstF='';applyF(sec)}return}
+      open({sec,anchor:c.dataset.cst==='add'?c:(sec.querySelector('.cst-add')||c),mode:'filter',ret:c});return}
+    const hb=T.closest('section[data-type=chat] [data-csth]');if(hb){e.preventDefault();e.stopPropagation();open({sec:hb.closest('section'),anchor:hb,mode:'set',sid:hb.dataset.sid});return}},true);
+  document.addEventListener('keydown',e=>{if(!MN)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){const b=[...MN.pop.querySelectorAll('.cst-o')],i=b.indexOf(document.activeElement);e.preventDefault();
+      const n=e.key==='ArrowDown'?(i<0?0:Math.min(b.length-1,i+1)):(i<0?b.length-1:Math.max(0,i-1));if(b[n])b[n].focus()}},true);
+
+  /* ---- long press on a conversation ---- */
+  let LP=null;
+  const lpEnd=()=>{if(!LP)return;clearTimeout(LP.t1);clearTimeout(LP.t2);LP.r.classList.remove('cst-pr');LP=null};
+  function fromRow(r){const sid=(r.dataset.open||'').slice(5);if(!sid)return;LPF=Date.now();try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(8)}catch(e){}
+    open({sec:r.closest('section'),anchor:r,row:r,mode:'set',sid,ret:r})}
+  document.addEventListener('pointerdown',e=>{if(e.button!==0||MN)return;const r=e.target.closest&&e.target.closest(ROW);if(!r)return;lpEnd();
+    const x=e.clientX,y=e.clientY;
+    LP={r,x,y,id:e.pointerId,t1:setTimeout(()=>{if(LP&&LP.r===r)r.classList.add('cst-pr')},120),t2:setTimeout(()=>{if(!LP||LP.r!==r)return;lpEnd();fromRow(r)},460)}},true);
+  document.addEventListener('pointermove',e=>{if(LP&&e.pointerId===LP.id&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>8)lpEnd()},true);
+  document.addEventListener('pointerup',lpEnd,true);document.addEventListener('pointercancel',lpEnd,true);
+  document.addEventListener('scroll',lpEnd,true);
+  document.addEventListener('contextmenu',e=>{const r=e.target.closest&&e.target.closest(ROW);if(!r)return;e.preventDefault();if(MN||Date.now()-LPF<700)return;lpEnd();fromRow(r)},true);
+})();
+</script>
+<style id="v85">
+/* ===== v85: Market top — the search shaped like the Messages field; the Blex logo in the menu's place, the menu when you scroll down ===== */
+#top .mkb{grid-template-columns:auto minmax(0,1fr);gap:6px}
+/* ---- the field: 44 tall, 15 corners, the search lens at 14, the words at 46 (as on Messages) ---- */
+#top .mkb-s{height:44px;border-radius:15px;box-shadow:none;background:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+html:not([data-theme=dark]) #top .mkb-s{background:color-mix(in srgb,var(--ink) 4.5%,var(--bg))}
+#top .mkb-s:has(.mkb-q:active){transform:scale(.99)}
+#top .mkb-q{gap:0;padding:0 8px 0 0;border-radius:15px 0 0 15px;font-size:16px;font-weight:400;line-height:20px;color:#7c7c7c}
+html:not([data-theme=dark]) #top .mkb-q{color:#8e8e8e}
+#top .mkb-si{flex:none;width:20px;height:20px;margin:0 12px 0 14px;color:inherit}
+#top .mkb-qt{letter-spacing:0}
+#top .mkb-qt b{font-weight:inherit;color:inherit}
+#top .mkb-cam{width:46px;height:44px;padding:0 3px 0 0;border-radius:0 15px 15px 0}
+#top .mkb-cam::before{display:none}
+#top .mkb-cam svg{width:22px;height:22px;stroke-width:1.8}
+/* ---- the logo in the menu's place; scrolling down puts the menu back ---- */
+#top .mkb-lb .mkb-lo{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(14,139,169,.28));transition:transform .5s cubic-bezier(.3,1.3,.5,1) .06s,opacity .28s ease .06s}
+[data-theme=dark] #top .mkb-lb .mkb-lo{filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+#top .mkb-lb .mkb-mi{opacity:0;transform:translateY(-12px) scale(.85);transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .16s ease}
+#top.mkb-sc .mkb-lb .mkb-lo{opacity:0;transform:translateY(14px) scale(.7);transition:transform .26s cubic-bezier(.4,0,.6,1),opacity .18s ease}
+#top.mkb-sc .mkb-lb .mkb-mi{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.3,.5,1) .06s,opacity .28s ease .06s}
+@media (prefers-reduced-motion:reduce){#top .mkb-lb .mkb-lo,#top .mkb-lb .mkb-mi,#top.mkb-sc .mkb-lb .mkb-lo,#top.mkb-sc .mkb-lb .mkb-mi{transform:none;transition:opacity .15s ease}}
+</style>
+<script id="v85-js">
+/* ===== v85: the Market's logo follows the bottom bar: scrolling down (the bar hides) shows the menu; scrolling up or the top brings the logo back.
+   The logo and the menu are one button (data-mkmenu): both open the half page from the left. ===== */
+(function(){
+  const bar=document.getElementById('bar'),top=document.getElementById('top');if(!bar||!top)return;
+  const sync=()=>top.classList.toggle('mkb-sc',bar.classList.contains('mkh'));
+  new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['class']});sync();
+})();
+</script>
+<style id="v86">
+/* ===== v86: the Market is white in light mode (the other pages keep their colours) ===== */
+html:not([data-theme=dark]) body #market{--bg:#fff;background-color:#fff}
+html:not([data-theme=dark]) body #top[data-tab=market]{--bg:#fff}
+</style>
+<style id="v87">
+/* ===== v87: the half page is white in light mode too; "Filter your search" above Wilaya · Price · Categories ===== */
+html:not([data-theme=dark]) body #lmenu{--bg:#fff;background-color:#fff}
+html body #lmenu .lm-ft{margin:24px 0 11px;padding:0 6px;font-size:16px;font-weight:600;line-height:20px;letter-spacing:-.2px;color:var(--ink)}
+</style>
+<style id="v88">
+/* ===== v88: Profile fixes — Clear in the logo colour; no seam under the header at rest; Sold on sold product tiles; Feed empty state with its link ===== */
+/* History "Clear" was Facebook blue (#1877F2): now the logo colour, like Edit profile and Publish a product */
+html body #create .pf-hh .pf-hc{color:var(--logo,#0E8BA9)}
+html[data-theme=dark] body #create .pf-hh .pf-hc{color:color-mix(in srgb,var(--logo,#0E8BA9) 78%,#fff)}
+/* at the top of the page nothing slides under the header and the tabs, so their copy of the page glow is not drawn (it left a line in dark mode) */
+html body #create:not(.pf-scl) .pf-h,html body #create:not(.pf-scl) .pf-tabs2{background:none!important}
+/* a sold product says so on its picture (the niche Sold tab already says it in its title) */
+html body .pgx-t .pgx-sb{position:absolute;left:7px;top:7px;z-index:1;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.56);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:600;line-height:14px;letter-spacing:.1px;pointer-events:none}
+html body .pgx-t.sold>img,html body .pgx-t.sold>svg{filter:brightness(.93) saturate(.9)}
+html body .pf-sold .pgx-t .pgx-sb{display:none}
+html body .pf-sold .pgx-t.sold>img,html body .pf-sold .pgx-t.sold>svg{filter:none}
+</style>
+<script id="v88-js">
+/* ===== v88: Profile fixes ===== */
+(function(){
+  /* sold products carry a small "Sold" on their picture */
+  window.pfGrid=P=>`<div class="pgx">${P.map(p=>`<button type="button" class="pgx-t${p.sold?' sold':''}" data-open="product:${p.id}" aria-label="${esc(p.name)}, ${money(p.price)}${p.sold?', sold':''}">${pimg(p)}${p.sold?'<span class="pgx-sb" aria-hidden="true">Sold</span>':''}</button>`).join('')}</div>`;
+  /* the header and tabs draw their cover only once the page has moved */
+  const scl=()=>{const c=document.getElementById('create');if(c)c.classList.toggle('pf-scl',c.scrollTop>0.5)};
+  document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='create')scl()},true);
+  const _ra=renderActivity;renderActivity=function(){const r=_ra.apply(this,arguments);scl();requestAnimationFrame(scl);return r};
+  scl();
+  /* the empty Feed tab's link opens New feed (choose the product, then the video) */
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#create [data-pffeed]');if(!b)return;e.preventDefault();e.stopPropagation();
+    try{if(window.blexFeedSheet)blexFeedSheet();else createSheet()}catch(_){}},true);
+})();
+</script>
 </body>
 
 </html>
