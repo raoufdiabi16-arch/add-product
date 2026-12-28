@@ -4864,7 +4864,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ayr]');if(
 
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='create')pcProg(e.target)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cr-soon]');if(b)toast(b.dataset.crSoon+' are coming soon')});
-function syncChrome(){try{mkBarSync()}catch(e){}reelSync();try{fvhSync()}catch(e){}try{actRefresh()}catch(e){}if(S.tab==='market'){const tp=$('#top'),mk=$('#market');if(tp&&mk){tp.classList.toggle('sm',mk.scrollTop>24);if(mk.scrollTop<6)tp.classList.remove('tbh')}}const root=!S.stack.length,dp=dockPage();$('#bar').classList.toggle('onfeed',S.tab==='feed'&&!dp);$('#bar').classList.toggle('hide',(!root&&!dp)||S.tab==='ai'||(dp==='buys'&&!!S.stack[0].querySelector('#buxPg.on')));if(typeof barUI!=='undefined')barUI.sync(dp||S.tab);$('#top').classList.toggle('hide',!(root&&S.tab!=='feed'&&S.tab!=='create'));$('#top').dataset.tab=S.tab;const fo=root&&S.tab==='feed';$('#feedTop').classList.toggle('on',fo);if(fo){S.lastFeed=$('#feed').scrollTop;feedHdr(true)}const sc=document.getElementById(S.tab==='ai'?'aiScroll':S.tab);const st=sc?sc.scrollTop:0;const top=$('#top');top.classList.toggle('sm',!!sc&&S.tab!=='feed'&&st>24);if(S.tab!=='market'||st<6)top.classList.remove('tbh')}
+function syncChrome(){try{mkBarSync()}catch(e){}reelSync();try{fvhSync()}catch(e){}try{actRefresh()}catch(e){}if(S.tab==='market'){const tp=$('#top'),mk=$('#market');if(tp&&mk){tp.classList.toggle('sm',mk.scrollTop>24);if(mk.scrollTop<6)tp.classList.remove('tbh')}}const root=!S.stack.length,dp=dockPage();$('#bar').classList.toggle('onfeed',false);$('#bar').classList.toggle('hide',(!root&&!dp)||S.tab==='ai'||(dp==='buys'&&!!S.stack[0].querySelector('#buxPg.on')));if(typeof barUI!=='undefined')barUI.sync(dp||S.tab);$('#top').classList.toggle('hide',!(root&&S.tab!=='feed'&&S.tab!=='create'));$('#top').dataset.tab=S.tab;const fo=root&&S.tab==='feed';$('#feedTop').classList.toggle('on',fo);if(fo){S.lastFeed=$('#feed').scrollTop;feedHdr(true)}const sc=document.getElementById(S.tab==='ai'?'aiScroll':S.tab);const st=sc?sc.scrollTop:0;const top=$('#top');top.classList.toggle('sm',!!sc&&S.tab!=='feed'&&st>24);if(S.tab!=='market'||st<6)top.classList.remove('tbh')}
 function setTab(t){
   S.tab=t;if(t==='create'){S.crPend=false;const ce=$('#create');if(!ce.firstElementChild||S.ayStamp!==ayStamp())renderActivity()}syncChrome();if(S.side)renderSide();
   $$('.screen:not(.detail)').forEach(s=>s.classList.toggle('active',s.id===t));
@@ -5567,7 +5567,7 @@ function reelHTML(v){
     ${TAG.layer(v)}
     <div class="rv-hd"><div class="rv-r1"><i class="rv-sp"></i><div class="rv-tabs" role="tablist"><button role="tab" class="${S.fmode==='fol'?'':'on'}" data-vxtab="all" aria-selected="${S.fmode!=='fol'}">Feed</button><button role="tab" class="${S.fmode==='fol'?'on':''}" data-vxtab="fol" aria-selected="${S.fmode==='fol'}">Following</button></div><button class="rv-ib" data-vxsearch aria-label="Search">${ic('search')}</button></div></div>
     <div class="rv-stack"><div class="rv-cap">${idRow}<p>${esc(v.text||v.title)}</p></div></div>
-    <div class="rv-sw"><div class="rv-side"><div class="rs-g"><button class="rs-b like${S.liked[v.id]?' on':''}" data-like="${v.id}" aria-label="Like">${VX_HEART}</button><button class="rs-n${S.liked[v.id]?' on':''}" data-vxstats="${v.id}" aria-label="Likes and views"><small data-lc="${v.id}">${fmtK(vxLikes(v))}</small></button></div><button class="rs-b" data-vxcm="${v.id}" aria-label="Comments">${VX_BUB}<small data-cn="${v.id}">${fmtK(cmCount(v.id))}</small></button><button class="rs-b" data-vxshare="${v.id}" aria-label="Share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><small data-sn="${v.id}">${fmtK(parseK(v.shares||0))}</small></button><button class="rs-b rs-save${S.saved[v.ref[0]+':'+v.ref[1]]?' on':''}" data-save="${v.ref[0]}:${v.ref[1]}" data-vid="${v.id}" aria-label="Save" aria-pressed="${!!S.saved[v.ref[0]+':'+v.ref[1]]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v17l-7-4.8-7 4.8z"/></svg><small data-svn="${v.id}">${fmtK(vxSaves(v))}</small></button><button class="rs-b" data-vxmore="${v.id}" aria-label="More">${ic('dots')}</button></div></div></article>`}
+    <div class="rv-sw"><div class="rv-side"><div class="rs-g"><button class="rs-b like${S.liked[v.id]?' on':''}" data-like="${v.id}" aria-label="Like">${VX_HEART}</button><button class="rs-n${S.liked[v.id]?' on':''}" data-vxstats="${v.id}" aria-label="Likes and views"><small data-lc="${v.id}">${fmtK(vxLikes(v))}</small></button></div><button class="rs-b" data-vxcm="${v.id}" aria-label="Comments">${VX_BUB}<small data-cn="${v.id}">${fmtK(cmCount(v.id))}</small></button><button class="rs-b" data-vxshare="${v.id}" aria-label="Share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><small data-sn="${v.id}">${fmtK(parseK(v.shares||0))}</small></button><button class="rs-b rs-save${S.saved[v.ref[0]+':'+v.ref[1]]?' on':''}" data-save="${v.ref[0]}:${v.ref[1]}" data-vid="${v.id}" aria-label="Save" aria-pressed="${!!S.saved[v.ref[0]+':'+v.ref[1]]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v17l-7-4.8-7 4.8z"/></svg><small data-svn="${v.id}">${fmtK(vxSaves(v))}</small></button><button class="rs-b" data-vxmore="${v.id}" aria-label="More">${ic('dots')}</button></div></div></article>`}
 
 /* ---- sheets (comments, send, more) ---- */
 const VX={vid:null,sort:'top',reply:null};
@@ -7936,12 +7936,10 @@ function buxOv(el,on){const o=$('#buxPg',el);if(!o)return;if(on)o.innerHTML=buxO
 function buxBar(){const b=$('#bar');if(!b||dockPage()!=='buys')return;b.classList.toggle('hide',!!S.stack[0].querySelector('#buxPg.on'))}
 function buysView(){
   S.buQ='';S.buV='orders';
-  return `<div class="scroll np bux ms-pg"><header class="ms-hd"><button type="button" class="ms-bk" data-act="back" aria-label="Back">${msI('back')}</button><h1>My purchases</h1>
-      <button type="button" class="ms-new${buUnread()?' act':''}" id="buxFl" data-bu="ovo" aria-label="Orders overview">${msI('pen')}<i class="ms-dot"></i></button></header>
+  return `<div class="scroll np bux ms-pg"><header class="ms-hd"><button type="button" class="ms-bk" data-act="back" aria-label="Back">${msI('back')}</button><h1>My purchases</h1></header>
     <div class="ms-qw"><label class="ms-q">${msI('search')}<input id="buxq" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-label="Search orders and messages"></label><button type="button" class="ms-sx" data-bu="sx" aria-label="Clear search">${msI('x')}</button></div>
     <div id="buxSub">${buxSubHTML()}</div>
     <div class="od-wrap" id="buxList">${buxBody()}</div></div>
-    <div class="ms-ov nt-ov bux-pg" id="buxPg" aria-hidden="true"></div>
     <div class="ms-ss" id="buSs" aria-hidden="true"><div id="buSb"></div></div>`}
 /* ============ NOTIFICATIONS: same structure and look as Messages ============ */
 Object.assign(MS_I,{
@@ -9708,8 +9706,8 @@ function pdpView(p,n,own,ab){
   const gal=`<div class="galw"><div class="gal" id="gal">${ph.map((v,i)=>{const u=prodImg(p,i);return `<div class="slide${u&&upl?' sl-fit':''}">${u?`${upl?`<i class="sl-bk" aria-hidden="true" style="background-image:url(&quot;${u}&quot;)"></i>`:''}<img src="${u}" alt="" style="width:100%;height:100%;object-fit:${fit};display:block">`:scene(p.art,p.h,i)}</div>`}).join('')}</div>${stkPhoto(p)}${galInd(p)}${p.sold?'<span class="pdp-sold">Sold</span>':''}</div>`;
   const ths=p.gal==='thumbs'&&(p.photos||[]).length>1?`<div class="gths">${p.photos.map((u,i)=>`<button type="button" class="gth${i?'':' on'}" data-gth="${i}" aria-label="Photo ${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:'';
   /* name, stars, price. The number of reviews opens the reviews page */
-  const rt=r.v?`<button type="button" class="pdp-rt" data-open="reviews:${p.id}" aria-label="Rated ${r.v.toFixed(1)} out of 5${r.n?', '+r.n+' '+rs:''}. Open the reviews">${pdpStars(r.v)}<b>${r.v.toFixed(1)}</b><u>${r.n?r.n+' '+rs:'Reviews'}</u></button>`
-    :`<div class="pdp-rt">${pdpStars(0)}<span>No reviews yet</span></div>`;
+  const rt=r.v?`<button type="button" class="pdp-rt" data-open="reviews:${p.id}" aria-label="Rated ${r.v.toFixed(1)} out of 5${r.n?', '+r.n+' '+rs:''}. Open the reviews"><span class="pdp-st pdp-s1" aria-hidden="true"><i class="f"></i></span><b>${r.v.toFixed(1)}</b><span class="pdp-rn">${r.n?r.n+' '+rs:'Reviews'}</span></button>`
+    :`<div class="pdp-rt"><span class="pdp-st pdp-s1" aria-hidden="true"><i></i></span><span class="pdp-rn">No reviews yet</span></div>`;
   const cmp=+p.cmp||0,off=cmp>p.price?Math.round((1-p.price/cmp)*100):0;
   const pr=`<div class="pdp-pr"><b class="pp">${money(p.price)}</b>${off?`<s>${money(cmp)}</s><span class="pdp-off">−${off}%</span>`:''}</div>`;
   const bl=own?pcBadgesFor(p,'page'):[],badges=bl.length?`<div class="pcb-row">${bl.map(b=>`<span class="pcb ${b.sh==='ribbon'?'rib':b.sh==='tag'?'tg':''}" style="--bc:${pcBc(b.c)}">${esc(b.t)}</span>`).join('')}</div>`:'';
@@ -9741,7 +9739,7 @@ function pdpView(p,n,own,ab){
 /* the header: back, and a three-dot menu in a thin circle */
 const PDP_DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>';
 const PDP_MSG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.95 10.05a7 7 0 0 1 1.412 7.872 1 1 0 0 0-.058.787l.675 2.089a1 1 0 0 1-1.236 1.168l-2.155-.631a1 1 0 0 0-.745.06 7 7 0 0 1-7.793-1.445"/><path d="M2.696 12.708a1 1 0 0 0-.058-.785 7 7 0 1 1 3.518 3.473 1 1 0 0 0-.744-.061l-2.155.63a1 1 0 0 1-1.236-1.167z"/></svg>';
-function pdpTop(p){return `<div class="topbtns"><button class="gbtn glass" data-act="back" aria-label="Back">${ic('back')}</button><button type="button" class="pdp-dots" data-pdm="${p.id}" aria-haspopup="dialog" aria-label="More options">${PDP_DOTS}</button></div>`}
+function pdpTop(p){return `<div class="topbtns"><button class="gbtn glass" data-act="back" aria-label="Back">${ic('back')}</button><span class="pdp-tr"><button type="button" class="pdp-srch" data-pdsrch="${p.id}" aria-label="Search for ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="pdp-dots" data-pdm="${p.id}" aria-haspopup="dialog" aria-label="More options">${PDP_DOTS}</button></span></div>`}
 /* the menu: save, cart, interested, not interested, report */
 const PDM_I={save:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',cart:'<path d="M2.048 18.566A2 2 0 0 0 4 21h16a2 2 0 0 0 1.952-2.434l-2-9A2 2 0 0 0 18 8H6a2 2 0 0 0-1.952 1.566z"/><path d="M8 11V6a4 4 0 0 1 8 0v5"/>',
   up:'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
@@ -10281,7 +10279,7 @@ function showResults(q){
   if(fresh){el=document.createElement('section');el.className='screen detail sl-r';el.dataset.type='sres';el.dataset.id=''}
   const R=srsFind(q),k=['p','v','s'].find(x=>R[x].length)||'p';
   el.innerHTML=`<div class="srs-top"><button type="button" class="srs-box" data-srsedit>${ic('search','sm')}<span>${esc(q)}</span></button><button type="button" class="srs-back" data-act="back" aria-label="Back">${SRS_AR}</button></div>
-    <div class="srs-tabs" role="tablist">${Object.keys(SRS_T).map(x=>`<button type="button" role="tab" data-srst="${x}" aria-label="${SRS_T[x][0]}" aria-selected="${x===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SRS_T[x][1]}</svg></button>`).join('')}</div>
+    <div class="srs-tabs" role="tablist">${Object.keys(SRS_T).map(x=>`<button type="button" role="tab" data-srst="${x}" aria-label="${SRS_T[x][0]}" aria-selected="${x===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${window.srsIco?srsIco(x):SRS_T[x][1]}</svg></button>`).join('')}</div>
     <div class="scroll srs-scroll">${srsBody(k,q,R)}</div>`;
   el._q=q;
   if(fresh){
@@ -12230,7 +12228,7 @@ function nvRelSheet(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const 
   const ch='<svg class="rt-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   const rows=nProds(n.id).map(p=>[p,pdpRating(p)]).filter(x=>x[1].v&&x[1].n).map(([p,q])=>`<button type="button" class="rt-p" data-nvrv="${p.id}" aria-label="${esc(p.name)}, rated ${q.v.toFixed(1)}, ${q.n} reviews. Open the reviews"><span class="rt-n">${esc(p.name)}</span><span class="rt-v">${NV_STAR}<b>${q.v.toFixed(1)}</b><em>(${q.n})</em></span>${ch}</button>`).join('');
   openSheet(`<div class="srt rel rt"><h3>Rating</h3>${r?`<div class="rt-hd"><div class="rt-big">${NV_STAR}<b>${r.v.toFixed(1)}</b></div><span>${r.n} ${r.n===1?'review':'reviews'} from buyers</span></div>${rows?`<div class="rt-g">${rows}</div>`:''}`:`<div class="rt-hd rt-0"><b>${st.sales?'No ratings yet':'New seller'}</b><span>Ratings appear after buyers review this niche\u2019s products.</span></div>`}<div class="rel-g"><div class="rel-t"><b>${pc(st.ok)}</b><span>Completed orders</span></div><div class="rel-t"><b>${pc(st.ret)}</b><span>Returns</span></div><div class="rel-t"><b>${st.comp}</b><span>Complaints</span></div><div class="rel-t"><b>${st.sales}</b><span>Total sales</span></div></div><p class="rel-n">The rating is the average of buyers\u2019 reviews on this niche\u2019s products. Orders, returns and complaints come from Blex orders.</p></div>`)}
-const NV_ICP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-2.33-1.5L14.33 21 12 19.500 9.670 21l-2.340-1.500Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',NV_ICR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.3 1.7 4.700 2.500 7.200 2.600v5.600c0 4.600-2.800 7.900-7.200 9.800-4.400-1.900-7.200-5.200-7.200-9.800V5.600C7.300 5.500 9.700 4.700 12 3Z"/><path d="m9 11.800 2.100 2.100 4-4.200"/></svg>',NV_ICS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>';
+const NV_ICP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-2.33-1.5L14.33 21 12 19.500 9.670 21l-2.340-1.500Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',NV_ICR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.3 1.7 4.700 2.500 7.200 2.600v5.600c0 4.600-2.800 7.900-7.200 9.800-4.400-1.900-7.200-5.200-7.200-9.800V5.600C7.300 5.500 9.700 4.700 12 3Z"/><path d="m9 11.800 2.100 2.100 4-4.200"/></svg>',NV_ICS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>';
 function nvFolSheet(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const st=sellerStats(n.seller),f=parseFloat(String(n.followers).replace(/[^0-9.]/g,''))*(/k/i.test(String(n.followers))?1e3:/m/i.test(String(n.followers))?1e6:1)||0;
   const pct=v=>v==null||!isFinite(v)?'\u2014':(v>=10?Math.round(v):Math.round(v*10)/10)+'%';
   const buy=f?Math.min(100,st.sales/f*100):null,rep=st.sales?st.comp/st.sales*100:0;
@@ -16283,7 +16281,7 @@ html body .cte-add{display:flex;align-items:center;justify-content:center;gap:6p
   /* ---------- the editor: "Button on the video" ---------- */
   let C=null,O=null;
   const KINDS=[['card','Product card','<rect x="2.5" y="6" width="19" height="12" rx="3"/><rect x="5" y="8.5" width="6" height="7" rx="1.5"/><path d="M13.5 10h5M13.5 13.5h3"/>'],['btn','Button','<rect x="2.5" y="8" width="19" height="8" rx="2.5"/><path d="m15 10.5 1.5 1.5-1.5 1.5"/>'],['none','None','<circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/>']];
-  const RAIL=['<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>','<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>','<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'];
+  const RAIL=['<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>','<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>','<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>'];
   function frame(){const o=O,who=o.who||{name:'You'};
     const look=asCard(C)?cardHTML(o.prod,null):C.k==='btn'?barHTML(C,null):'';
     return `<div class="cte-bg">${o.cover?`<img src="${o.cover}" alt="">`:o.video?`<video src="${o.video}#t=0.3" muted playsinline preload="metadata"></video>`:''}</div><i class="cte-gr" aria-hidden="true"></i>
@@ -18545,7 +18543,7 @@ html body #bar.dock .item[data-ik="plus"].dk-pl-on .ic{transform:scale(.82);tran
   const IC={
     fin:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
     view:'<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
-    share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+    share:'<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>',
     set:'<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>'};
   const CHV='<svg class="nmx-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
   const K=f=>(f=+f||0)>=1e3?(f/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(f);
@@ -18671,11 +18669,11 @@ html body #sheet .ksh.oxt-ksh .oxt-st svg{width:13px;height:13px;fill:none;strok
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
   const SV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const XI=SV('<path d="M7 7l10 10M17 7 7 17"/>'),PI=SV('<path d="M12 5v14M5 12h14"/>'),CK=SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>');
-  let fresh='';
+  let fresh='';window.oxtT=()=>T.slice();
   function chips(){
     const f=A.fkey(),L=T.slice();if(f&&!L.includes(f))L.push(f);   /* a page that opened Orders on a filter shows it as a tab too */
     const c=(k,l,on)=>`<button type="button" role="tab" class="oxt-c${k&&k===fresh?' oxt-new':''}" data-oxf="${k}" aria-selected="${on}">${l}</button>`;
-    return `<div class="oxt" role="tablist" aria-label="Order tabs">${c('','All',!f)}${L.map(k=>`<span class="oxt-w">${c(k,LBL[k],f===k)}<button type="button" class="oxt-x" data-oxtx="${k}" aria-label="Remove the ${LBL[k]} tab">${XI}</button></span>`).join('')}${T.length<A.G.length?`<button type="button" class="oxt-add" data-oxtadd aria-label="Add a tab" aria-haspopup="dialog">${PI}</button>`:''}</div>`}
+    return `<div class="oxt" role="tablist" aria-label="Order tabs">${c('','All',!f)}${L.map(k=>`<span class="oxt-w">${c(k,LBL[k],f===k)}<button type="button" class="oxt-x" data-oxtx="${k}" aria-label="Remove the ${LBL[k]} tab">${XI}</button></span>`).join('')}${T.length<A.G.length?`<button type="button" class="oxt-add" data-oxtadd aria-label="Add a tab" aria-haspopup="menu" aria-expanded="false">${PI}</button>`:''}</div>`}
   const _ov=ordersView;ordersView=function(){const h=_ov.apply(this,arguments);return h.replace('<div class="ox-body">',chips()+'<div class="ox-body">')};
   function sync(){document.querySelectorAll('section[data-type=orders] .oxt').forEach(o=>{const x=o.scrollLeft,t=document.createElement('div');t.innerHTML=chips();const n=t.firstElementChild;o.replaceWith(n);n.scrollLeft=x;
       const sel=fresh&&n.querySelector('.oxt-new');if(sel)try{sel.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}catch(_){}});fresh=''}
@@ -18690,11 +18688,11 @@ html body #sheet .ksh.oxt-ksh .oxt-st svg{width:13px;height:13px;fill:none;strok
     const x=e.target.closest&&e.target.closest('section[data-type=orders] [data-oxtx]');
     if(x){e.preventDefault();e.stopPropagation();const k=x.dataset.oxtx;T=T.filter(y=>y!==k);save();if(A.fkey()===k)S.odF='';odRefresh();return}
     const ad=e.target.closest&&e.target.closest('section[data-type=orders] [data-oxtadd]');
-    if(ad){e.preventDefault();e.stopPropagation();sheet();return}
-    const r=e.target.closest&&e.target.closest('#sheet [data-oxtk]');if(!r)return;
+    if(ad){e.preventDefault();e.stopPropagation();if(window.oxtDrop)oxtDrop(ad);else sheet();return}
+    const r=e.target.closest&&e.target.closest('#sheet [data-oxtk],.oxt-pop [data-oxtk]');if(!r)return;
     e.preventDefault();e.stopPropagation();const k=r.dataset.oxtk;
     if(k&&!T.includes(k)){T.push(k);save();fresh=k}
-    S.odF=k;closeSheet();odRefresh();const sec=secNow(),pg=sec&&sec.querySelector('.ox-pg');if(pg)pg.scrollTop=0},true);
+    S.odF=k;if(r.closest('#sheet'))closeSheet();if(window.oxtDropClose)oxtDropClose();odRefresh();const sec=secNow(),pg=sec&&sec.querySelector('.ox-pg');if(pg)pg.scrollTop=0},true);
 })();
 </script>
 <style id="v74">
@@ -19985,6 +19983,23 @@ html body #sr .sr-top .search .sr-cam:active{transform:scale(.88)}
       +(L.length?`<div class="lns-g">${L.map((p,i)=>{let im='';try{im=pimg(p)}catch(e){}return `<button type="button" class="lns-p" data-lnsp="${esc(p.id)}" style="animation-delay:${i*45}ms" aria-label="${esc(p.name)}, ${money(p.price)}"><span class="lns-pi">${im}</span><b dir="auto">${esc(p.name)}</b><span>${money(p.price)}</span></button>`}).join('')}</div>`
          :`<p class="lns-dm">Nothing similar yet. Try another photo.</p>`);
     ov.classList.add('res')}
+  /* v94: "Find similar" from a product — the same screen with this product's photo; the results are the same kind of product */
+  window.blexSimilar=function(p){if(!p)return;let src='';try{src=prodImg(p)}catch(e){}let alt='';if(!src){try{alt=pimg(p)}catch(e){}}
+    const ov=document.createElement('div');ov.className='lns-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Find similar');
+    ov.innerHTML=`<div class="lns-tb"><button type="button" class="lns-x" data-lnsx aria-label="Close">${SV(I.x,2.2)}</button><span class="lns-tt">Find similar</span><span class="lns-sp"></span></div>`
+      +`<div class="lns-st"><div class="lns-fr">${src?`<img class="lns-sim" src="${src}" alt="${esc(p.name)}">`:alt}<i class="lns-scan"></i><i class="lns-c a"></i><i class="lns-c b"></i><i class="lns-c c"></i><i class="lns-c d"></i></div></div>`
+      +`<p class="lns-msg" role="status">Looking for similar products…</p><div class="lns-rs" aria-live="polite"></div>`;
+    ov._u='';host().appendChild(ov);requestAnimationFrame(()=>ov.classList.add('in'));
+    setTimeout(()=>{if(!ov.isConnected)return;
+      const ok=x=>x&&x.id!==p.id&&!x.hidden&&!x.sold&&x.seller!==DB.me.id,seen=new Set(),L=[];
+      const add=f=>DB.products.filter(x=>ok(x)&&f(x)).forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);L.push(x)}});
+      if(p.sub)add(x=>x.sub===p.sub);if(p.cat)add(x=>x.cat===p.cat);if(p.niche)add(x=>x.niche===p.niche);
+      if(!L.length)demoIds().forEach(id=>{const x=DB.products.find(y=>y.id===id);if(ok(x)&&!seen.has(x.id)){seen.add(x.id);L.push(x)}});
+      const rs=ov.querySelector('.lns-rs'),R=L.slice(0,8);
+      rs.innerHTML=`<i class="lns-gr" aria-hidden="true"></i><div class="lns-hd"><b>Similar products</b><span>${R.length} ${R.length===1?'result':'results'}</span></div>`
+        +(R.length?`<div class="lns-g">${R.map((x,i)=>{let im='';try{im=pimg(x)}catch(e){}return `<button type="button" class="lns-p" data-lnsp="${esc(x.id)}" style="animation-delay:${i*45}ms" aria-label="${esc(x.name)}, ${money(x.price)}"><span class="lns-pi">${im}</span><b dir="auto">${esc(x.name)}</b><span>${money(x.price)}</span></button>`}).join('')}</div>`
+          :`<p class="lns-dm">Nothing similar yet.</p>`);
+      ov.classList.add('res')},1300)};
   function shut(ov,then){if(!ov||ov._shut)return;ov._shut=true;ov.classList.remove('in');setTimeout(()=>{try{URL.revokeObjectURL(ov._u)}catch(e){}ov.remove();then&&then()},230)}
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-mkcam],#sheet .lns-sh [data-lns],.lns-ov [data-lnsx],.lns-ov [data-lnsp]');if(!t)return;
     e.preventDefault();e.stopPropagation();
@@ -20562,6 +20577,397 @@ html[data-theme=dark] body #sheet .nfs-w .nfs-un{color:#FF6B81;background:rgba(2
       else{b._fo=0;b.classList.remove('rv-folok','rv-folout','on');b.textContent='Follow';b.setAttribute('aria-pressed','false')}})},30)});
   const _nr=window.nvRefreshAct;if(typeof _nr==='function')window.nvRefreshAct=nvRefreshAct=function(){const r=_nr.apply(this,arguments);try{reelFolSync()}catch(e){}return r};
   const _p=pop;pop=function(){const r=_p.apply(this,arguments);try{reelFolSync()}catch(e){}return r};
+})();
+</script>
+<style id="v92">
+/* ===== v92 (2026-12-28): Orders like Messages; one share icon =====
+   - Orders: the title as big as the Messages title; the search rises beside a back arrow like Messages;
+     no line under the tabs; the + is light and opens the Messages-style window (Add a tab); an added tab's x is a
+     little smaller and shows only on the tab that is chosen.
+   - Messages: the account name under the title ("Clay & Co") leaves with the title when the search rises. */
+html body section[data-type=orders] .ox-hd h1{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:30px}
+/* the tabs row: Messages' spacing, no line */
+html body .oxt{padding:14px 16px 6px;border-bottom:0}
+html[data-theme=dark] body .oxt{border-bottom:0}
+/* the light + (the Messages +); open, it turns into an x */
+html body .oxt .oxt-add{width:40px;height:33px;background:color-mix(in srgb,var(--ink) 3.5%,transparent);color:color-mix(in srgb,var(--ink) 32%,transparent);transition:background .2s,color .2s}
+html[data-theme=dark] body .oxt .oxt-add{background:color-mix(in srgb,var(--ink) 7%,transparent);color:color-mix(in srgb,var(--ink) 40%,transparent)}
+html body .oxt .oxt-add svg{width:17px;height:17px;transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+html body .oxt .oxt-add[aria-expanded=true]{color:color-mix(in srgb,var(--ink) 58%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body .oxt .oxt-add[aria-expanded=true] svg{transform:rotate(45deg)}
+/* the x: smaller, only on the chosen tab */
+html body .oxt .oxt-x{display:none;top:-5px;right:-4px;width:15px;height:15px}
+html body .oxt .oxt-x svg{width:8px;height:8px;stroke-width:2.8}
+html body .oxt .oxt-w:has(>.oxt-c[aria-selected=true]) .oxt-x{display:grid;animation:oxtXIn .26s cubic-bezier(.3,1.4,.5,1)}
+@keyframes oxtXIn{from{opacity:0;transform:scale(.5)}}
+/* the window's rows: the tab's own icon in place of the Messages dot */
+.cst-pop.oxt-pop .oxt-oi{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.cst-pop.oxt-pop .cst-o{gap:13px;padding-left:13px}
+/* ---- the Orders search rises beside a back arrow (the Messages motion) ---- */
+html body section[data-type=orders] .ox-qw{position:relative;z-index:4;transition:transform .46s cubic-bezier(.32,.72,0,1),margin-left .46s cubic-bezier(.32,.72,0,1),z-index 0s linear .46s}
+html body section[data-type=orders] .ox-hd h1,html body section[data-type=orders] .ox-hd .ox-fb{transition:opacity .2s ease,transform .46s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=orders] .oxt{transition:opacity .2s ease}
+html body section[data-type=orders] .ox-body{transition:transform .46s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=orders].ox-srch .ox-qw{z-index:6;margin-left:52px;transform:translateY(var(--sdy,0px));transition:transform .46s cubic-bezier(.32,.72,0,1),margin-left .46s cubic-bezier(.32,.72,0,1),z-index 0s}
+html body section[data-type=orders].ox-srch .ox-hd h1,html body section[data-type=orders].ox-srch .ox-hd .ox-fb{opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .16s ease,transform .46s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=orders].ox-srch .oxt{opacity:0;pointer-events:none;transition:opacity .14s ease}
+html body section[data-type=orders].ox-srch .ox-body{transform:translateY(calc(var(--sdy,0px) - var(--oxth,0px)))}
+html body section[data-type=orders].ox-srch .ox-hd .ms-bk{display:grid}
+html body section[data-type=orders].ox-srch.ox-bkin .ox-hd .ms-bk{animation:oxBk .3s ease .1s both}
+@keyframes oxBk{from{opacity:0}}
+/* ---- Messages: the account name leaves with the title ---- */
+html body section[data-type=chats] .ms-hd .as-for{transition:opacity .2s ease,transform .46s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=chats].ms-srch .ms-hd .as-for{opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .16s ease,transform .46s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){html body section[data-type=orders] :is(.ox-qw,.ox-body,.oxt,.ox-hd h1,.ox-hd .ox-fb){transition:none}html body .oxt .oxt-w:has(>.oxt-c[aria-selected=true]) .oxt-x,html body section[data-type=orders].ox-srch.ox-bkin .ox-hd .ms-bk{animation:none}}
+/* ---- Orders: the approved colour, not blue (Show all orders, the map link, the sort dot) ---- */
+html body section[data-type=orders] .ox-all,html body .oxs-map{color:var(--logo,#0E8BA9);font-weight:650}
+html body section[data-type=orders] .ox-fb.act::after{background:var(--logo,#0E8BA9)}
+/* ---- Orders: the search keeps its light fill when tapped (as on Messages) ---- */
+html body section[data-type=orders] .ox-qw .ms-q input:focus{background:var(--fill)}
+/* ---- Feed: the bar stays as on every page. In light mode the strip under the video is white like the pages,
+   so the bar (no more dark "onfeed" look) is the same white glass; in dark mode the strip stays black. ---- */
+html:not([data-theme=dark]) body #feed{box-shadow:0 calc(var(--bot) + 80px) 0 #fff}
+/* ---- Feed in light mode: the fade under the bottom of a video is lighter, so the bottom is not black next to the white strip
+   (the words stay readable: 24 % at the very bottom, 8 % halfway, then clear). Dark mode keeps v91's fade. ---- */
+html:not([data-theme=dark]) body .reel>.bg::after{height:40%;background:linear-gradient(to top,rgba(0,0,0,.24) 0%,rgba(0,0,0,.08) 50%,rgba(0,0,0,0) 100%)}
+</style>
+<script id="v92-js">
+/* v92: Orders — the + opens the Messages-style window (Add a tab) and the search rises like Messages */
+(function(){
+  const A=window.oxApi;if(!A)return;
+  const SV=(d,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const CK='<svg class="cst-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  /* ---- the window ---- */
+  let MN=null;
+  function close(fast){if(!MN)return;const m=MN;MN=null;
+    if(m.anchor&&m.anchor.isConnected)m.anchor.setAttribute('aria-expanded','false');
+    [m.pop,m.scr].forEach(e=>{if(!e)return;if(fast){e.remove();return}e.classList.remove('on');e.classList.add('out');setTimeout(()=>e.remove(),230)})}
+  window.oxtDropClose=()=>close();
+  window.oxtDrop=function(anchor){
+    const sec=anchor.closest('section[data-type=orders]');if(!sec)return;
+    if(MN&&MN.sec===sec){close();return}close(true);
+    const id=sec.dataset.id||S.odId||'all',all=A.list(id),n=k=>all.filter(o=>A.grp(o)===k).length,T=window.oxtT?oxtT():[];
+    const items=A.G.map(([k,l],i)=>{const c=n(k),on=T.includes(k);
+      return `<button type="button" role="menuitem" class="cst-o" data-oxtk="${k}" style="--i:${i}" aria-label="${l}, ${c} order${c===1?'':'s'}${on?', added':''}">${SV(A.IC[k],'oxt-oi')}<span class="cst-l">${l}</span>${on?CK:(c?`<em>${c}</em>`:'')}</button>`}).join('');
+    const sr=sec.getBoundingClientRect();
+    const scr=document.createElement('div');scr.className='cst-scr oxt-scr';scr.setAttribute('aria-hidden','true');sec.appendChild(scr);
+    const pop=document.createElement('div');pop.className='cst-pop oxt-pop';pop.setAttribute('role','menu');pop.setAttribute('aria-label','Add a tab');pop.tabIndex=-1;
+    pop.innerHTML=`<p class="cst-h">Add a tab</p>${items}`;sec.appendChild(pop);
+    const W=sr.width,H=sr.height,pw=pop.offsetWidth,ph=pop.offsetHeight,ar=anchor.getBoundingClientRect(),ax=ar.left-sr.left,ay=ar.top-sr.top,ab=ar.bottom-sr.top;
+    let left=Math.max(16,Math.min(ax-4,W-16-pw));
+    const bot=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bot'))||0;
+    let top=ab+8,up=false;if(top+ph>H-16-bot&&ay-8-ph>16){top=ay-8-ph;up=true}if(top+ph>H-16)top=Math.max(16,H-16-ph);
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    pop.style.setProperty('--ox',Math.max(14,Math.min(pw-14,ax+ar.width/2-left))+'px');pop.style.setProperty('--oy',up?ph+'px':'0px');
+    MN={sec,pop,scr,anchor};anchor.setAttribute('aria-expanded','true');
+    pop.offsetWidth;requestAnimationFrame(()=>{scr.classList.add('on');pop.classList.add('on')});
+    try{pop.focus({preventScroll:true})}catch(e){}};
+  /* a tab picked in the window: once the row is drawn again, it slides to its end, so the new tab, its x and the + are all in view */
+  document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.oxt-pop [data-oxtk]');if(!k)return;const sec=k.closest('section');
+    setTimeout(()=>{const r=sec&&sec.querySelector('.oxt');if(r&&r.scrollWidth>r.clientWidth)r.scrollTo({left:r.scrollWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},60)},true);
+  document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!MN)return;
+    if(T.closest('.oxt-scr')){e.preventDefault();e.stopPropagation();close();return}
+    if(MN.pop.contains(T)&&!T.closest('[data-oxtk]')){e.stopPropagation()}},true);
+
+  /* ---- the search rises ---- */
+  function srch(sec,on){if(!sec)return;const w=sec.querySelector('.ox-qw'),hd=sec.querySelector('.ox-hd'),inp=sec.querySelector('.ox-q'),pg=sec.querySelector('.ox-pg');if(!w||!hd||!inp)return;
+    if(on===sec.classList.contains('ox-srch'))return;
+    if(on){close(true);try{const m=sec.querySelector('.ox-menu.on');if(m){m.classList.remove('on');const s=sec.querySelector('.ox-scrim');if(s)s.classList.remove('on')}}catch(_){}
+      if(pg)pg.scrollTop=0;
+      const bk=hd.querySelector('.ms-bk'),hid=!bk||getComputedStyle(bk).display==='none',wr=w.getBoundingClientRect(),hr=hd.getBoundingClientRect();
+      let tgt=hr.top+(hr.height-wr.height)/2;if(!hid){const br=bk.getBoundingClientRect();tgt=br.top+(br.height-wr.height)/2}
+      const t=sec.querySelector('.oxt');
+      sec.style.setProperty('--sdy',Math.round(tgt-wr.top)+'px');sec.style.setProperty('--oxth',(t?t.offsetHeight:0)+'px');
+      sec.classList.toggle('ox-bkin',hid);sec.classList.add('ox-srch');
+      /* the search looks through every order (the tabs are out of sight); the chosen tab comes back after */
+      sec._odF=S.odF||'';if(S.odF){S.odF='';try{odRefresh()}catch(_){}}}
+    else{inp.blur();inp.value='';S.oxQ='';S.odF=sec._odF||'';sec._odF='';sec.classList.remove('ox-srch');try{odRefresh()}catch(_){}}}
+  window.oxSearch=srch;
+  document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('ox-q'))srch(t.closest('section[data-type=orders]'),true)});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('section[data-type=orders].ox-srch .ox-hd .ms-bk');if(!b)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();srch(b.closest('section'),false)},true);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(MN){e.preventDefault();close();return}
+    const s=document.querySelector('section[data-type=orders].ox-srch');if(s){e.preventDefault();srch(s,false)}});
+  const _p=pop;pop=function(){close(true);document.querySelectorAll('section[data-type=orders].ox-srch').forEach(s=>srch(s,false));return _p.apply(this,arguments)};
+})();
+</script>
+<style id="v96">
+/* ===== v96 (2026-12-28): Search like the rest of the app =====
+   - The field on the search page and on the results page = the approved field (Market, Messages): 44 high, 15 corners,
+     a light fill, the lens 20 px at 14, the words at 46, 16 px. In light mode both pages are white like the Market.
+   - The results tabs: Products has the Profile's grid; the chosen tab's icon fills (the Profile's rule). ===== */
+html:not([data-theme=dark]) body #sr.spg,html:not([data-theme=dark]) body section[data-type=sres]{--bg:#fff;background:#fff}
+html body #sr .sr-top .search,html body section[data-type=sres] .srs-box{height:44px;gap:0;padding:0 14px;border-radius:15px;background:color-mix(in srgb,var(--ink) 9%,var(--bg))!important;box-shadow:none!important}
+html:not([data-theme=dark]) body #sr .sr-top .search,html:not([data-theme=dark]) body section[data-type=sres] .srs-box{background:color-mix(in srgb,var(--ink) 4.5%,var(--bg))!important}
+html body #sr .sr-top .search{padding-right:4px}
+html body #sr .sr-top .search>svg:first-child,html body section[data-type=sres] .srs-box>svg:first-child{flex:none;width:20px;height:20px;margin:0 12px 0 0;color:#8e8e8e}
+html[data-theme=dark] body #sr .sr-top .search>svg:first-child,html[data-theme=dark] body section[data-type=sres] .srs-box>svg:first-child{color:#7c7c7c}
+html body #sr .sr-top .search input{height:44px;padding:0;font-size:16px;font-weight:400;line-height:20px;letter-spacing:0;color:var(--ink);background:none}
+html body #sr .sr-top .search input::placeholder{color:#8e8e8e;opacity:1}
+html[data-theme=dark] body #sr .sr-top .search input::placeholder{color:#7c7c7c}
+html body section[data-type=sres] .srs-box span{font-size:16px;font-weight:400;line-height:20px;letter-spacing:0;color:var(--ink)}
+/* the tabs: lines at rest, filled when chosen */
+html body section[data-type=sres] .srs-tabs .pf-if{display:none}
+html body section[data-type=sres] .srs-tabs button[aria-selected=true] .pf-io{display:none}
+html body section[data-type=sres] .srs-tabs button[aria-selected=true] .pf-if{display:inline}
+/* "Clear" (recent searches): the logo colour, not blue */
+html body #sr [data-srclear]{color:var(--logo,#0E8BA9);font-weight:600}
+</style>
+<script id="v96-js">
+/* v96: the search results tabs — each icon twice, lines and filled (the Profile's own drawings for the grid and the video) */
+(function(){
+  let n=0;
+  window.srsIco=function(x){const u='srs'+(++n);
+    const O={p:'<rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/>',
+      v:'<rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M10 8.8v6.4l5.2-3.2z"/>',
+      s:'<path d="M18 8c0 3.6-3.9 7.4-5.4 8.8a1 1 0 0 1-1.2 0C9.9 15.4 6 11.6 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M4.5 15h-.2a1 1 0 0 0-1 .75l-1.1 4.35A1.5 1.5 0 0 0 3.65 22h16.7a1.5 1.5 0 0 0 1.45-1.9l-1.1-4.35a1 1 0 0 0-1-.75h-.2"/>'};
+    const F={p:O.p.replace(/\/>/g,' fill="currentColor"/>'),
+      v:`<defs><mask id="${u}v"><rect width="24" height="24" fill="#fff"/><path d="M10 8.8v6.4l5.2-3.2z" fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></mask></defs><rect x="3" y="3" width="18" height="18" rx="4.5" fill="currentColor" mask="url(#${u}v)"/>`,
+      s:`<defs><mask id="${u}s"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="8" r="2.1" fill="#000"/></mask></defs><path d="M18 8c0 3.6-3.9 7.4-5.4 8.8a1 1 0 0 1-1.2 0C9.9 15.4 6 11.6 6 8a6 6 0 0 1 12 0" fill="currentColor" mask="url(#${u}s)"/><path d="M4.5 15h-.2a1 1 0 0 0-1 .75l-1.1 4.35A1.5 1.5 0 0 0 3.65 22h16.7a1.5 1.5 0 0 0 1.45-1.9l-1.1-4.35a1 1 0 0 0-1-.75h-.2" stroke-width="2.2"/>`};
+    return `<g class="pf-io">${O[x]||''}</g><g class="pf-if">${F[x]||O[x]||''}</g>`};
+})();
+</script>
+<style id="v93">
+/* ===== v93 (2026-12-28): My purchases like Messages and Orders =====
+   The title as big as theirs; under the search the same row: All, the tabs you add (x only on the chosen one), a light +
+   that opens the same window (Active · Delivered · Cancelled · Seller messages). The old filter chip gives way to the row. */
+html body section[data-type=buys] .ms-hd h1{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:30px}
+html body section[data-type=buys] #buxSub{display:none}
+html body section[data-type=buys] #bxtRow{transition:opacity .2s ease}
+html body section[data-type=buys].ms-srch #bxtRow{opacity:0;pointer-events:none;transition:opacity .14s ease}
+/* the icon of an empty tab: a quiet grey, not blue */
+html body section[data-type=buys] .mg-em svg{color:color-mix(in srgb,var(--ink) 38%,transparent)}
+/* no Overview any more: a seller's unread message shows as a small dot on the Seller messages tab, or on the + while that tab is not in the row */
+html body section[data-type=buys] .oxt .bxt-dot{flex:none;display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--logo,#0E8BA9)}
+html body section[data-type=buys] .oxt .oxt-add.bxt-un{position:relative}
+html body section[data-type=buys] .oxt .oxt-add.bxt-un::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--logo,#0E8BA9);box-shadow:0 0 0 2px var(--bg)}
+/* the window's last line: Deleted orders (it opens the page where they are restored) */
+.cst-pop.bxt-pop .bxt-del .bxt-ch{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cst-pop.bxt-pop .bxt-del em{margin-right:2px}
+/* Delete cancelled orders: the red of the app's other delete lines */
+.cst-pop.bxt-pop .bxt-clr,.cst-pop.bxt-pop .bxt-clr em{color:#E5334F}
+html[data-theme=dark] .cst-pop.bxt-pop .bxt-clr,html[data-theme=dark] .cst-pop.bxt-pop .bxt-clr em{color:#FF6B81}
+</style>
+<script id="v93-js">
+/* v93: My purchases — the tabs row of Orders: All, added tabs (kept), a light + with the Messages-style window.
+   No Overview page any more (the pen button is gone): Deleted orders is the window's last line. */
+(function(){
+  if(typeof buysView!=='function'||typeof buxSync!=='function')return;
+  const KEY='blex.bxtabs',KS=['active','done','cancel','msgs'];
+  const LBL={active:'Active',done:'Delivered',cancel:'Cancelled',msgs:'Seller messages'};
+  const ICO={active:BUX_I.active,done:BUX_I.done,cancel:BUX_I.cancel,msgs:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'};
+  let T=[];try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))T=a.filter((k,i)=>KS.includes(k)&&a.indexOf(k)===i)}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+  const SV=(d,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const XI=SV('<path d="M7 7l10 10M17 7 7 17"/>'),PI=SV('<path d="M12 5v14M5 12h14"/>');
+  const CK='<svg class="cst-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const cur=()=>S.buV==='msgs'?'msgs':(KS.includes(S.buF)?S.buF:'all');
+  let fresh='';
+  /* the row: a filter picked in Overview shows as a tab too */
+  /* the + stays even when every tab is added: its window also leads to Deleted orders */
+  const unread=()=>{try{return buUnread()||0}catch(e){return 0}};
+  function row(){const c=cur(),L=T.slice();if(c!=='all'&&!L.includes(c))L.push(c);const u=unread();
+    const chip=k=>`<button type="button" role="tab" class="oxt-c${k===fresh?' oxt-new':''}" data-bu="${k==='msgs'?'v':'f'}" data-k="${k}" aria-selected="${c===k}"${k==='msgs'&&u?` aria-label="Seller messages, ${u} unread"`:''}>${k==='all'?'All':LBL[k]}${k==='msgs'&&u?'<i class="bxt-dot" aria-hidden="true"></i>':''}</button>`;
+    const pu=u&&!L.includes('msgs');
+    return `<div class="oxt" role="tablist" aria-label="Purchase tabs">${chip('all')}${L.map(k=>`<span class="oxt-w">${chip(k)}<button type="button" class="oxt-x" data-bxtx="${k}" aria-label="Remove the ${LBL[k]} tab">${XI}</button></span>`).join('')}<button type="button" class="oxt-add${pu?' bxt-un':''}" data-bxtadd aria-label="${pu?'Add a tab, a seller message is unread':'Add a tab'}" aria-haspopup="menu" aria-expanded="false">${PI}</button></div>`}
+  const _bv=buysView;buysView=function(){const h=_bv.apply(this,arguments);return h.replace('<div id="buxSub">','<div id="bxtRow">'+row()+'</div><div id="buxSub">')};
+  function sync(sec){(sec&&sec.querySelector?[sec]:[...document.querySelectorAll('section[data-type=buys]')]).forEach(s=>{const w=s.querySelector('#bxtRow');if(!w)return;
+      const o=w.querySelector('.oxt'),x=o?o.scrollLeft:0,f=fresh;w.innerHTML=row();const n=w.querySelector('.oxt');if(!n)return;n.scrollLeft=x;
+      if(f&&n.scrollWidth>n.clientWidth)requestAnimationFrame(()=>n.scrollTo({left:n.scrollWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});fresh=''}
+  const _bs=buxSync;buxSync=function(el){const r=_bs.apply(this,arguments);try{sync(el&&el.closest?(el.closest('section[data-type=buys]')||el):null)}catch(e){}return r};
+
+  /* ---- the window ---- */
+  let MN=null;
+  function close(fast){if(!MN)return;const m=MN;MN=null;if(m.anchor&&m.anchor.isConnected)m.anchor.setAttribute('aria-expanded','false');
+    [m.pop,m.scr].forEach(e=>{if(!e)return;if(fast){e.remove();return}e.classList.remove('on');e.classList.add('out');setTimeout(()=>e.remove(),230)})}
+  function open(sec,anchor){if(MN&&MN.sec===sec){close();return}close(true);
+    let all=[],F={};try{const d=buxData();all=d.all;F=d.F}catch(e){}
+    const n=k=>{if(k==='msgs'){try{return buSellers().length}catch(e){return 0}}return F[k]?all.filter(F[k]).length:0};
+    const items=KS.map((k,i)=>{const c=n(k),on=T.includes(k),u=k==='msgs'?' conversation':' order';
+      return `<button type="button" role="menuitem" class="cst-o" data-bxtk="${k}" style="--i:${i}" aria-label="${LBL[k]}, ${c}${u}${c===1?'':'s'}${on?', added':''}">${SV(ICO[k],'oxt-oi')}<span class="cst-l">${LBL[k]}</span>${on?CK:(c?`<em>${c}</em>`:'')}</button>`}).join('');
+    const sr=sec.getBoundingClientRect();
+    const scr=document.createElement('div');scr.className='cst-scr bxt-scr';scr.setAttribute('aria-hidden','true');sec.appendChild(scr);
+    const pop=document.createElement('div');pop.className='cst-pop oxt-pop bxt-pop';pop.setAttribute('role','menu');pop.setAttribute('aria-label','Add a tab');pop.tabIndex=-1;
+    let nd=0;try{nd=buDeleted().length}catch(e){}const nc=n('cancel');
+    /* cancelled orders can be deleted (they wait in Deleted orders, where they are restored) */
+    const clr=nc?`<button type="button" role="menuitem" class="cst-o bxt-clr" data-bxtclr style="--i:${KS.length}" aria-label="Delete ${nc} cancelled order${nc===1?'':'s'}, you can restore ${nc===1?'it':'them'} later">${SV(MS_I.nTrash,'oxt-oi')}<span class="cst-l">Delete cancelled orders</span><em>${nc}</em></button>`:'';
+    const del=`<div class="cst-hr" aria-hidden="true"></div>${clr}<button type="button" role="menuitem" class="cst-o bxt-del" data-bxtdel style="--i:${KS.length+(nc?1:0)}" aria-label="Deleted orders${nd?', '+nd+' to restore':''}">${SV(MS_I.nHist,'oxt-oi')}<span class="cst-l">Deleted orders</span>${nd?`<em>${nd}</em>`:''}${SV('<path d="m9 18 6-6-6-6"/>','bxt-ch')}</button>`;
+    pop.innerHTML=`<p class="cst-h">Add a tab</p>${items}${del}`;sec.appendChild(pop);
+    const W=sr.width,H=sr.height,pw=pop.offsetWidth,ph=pop.offsetHeight,ar=anchor.getBoundingClientRect(),ax=ar.left-sr.left,ay=ar.top-sr.top,ab=ar.bottom-sr.top;
+    const left=Math.max(16,Math.min(ax-4,W-16-pw));
+    const bot=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bot'))||0;
+    let top=ab+8,up=false;if(top+ph>H-16-bot&&ay-8-ph>16){top=ay-8-ph;up=true}if(top+ph>H-16)top=Math.max(16,H-16-ph);
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    pop.style.setProperty('--ox',Math.max(14,Math.min(pw-14,ax+ar.width/2-left))+'px');pop.style.setProperty('--oy',up?ph+'px':'0px');
+    MN={sec,pop,scr,anchor};anchor.setAttribute('aria-expanded','true');
+    pop.offsetWidth;requestAnimationFrame(()=>{scr.classList.add('on');pop.classList.add('on')});
+    try{pop.focus({preventScroll:true})}catch(e){}}
+
+  /* ---- taps ---- */
+  document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+    const x=t.closest('section[data-type=buys] [data-bxtx]');
+    if(x){e.preventDefault();e.stopPropagation();const k=x.dataset.bxtx,sec=x.closest('section');T=T.filter(y=>y!==k);save();
+      if(cur()===k){if(k==='msgs')S.buV='orders';else S.buF='all'}buxSync(sec);return}
+    const ad=t.closest('section[data-type=buys] [data-bxtadd]');
+    if(ad){e.preventDefault();e.stopPropagation();open(ad.closest('section'),ad);return}
+    if(!MN)return;
+    if(t.closest('.bxt-pop [data-bxtdel]')){e.preventDefault();e.stopPropagation();close(true);push('budel');return}
+    /* the app's own "delete cancelled orders" (same toast, restorable), run through a button it already answers */
+    if(t.closest('.bxt-pop [data-bxtclr]')){e.preventDefault();e.stopPropagation();const sec=MN.sec;close();
+      const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.bu='clr';sec.appendChild(b);b.click();b.remove();return}
+    const it=t.closest('.bxt-pop [data-bxtk]');
+    if(it){e.preventDefault();e.stopPropagation();const k=it.dataset.bxtk,sec=MN.sec;if(!T.includes(k)){T.push(k);save();fresh=k}close();
+      if(k==='msgs')S.buV='msgs';else{S.buV='orders';S.buF=k}buxSync(sec);
+      const l=sec.querySelector('.ms-pg');if(l&&l.scrollTop>0)l.scrollTo({top:0,behavior:'smooth'});return}
+    if(t.closest('.bxt-scr')){e.preventDefault();e.stopPropagation();close();return}
+    if(MN.pop.contains(t))e.stopPropagation()},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MN){e.preventDefault();e.stopPropagation();close()}},true);
+  const _p=pop;pop=function(){close(true);return _p.apply(this,arguments)};
+})();
+</script>
+<style id="v94">
+/* ===== v94 (2026-12-28): Market — hold a product photo: it lifts over a blurred page and a window of actions drops under it
+   (Buy now · Save · Find similar · Message the seller · Make an offer), in the Messages window style. A tap still opens the product. ===== */
+/* the phone's own image menu never opens on a product photo */
+#market .pc .img,#market .pc .img img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#market .pc .img{transition:transform .32s cubic-bezier(.3,.9,.4,1)}
+#market .pc.pk-hold .img{transform:scale(.965)}
+/* the lifted view */
+.pk-ov{position:absolute;inset:0;z-index:95;-webkit-tap-highlight-color:transparent}
+.pk-scr{position:absolute;inset:0;background:rgba(10,12,18,.14);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);opacity:0;transition:opacity .26s ease}
+html[data-theme=dark] .pk-scr{background:rgba(0,0,0,.42)}
+.pk-ov.on .pk-scr{opacity:1}
+.pk-ov.out .pk-scr{opacity:0;transition:opacity .22s ease}
+.pk-img{position:absolute;z-index:1;overflow:hidden;border-radius:20px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));box-shadow:0 30px 70px -24px rgba(0,0,0,.42),0 0 0 .5px rgba(0,0,0,.05);transform-origin:0 0;will-change:transform}
+.pk-img>img,.pk-img>svg{display:block;width:100%;height:100%;object-fit:cover}
+.pk-ov .cst-pop.pk-pop{z-index:2;width:272px}
+.pk-pop .pk-h{display:flex;align-items:baseline;gap:8px;min-width:0}
+.pk-pop .pk-h b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.pk-pop .pk-h span{flex:none;font-variant-numeric:tabular-nums}
+.pk-pop .oxt-oi.pk-fill{fill:currentColor}
+@media (prefers-reduced-motion:reduce){#market .pc .img,.pk-scr{transition:none}}
+/* Find similar: the product's photo has a size of its own (4:5 like the cards); it shrinks when the results come up, as in Search with a photo */
+html body .lns-ov .lns-fr img.lns-sim,html body .lns-ov .lns-fr>svg{width:auto;height:min(50vh,460px);aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+html body .lns-ov.res .lns-fr img.lns-sim,html body .lns-ov.res .lns-fr>svg{max-height:22vh}
+</style>
+<script id="v94-js">
+/* v94: hold a product photo in the Market — it lifts, the page blurs, a window of actions drops under it */
+(function(){
+  const SV=(d,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const IC={
+    buy:'<path d="M4 7.5 6 4h12l2 3.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7.5h16"/><path d="M15.5 11a3.5 3.5 0 0 1-7 0"/>',
+    save:'<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>',
+    sim:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="11.5" cy="11.5" r="3.5"/><path d="m16.5 16.5-2.5-2.5"/>',
+    msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    offer:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>',
+    open:'<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>'};
+  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const saved=p=>{try{return pdmSaved(p)}catch(e){return !!S.saved['product:'+p.id]}};
+  let PK=null;
+  const host=()=>document.getElementById('app')||document.body;
+  function rows(p){const own=p.seller===DB.me.id,sold=!!p.sold,sv=saved(p),L=[];
+    const r=(k,ic,t,cls)=>L.push([k,ic,t,cls||'']);
+    if(own){r('open','open','Open the product');r('sim','sim','Find similar');return L}
+    if(!sold)r('buy','buy','Buy now');
+    r('save','save',sv?'Remove from Saved':'Save',sv?'pk-fill':'');
+    r('sim','sim','Find similar');
+    r('msg','msg','Message the seller');
+    if(!sold&&p.nego!==false)r('offer','offer','Make an offer');
+    return L}
+  function open(card){if(PK)return;const id=(card.dataset.open||'').slice(8),p=DB.products.find(x=>x.id===id);if(!p)return;
+    const im=card.querySelector('.img');if(!im)return;const app=host(),ar=app.getBoundingClientRect(),cr=im.getBoundingClientRect();
+    const start={x:cr.left-ar.left,y:cr.top-ar.top,w:cr.width,h:cr.height};
+    const ov=document.createElement('div');ov.className='pk-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',p.name);
+    const src=(()=>{const i=im.querySelector('img');return i?i.getAttribute('src'):''})();
+    const pic=src?`<img src="${src}" alt="">`:im.innerHTML;
+    const L=rows(p);
+    ov.innerHTML=`<div class="pk-scr" data-pkx></div><div class="pk-img" aria-hidden="true">${pic}</div>`
+      +`<div class="cst-pop oxt-pop pk-pop" role="menu" aria-label="${esc(p.name)}" tabindex="-1"><p class="cst-h pk-h"><b>${esc(p.name)}</b><span>${money(p.price)}</span></p>`
+      +L.map(([k,ic,t,cls],i)=>`<button type="button" role="menuitem" class="cst-o" data-pka="${k}" style="--i:${i}">${SV(IC[ic],'oxt-oi '+cls)}<span class="cst-l">${t}</span></button>`).join('')+`</div>`;
+    app.appendChild(ov);
+    const pop=ov.querySelector('.pk-pop'),pic2=ov.querySelector('.pk-img');
+    /* where it lands: the photo, as big as fits, then the window under it; the whole block in the middle */
+    const W=ar.width,H=ar.height,bot=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bot'))||0;
+    const mh=pop.offsetHeight,pw=pop.offsetWidth,a=start.h/start.w,top0=56,gap=12;
+    let w=Math.min(W-40,420),h=w*a;const room=H-top0-16-bot-gap-mh;if(h>room){h=Math.max(140,room);w=h/a}
+    const tot=h+gap+mh;let y=Math.max(top0,Math.round((H-bot-tot)/2));const x=Math.round((W-w)/2);
+    Object.assign(pic2.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+    const px=Math.max(16,Math.min(x,W-16-pw));pop.style.left=px+'px';pop.style.top=(y+h+gap)+'px';pop.style.setProperty('--ox','28px');pop.style.setProperty('--oy','0px');
+    const from=`translate(${start.x-x}px,${start.y-y}px) scale(${start.w/w},${start.h/h})`;
+    /* the corners start as the card's (seen through the scale), and end at 20 px */
+    const cr0=parseFloat(getComputedStyle(im).borderTopLeftRadius)||10,r0=(cr0*w/start.w).toFixed(1)+'px';
+    pic2.style.transform=from;pic2.style.borderRadius=r0;
+    card.classList.add('pk-src');
+    PK={ov,pic:pic2,pop,from,r0,card,p};
+    pic2.offsetWidth;
+    requestAnimationFrame(()=>{ov.classList.add('on');pop.classList.add('on');
+      pic2.style.transition=calm()?'none':'transform .46s cubic-bezier(.3,1.18,.45,1),border-radius .46s ease';pic2.style.transform='none';pic2.style.borderRadius='20px'});
+    try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(8)}catch(e){}
+    try{pop.focus({preventScroll:true})}catch(e){}}
+  function close(then,fast){if(!PK)return;const m=PK;PK=null;m.card.classList.remove('pk-src');
+    if(fast||calm()){m.ov.remove();then&&then(m.p);return}
+    m.ov.classList.remove('on');m.ov.classList.add('out');m.pop.classList.remove('on');m.pop.classList.add('out');
+    m.pic.style.transition='transform .3s cubic-bezier(.4,0,.2,1),border-radius .3s ease,opacity .3s ease';m.pic.style.transform=m.from;m.pic.style.borderRadius=m.r0;
+    setTimeout(()=>{m.ov.remove()},300);if(then)setTimeout(()=>then(m.p),120)}
+  window.pkClose=close;
+  /* the product page's own buttons do the work (checkout, the message sheet, the offer sheet) */
+  const fire=attrs=>{const b=document.createElement('button');b.type='button';b.hidden=true;Object.entries(attrs).forEach(([k,v])=>b.setAttribute(k,v));document.body.appendChild(b);b.click();b.remove()};
+  function act(k){const p=PK&&PK.p;if(!p)return;
+    if(k==='save'){const on=!saved(p);S.saved['product:'+p.id]=on;if(!on)delete S.liked[p.id];try{saveState()}catch(e){}close(()=>toast(on?'Saved':'Removed from Saved'));return}
+    if(k==='buy'){close(()=>fire({'data-payfee':p.id}),true);return}
+    if(k==='msg'){close(()=>fire({'data-pdchat':p.id}),true);return}
+    if(k==='offer'){close(()=>fire({'data-hb':'offer:'+p.id}),true);return}
+    if(k==='sim'){close(()=>{if(window.blexSimilar)blexSimilar(p)});return}
+    if(k==='open'){close(()=>push('product',p.id),true);return}}
+  /* hold: 0.43 s without moving; a tap still opens the product */
+  let LP=null,FIRED=0;
+  const cancel=()=>{if(!LP)return;clearTimeout(LP.t);LP.card.classList.remove('pk-hold');LP=null};
+  document.addEventListener('pointerdown',e=>{if(PK||(e.button&&e.button!==0))return;const im=e.target.closest&&e.target.closest('#market .pc .img');if(!im)return;const card=im.closest('.pc[data-open^="product:"]');if(!card)return;
+    cancel();card.classList.add('pk-hold');LP={x:e.clientX,y:e.clientY,card,t:setTimeout(()=>{const c=LP&&LP.card;LP=null;if(!c)return;c.classList.remove('pk-hold');FIRED=Date.now();open(c)},430)}},true);
+  document.addEventListener('pointermove',e=>{if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>9)cancel()},true);
+  ['pointerup','pointercancel','scroll'].forEach(ev=>document.addEventListener(ev,()=>cancel(),true));
+  /* the click after a hold must not open the product */
+  window.addEventListener('click',e=>{if(Date.now()-FIRED<800&&e.target.closest&&e.target.closest('#market .pc')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
+  /* right click (computer) and the Android long press open it too */
+  document.addEventListener('contextmenu',e=>{const im=e.target.closest&&e.target.closest('#market .pc .img');if(!im)return;e.preventDefault();const card=im.closest('.pc[data-open^="product:"]');if(card&&!PK){cancel();FIRED=Date.now();open(card)}},true);
+  document.addEventListener('click',e=>{if(!PK)return;const t=e.target;
+    const a=t.closest&&t.closest('.pk-ov [data-pka]');if(a){e.preventDefault();e.stopPropagation();act(a.dataset.pka);return}
+    if(t.closest&&t.closest('.pk-ov')){e.preventDefault();e.stopPropagation();if(!t.closest('.pk-pop'))close()}},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK){e.preventDefault();e.stopPropagation();close()}},true);
+  const _p=pop;pop=function(){close(null,true);return _p.apply(this,arguments)};
+})();
+</script>
+<style id="v95">
+/* ===== v95 (2026-12-28): the product page =====
+   - The photo: the whole width, no white at the sides, square (375 high instead of 429 on a phone); it fills its frame.
+   - A search button beside the three dots: it opens Search with this product's name.
+   - The rating on the right of the price, one star, in a soft pill. */
+html body section.screen[data-type="product"] .scroll.pdp>.galw{margin:0!important;border-radius:0!important}
+html body section.screen[data-type="product"] .scroll.pdp>.galw>#gal{aspect-ratio:1/1!important}
+html body section.screen[data-type="product"] .scroll.pdp>.galw>#gal .slide>img{object-fit:cover!important}
+html body section.screen[data-type="product"] .scroll.pdp>.galw>#gal .slide>svg{object-fit:cover}
+/* the top bar: search, then the three dots */
+html body section.screen[data-type="product"] .topbtns .pdp-tr{display:flex;align-items:center;gap:2px;pointer-events:auto}
+html body section.screen[data-type="product"] .topbtns .pdp-srch{flex:none;display:grid;place-items:center;width:36px;height:36px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body section.screen[data-type="product"] .topbtns .pdp-srch svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body section.screen[data-type="product"] .topbtns .pdp-srch:active svg{opacity:.55}
+/* the name, then a row: the price on the left, the rating on the right */
+html body .screen[data-type=product] .scroll.pdp .ptr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+html body .screen[data-type=product] .scroll.pdp .ptr>h1{grid-column:1/-1}
+html body .screen[data-type=product] .scroll.pdp .ptr>.pdp-pr{grid-column:1;grid-row:2;margin-top:14px}
+html body .screen[data-type=product] .scroll.pdp .ptr>.pdp-rt{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:5px;height:30px;margin:14px 0 0;padding:0 12px 0 10px;border:0;border-radius:15px;background:var(--fill);box-shadow:none;font-size:13px;line-height:1;white-space:nowrap;color:var(--ink2)}
+html body .screen[data-type=product] .scroll.pdp .ptr>.pdp-rt .pdp-s1 i{width:14px;height:14px}
+html body .screen[data-type=product] .scroll.pdp .ptr>.pdp-rt b{font-size:14px;font-weight:650;color:var(--ink)}
+html body .screen[data-type=product] .scroll.pdp .ptr>.pdp-rt .pdp-rn{display:inline;margin:0;padding:0;line-height:1;color:var(--ink2)}
+html body .screen[data-type=product] .scroll.pdp .ptr>.pdp-rt b+.pdp-rn::before{content:"·";display:inline;margin:0 5px 0 1px;color:color-mix(in srgb,var(--ink2) 70%,transparent)}
+</style>
+<script id="v95-js">
+/* v95: the search button on a product page opens Search with the product's name, results at once */
+(function(){
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pdsrch]');if(!b)return;e.preventDefault();e.stopPropagation();
+    const p=DB.products.find(x=>x.id===b.dataset.pdsrch);if(!p||typeof openSearch!=='function')return;const q=p.name;
+    try{const R=getRecent().filter(x=>x.toLowerCase()!==q.toLowerCase());R.unshift(q);setRecent(R)}catch(_){}
+    openSearch(q);try{showResults(q)}catch(_){}},true);
 })();
 </script>
 </body>
