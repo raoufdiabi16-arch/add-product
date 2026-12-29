@@ -4476,7 +4476,7 @@ html[data-theme=dark] body .screen.detail[data-type=purch] :is(.scroll,.ms-hd){b
   <!-- Floating Liquid Glass bar -->
   <div class="dock" id="bar" aria-label="Main">
     <nav class="dk-bar" id="dkBar"><div class="dk-row" id="dkRow">
-      <button class="item" data-tab="market" data-ik="market" aria-current="true"><span class="mki" aria-hidden="true"><svg class="ic nav homei" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg class="ic nav srchi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg></span>Market</button>
+      <button class="item" data-tab="market" data-ik="market" aria-current="true"><span class="mki" aria-hidden="true"><svg class="ic nav homei" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg class="ic nav srchi mkpl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Market</button>
       <button class="item" data-tab="feed" data-ik="feed" aria-current="false"><svg class="ic nav feedi" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="fdm"><rect width="24" height="24" fill="#fff"/><path d="M10 8.8v6.4l5.2-3.2z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/></mask></defs><rect class="fr" x="3" y="3" width="18" height="18" rx="4.5"/><path class="fl" d="M10 8.8v6.4l5.2-3.2z"/><rect class="fo" x="3" y="3" width="18" height="18" rx="4.5" mask="url(#fdm)"/></svg>Feed</button>
       <button class="item" data-dk="dash" data-ik="dash" aria-current="false"><svg class="ic nav dashi" viewBox="0 0 24 24" aria-hidden="true"><rect class="db db1" width="7" height="9" x="3" y="3" rx="1"/><rect class="db db2" width="7" height="5" x="14" y="3" rx="1"/><rect class="db db3" width="7" height="9" x="14" y="12" rx="1"/><rect class="db db4" width="7" height="5" x="3" y="16" rx="1"/></svg><em class="dk-n" aria-hidden="true" hidden></em>Dashboard</button>
       <button class="item" hidden data-dk="notifs" data-ik="notifs" aria-current="false"><svg class="ic nav belli" viewBox="0 0 24 24" aria-hidden="true"><path class="bb" d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em class="dk-n" aria-hidden="true" hidden></em>Notifications</button>
@@ -4864,7 +4864,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ayr]');if(
 
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='create')pcProg(e.target)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cr-soon]');if(b)toast(b.dataset.crSoon+' are coming soon')});
-function syncChrome(){try{mkBarSync()}catch(e){}reelSync();try{fvhSync()}catch(e){}try{actRefresh()}catch(e){}if(S.tab==='market'){const tp=$('#top'),mk=$('#market');if(tp&&mk){tp.classList.toggle('sm',mk.scrollTop>24);if(mk.scrollTop<6)tp.classList.remove('tbh')}}const root=!S.stack.length,dp=dockPage();$('#bar').classList.toggle('onfeed',false);$('#bar').classList.toggle('hide',(!root&&!dp)||S.tab==='ai'||(dp==='buys'&&!!S.stack[0].querySelector('#buxPg.on')));if(typeof barUI!=='undefined')barUI.sync(dp||S.tab);$('#top').classList.toggle('hide',!(root&&S.tab!=='feed'&&S.tab!=='create'));$('#top').dataset.tab=S.tab;const fo=root&&S.tab==='feed';$('#feedTop').classList.toggle('on',fo);if(fo){S.lastFeed=$('#feed').scrollTop;feedHdr(true)}const sc=document.getElementById(S.tab==='ai'?'aiScroll':S.tab);const st=sc?sc.scrollTop:0;const top=$('#top');top.classList.toggle('sm',!!sc&&S.tab!=='feed'&&st>24);if(S.tab!=='market'||st<6)top.classList.remove('tbh')}
+function syncChrome(){try{mkBarSync()}catch(e){}reelSync();try{fvhSync()}catch(e){}try{actRefresh()}catch(e){}if(S.tab==='market'){const tp=$('#top'),mk=$('#market');if(tp&&mk){tp.classList.toggle('sm',mk.scrollTop>24);if(mk.scrollTop<6)tp.classList.remove('tbh')}}const root=!S.stack.length,dp=dockPage();$('#bar').classList.toggle('onfeed',S.tab==='feed'&&!dp);$('#bar').classList.toggle('hide',(!root&&!dp)||S.tab==='ai'||(dp==='buys'&&!!S.stack[0].querySelector('#buxPg.on')));if(typeof barUI!=='undefined')barUI.sync(dp||S.tab);$('#top').classList.toggle('hide',!(root&&S.tab!=='feed'&&S.tab!=='create'));$('#top').dataset.tab=S.tab;const fo=root&&S.tab==='feed';$('#feedTop').classList.toggle('on',fo);if(fo){S.lastFeed=$('#feed').scrollTop;feedHdr(true)}const sc=document.getElementById(S.tab==='ai'?'aiScroll':S.tab);const st=sc?sc.scrollTop:0;const top=$('#top');top.classList.toggle('sm',!!sc&&S.tab!=='feed'&&st>24);if(S.tab!=='market'||st<6)top.classList.remove('tbh')}
 function setTab(t){
   S.tab=t;if(t==='create'){S.crPend=false;const ce=$('#create');if(!ce.firstElementChild||S.ayStamp!==ayStamp())renderActivity()}syncChrome();if(S.side)renderSide();
   $$('.screen:not(.detail)').forEach(s=>s.classList.toggle('active',s.id===t));
@@ -5390,12 +5390,12 @@ function nkCard(n,ps,pv){ps=ps||nProds(n.id);const fol=S.followed.has(n.id),ct=n
     <div class="cap">${nAv(n)}<div class="cm"><b>${esc(n.name)}</b><span class="nk-ct">${ct?(c?catIco(c[1]):'')+`<em>${esc(ct)}</em>`:`<em>${k} product${k===1?'':'s'}</em>`}</span></div>${pv?'':`<button type="button" class="nc-fol ${fol?'on':''}" data-follow="${n.id}" aria-pressed="${fol}">${fol?'Following':'Follow'}</button>`}</div></div>`}
 /* ---- v66: niche rows in three styles (1 shop card, 2 suggestion, 3 showcase), mixed down the Market and on an empty Following page ---- */
 const NKX_VB='<span class="nkx-vb" role="img" aria-label="Verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>';
-function nkxAv(n,ps){if(n.avatar)return `<img src="${n.avatar}" alt="">`;if(ps[0])return pimg(ps[0]);const sl=seller(n.seller)||{};return sl.av?scene(sl.av.art,sl.av.h,2):`<span class="nkx-ch">${esc((n.name||'?')[0])}</span>`}
+function nkxAv(n,ps){if(n.avatar)return `<img src="${n.avatar}" alt="">`;const sl=seller(n.seller)||{};return sl.av?scene(sl.av.art,sl.av.h,2):ps[0]?pimg(ps[0]):`<span class="nkx-ch">${esc((n.name||'?')[0])}</span>`}
 const nkxFol=n=>{if(n.seller===DB.me.id)return '';const on=S.followed.has(n.id);return `<button type="button" class="nc-fol nkx-f${on?' on':''}" data-follow="${n.id}" aria-pressed="${on}">${on?'Following':'Follow'}</button>`};
 const nkxName=n=>`<b class="nkx-n"><span>${esc(n.name)}</span>${n.verified?NKX_VB:''}</b>`;
 const nkxAt=n=>` role="link" tabindex="0"${pcNicheAttr(n)} data-open="niche:${n.id}" aria-label="${esc(n.name)}"`;
 function nkxCard(k,n){const ps=nProds(n.id),ct=nkCat(n),fl=n.followers?n.followers+' followers':'',np=ps.length+' product'+(ps.length===1?'':'s'),sub=[ct,fl].filter(Boolean).join(' · ')||np;
-  if(k===1)return `<div class="nkx nkx1"${nkxAt(n)}><div class="nkx-cv">${n.cover?`<img src="${n.cover}" alt="">`:ps[0]?pimg(ps[0]):`<span class="nkx-emp">${ic('grid')}</span>`}</div><div class="nkx-bd"><div class="nkx-row"><span class="nkx-av">${nkxAv(n,ps)}</span>${nkxFol(n)}</div><span class="nkx-tx">${nkxName(n)}<small>${esc(sub)}</small></span></div></div>`;
+  if(k===1)return `<div class="nkx nkx1"${nkxAt(n)}><div class="nkx-cv">${n.cover?`<img src="${n.cover}" alt="">`:ps[0]?pimg(ps[0]):`<span class="nkx-emp">${ic('grid')}</span>`}</div><div class="nkx-bd"><div class="nkx-row"><span class="nkx-av">${nkxAv(n,ps)}</span>${nkxFol(n)}</div><span class="nkx-tx">${nkxName(n)}<small><span class="nkx-ct">${esc(ct||sub)}</span>${ct&&fl?`<span class="nkx-fl"> · ${esc(fl)}</span>`:''}</small></span></div></div>`;
   if(k===2)return `<div class="nkx nkx2"${nkxAt(n)}><span class="nkx-av">${nkxAv(n,ps)}</span>${nkxName(n)}<small>${esc(fl||np)}</small>${ct?`<small>${esc(ct)}</small>`:''}${nkxFol(n)}</div>`;
   return `<div class="nkx nkx3"${nkxAt(n)}><div class="nkx-hd"><span class="nkx-av">${nkxAv(n,ps)}</span><span class="nkx-tx">${nkxName(n)}<small>${esc(fl||sub)}</small></span>${nkxFol(n)}</div><div class="nkx-ps">${ps.slice(0,2).map(p=>`<div class="nkx-p" role="link" tabindex="0" data-open="product:${p.id}" aria-label="${esc(p.name)}, ${money(p.price)}"><span class="nkx-im">${pimg(p)}</span><b>${money(p.price)}</b></div>`).join('')}<div class="nkx-p"><span class="nkx-more">See all</span></div></div></div>`}
 function nkxList(k){const own=n=>n.seller===DB.me.id;let L=DB.niches.filter(nVisible);if(k===1)return L;L=L.filter(n=>!own(n));
@@ -5452,7 +5452,7 @@ function nicheBody(n,ps,on){
   if(isOwnN(n))ps=pcNicheOrder(n,ps);
   const sl=seller(n.seller);
   const cover=n.cover?`<img src="${n.cover}" alt="">`:ps.length?`<div class="nv-mos nv-one"><span>${nvCov(ps[0])}</span></div>`:'';
-  const av=n.avatar?`<img src="${n.avatar}" alt="">`:sl.av?scene(sl.av.art,sl.av.h,2):`<span class="nv-anon">${esc((sl.name||'?')[0])}</span>`;
+  const av=n.avatar?`<img src="${n.avatar}" alt="">`:sl.av?scene(sl.av.art,sl.av.h,2):nProds(n.id)[0]?pimg(nProds(n.id)[0]):`<span class="nv-anon">${esc((sl.name||'?')[0])}</span>`;
   const tag='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>';
   const shield='';const vbadge=n.verified?'<span class="vbg"><svg viewBox="0 0 48 48" role="img" aria-label="Verified"><circle cx="19" cy="14" r="8" fill="#08B9F0"/><path d="M4 40c0-9 6-14 15-14 3 0 5.5.6 7.5 1.8A12 12 0 0 0 24 36c0 1.6.3 3.2.9 4.6L25 41H8a4 4 0 0 1-4-4z" fill="#08B9F0"/><circle cx="34.5" cy="33.5" r="10" fill="#08B9F0" stroke="var(--vb)" stroke-width="3.5"/><path d="m29.5 33.7 3.5 3.5 6-6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'';
   const st=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`,mine=n.seller===DB.me.id;
@@ -5567,7 +5567,7 @@ function reelHTML(v){
     ${TAG.layer(v)}
     <div class="rv-hd"><div class="rv-r1"><i class="rv-sp"></i><div class="rv-tabs" role="tablist"><button role="tab" class="${S.fmode==='fol'?'':'on'}" data-vxtab="all" aria-selected="${S.fmode!=='fol'}">Feed</button><button role="tab" class="${S.fmode==='fol'?'on':''}" data-vxtab="fol" aria-selected="${S.fmode==='fol'}">Following</button></div><button class="rv-ib" data-vxsearch aria-label="Search">${ic('search')}</button></div></div>
     <div class="rv-stack"><div class="rv-cap">${idRow}<p>${esc(v.text||v.title)}</p></div></div>
-    <div class="rv-sw"><div class="rv-side"><div class="rs-g"><button class="rs-b like${S.liked[v.id]?' on':''}" data-like="${v.id}" aria-label="Like">${VX_HEART}</button><button class="rs-n${S.liked[v.id]?' on':''}" data-vxstats="${v.id}" aria-label="Likes and views"><small data-lc="${v.id}">${fmtK(vxLikes(v))}</small></button></div><button class="rs-b" data-vxcm="${v.id}" aria-label="Comments">${VX_BUB}<small data-cn="${v.id}">${fmtK(cmCount(v.id))}</small></button><button class="rs-b" data-vxshare="${v.id}" aria-label="Share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><small data-sn="${v.id}">${fmtK(parseK(v.shares||0))}</small></button><button class="rs-b rs-save${S.saved[v.ref[0]+':'+v.ref[1]]?' on':''}" data-save="${v.ref[0]}:${v.ref[1]}" data-vid="${v.id}" aria-label="Save" aria-pressed="${!!S.saved[v.ref[0]+':'+v.ref[1]]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v17l-7-4.8-7 4.8z"/></svg><small data-svn="${v.id}">${fmtK(vxSaves(v))}</small></button><button class="rs-b" data-vxmore="${v.id}" aria-label="More">${ic('dots')}</button></div></div></article>`}
+    <div class="rv-sw"><div class="rv-side"><div class="rs-g"><button class="rs-b like${S.liked[v.id]?' on':''}" data-like="${v.id}" aria-label="Like">${VX_HEART}</button><button class="rs-n${S.liked[v.id]?' on':''}" data-vxstats="${v.id}" aria-label="Likes and views"><small data-lc="${v.id}">${fmtK(vxLikes(v))}</small></button></div><button class="rs-b" data-vxcm="${v.id}" aria-label="Comments">${VX_BUB}<small data-cn="${v.id}">${fmtK(cmCount(v.id))}</small></button><button class="rs-b" data-vxshare="${v.id}" aria-label="Share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><small data-sn="${v.id}">${fmtK(parseK(v.shares||0))}</small></button><button class="rs-b rs-save${S.saved[v.ref[0]+':'+v.ref[1]]?' on':''}" data-save="${v.ref[0]}:${v.ref[1]}" data-vid="${v.id}" aria-label="Save" aria-pressed="${!!S.saved[v.ref[0]+':'+v.ref[1]]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><small data-svn="${v.id}">${fmtK(vxSaves(v))}</small></button><button class="rs-b" data-vxmore="${v.id}" aria-label="More">${ic('dots')}</button></div></div></article>`}
 
 /* ---- sheets (comments, send, more) ---- */
 const VX={vid:null,sort:'top',reply:null};
@@ -6335,9 +6335,9 @@ const barUI=(()=>{
     if(!tap)return;
     const dly=(RM||!Tw.on)?0:Math.max(0,Math.min(260,Tw.dur*.75-(performance.now()-Tw.t0)));   /* page work waits for the slow landing part of the glide, so a repaint never stalls the fast middle */
     if(DOCP.includes(t)){if(dp!==t)openDockPage(t,dly);return}
-    const again=t==='market'&&S.tab==='market'&&!dp&&!S.stack.length&&!S.side;   /* the search tab tapped again on the Market: open search */
+    const again=t==='market'&&S.tab==='market'&&!dp&&!S.stack.length&&!S.side;   /* the + on the Market (v98): open Create */
     const acct=t==='create'&&S.tab==='create'&&!dp&&!S.stack.length&&!S.side;   /* the up arrow on your page: open Your accounts */
-    setTimeout(()=>{if(again){openSearch();return}if(acct){window.asOpen&&asOpen();return}if(dp)closePage();if(t!=='create'||S.tab!=='create'||dp)setTab(t)},dly)
+    setTimeout(()=>{if(again){createSheet();return}if(acct){window.asOpen&&asOpen();return}if(dp)closePage();if(t!=='create'||S.tab!=='create'||dp)setTab(t)},dly)
   };
   bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
   let last=performance.now();
@@ -21013,6 +21013,602 @@ html body section[data-type=chats] .ms-list .ms-nf>.cst-ni{flex:none;display:blo
         inner=inner.replace(/<b class="ms-n">([\s\S]*?)<\/b>/,(q,nm)=>`<span class="ms-sa" aria-hidden="true">${slAv(x.sl)}</span><b class="ms-n${k?' ms-nf':''}">`+(k?`<span class="ms-nt">${nm}</span><i class="cst-ni cst-${k}" role="img" aria-label="${L}"></i>`:nm)+'</b>');
         return `<button type="button" class="ms-r${cl} ms-pq ms-ia" data-open="chat:${sid}">${inner}</button>`}
       return `<button type="button" class="ms-r${cl} ms-pq" data-open="chat:${sid}">${inner}</button>`})};
+})();
+</script>
+<style id="v98">
+/* ===== v98 (2026-12-29): Market — the + instead of search
+   - in the bottom bar, on the Market the first button shows a + (it showed a search lens) and opens Create; the search stays at the top of the page;
+   - the + that comes when you scroll: a floating dark grey (graphite) rounded square with soft shadows all around, a clean light +.
+     It stands on the products' right edge (16) and on the bar's line (bottom 20). It rises from below the screen a beat after the bar
+     goes down, and goes back down at once when the bar returns — one moves, then the other, never both in the same place.
+     (Earlier tries in this version: a corner piece touching the edges, then a glass circle; the user chose this.) ===== */
+html body #bar.dock .item[data-ik=market] .ic.srchi.mkpl{width:26px;height:26px;stroke-width:2;stroke-linecap:round}
+html body #bar.dock .item[data-ik=market][aria-current=true] .ic.srchi.mkpl{stroke-width:2.15}
+/* the square */
+html body #mkFab{left:auto;right:16px;bottom:max(20px,calc(var(--bot) - 14px));margin:0;padding:0;box-sizing:border-box;width:56px;height:56px;border:0;border-radius:18px;
+  background:linear-gradient(180deg,#3B3D42 0%,#2B2D31 100%);color:#F2F2F4;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),inset 0 0 0 .5px rgba(255,255,255,.05),0 1px 2px rgba(17,18,22,.16),0 6px 14px -4px rgba(17,18,22,.22),0 16px 32px -12px rgba(17,18,22,.34);
+  opacity:1;transform:translateY(calc(100% + 72px + var(--bot,0px)));visibility:hidden;pointer-events:none;
+  transition:transform .3s cubic-bezier(.55,0,.8,.2),visibility 0s linear .3s}
+html[data-theme=dark] body #mkFab{background:linear-gradient(180deg,#4A4C52 0%,#37393E 100%);color:#F4F4F6;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 .5px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4),0 6px 14px -4px rgba(0,0,0,.5),0 16px 34px -12px rgba(0,0,0,.7)}
+/* up: a beat after the bar has gone down, a soft landing with a very small settle */
+html body #mkFab.on{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .52s cubic-bezier(.2,1.18,.38,1) .12s,visibility 0s}
+html body #mkFab.on.rdy{transition:transform .2s cubic-bezier(.3,.7,.4,1)}
+html body #mkFab svg{width:24px;height:24px;stroke-width:2.2;stroke-linecap:round}
+html body #mkFab.on:active{transform:scale(.94);transition:transform .12s ease}
+html body #mkFab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html body #mkFab,html body #mkFab.on,html body #mkFab.on.rdy{transform:none;opacity:0;transition:opacity .15s,visibility 0s linear .15s}html body #mkFab.on{opacity:1;transition:opacity .15s,visibility 0s}}
+</style>
+<script id="v98-js">
+/* v98: on the Market the first bar button is the + : its name follows (Create on the Market, Market elsewhere) */
+(function(){
+  const name=b=>{if(b.getAttribute('aria-current')==='true')b.setAttribute('aria-label','Create');else b.removeAttribute('aria-label')};
+  const all=()=>document.querySelectorAll('#bar .item[data-ik=market]');
+  all().forEach(name);
+  const mo=new MutationObserver(ms=>ms.forEach(m=>name(m.target)));
+  all().forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['aria-current']}));
+})();
+/* v98: the rising + — once it has landed, a press answers at once (the rise waits a beat for the bar; a press must not) */
+(function(){
+  const f=document.getElementById('mkFab');if(!f)return;
+  f.addEventListener('transitionend',e=>{if(e.target===f&&e.propertyName==='transform'&&f.classList.contains('on'))f.classList.add('rdy')});
+  new MutationObserver(()=>{if(!f.classList.contains('on')&&f.classList.contains('rdy'))f.classList.remove('rdy')}).observe(f,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<style id="v99">
+/* ===== v99 (2026-12-29): Market — the analysis applied: smaller niche cards, square product photos, a clearer name/price order,
+   a bigger and lower bottom bar, one grey family, the app filling a phone's width.
+   (Verified badges in the logo colour were tried here, then the user chose their own blue: see v101.)
+   (Built on v98.) ===== */
+
+/* ---- the app fills a phone: it was capped at 390 × 844, so a 393-wide iPhone showed a thin grey line on each side ---- */
+@media (max-width:499px){#app{width:100vw;height:100dvh}}
+
+/* ---- the top niche cards (Curated Niches): 268 × 215 → 232 × about 175 ---- */
+html body #market .nkx1{width:232px}
+html body #market .nkx1 .nkx-cv{height:92px}
+html body #market .nkx1 .nkx-bd{padding:0 12px 11px}
+html body #market .nkx1 .nkx-row{gap:8px}
+html body #market .nkx1 .nkx-av{width:44px;height:44px;margin-top:-16px}
+html body #market .nkx1 .nkx-tx{padding-top:5px}
+html body #market .nkx1 .nkx-n{font-size:15px}
+html body #market .nkx .nc-fol.nkx-f{height:28px;line-height:28px;padding:0 13px;border-radius:9px;font-size:13px}
+/* the other two niche rows on the Market, a step smaller to match */
+html body #market .nkx2{width:148px;padding:14px 11px 11px}
+html body #market .nkx2 .nkx-av{width:64px;height:64px;margin-bottom:10px}
+html body #market .nkx2 .nkx-n{font-size:14px}
+html body #market .nkx2 .nc-fol.nkx-f{height:30px;line-height:30px}
+html body #market .nkx3{width:292px}
+
+/* ---- product cards (the Market, and the search results that copy it): square photo with the app's soft corners,
+       the name lighter and smaller, the price the strongest line ---- */
+html body :is(#market,.screen[data-type=sres]) .grid:not(.nv-l-compact):not(.nv-l-list){column-gap:12px;row-gap:18px}
+html body :is(#market,.screen[data-type=sres]) .pc .img{aspect-ratio:1/1;border-radius:12px!important;margin-bottom:8px}
+html body :is(#market,.screen[data-type=sres]) .pc .t{font-size:14px;font-weight:400!important;line-height:18px;letter-spacing:0;color:color-mix(in srgb,var(--ink) 80%,var(--bg))!important}
+html body :is(#market,.screen[data-type=sres]) .pc .p{margin-top:2px}
+html body :is(#market,.screen[data-type=sres]) .pc .p>span:first-child{font-size:15px;font-weight:700!important;letter-spacing:-.1px;color:var(--ink)!important}
+
+/* ---- one grey family on the Market (it mixed a blue-grey with a plain grey) ---- */
+html body #market{--ink2:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+
+/* ---- the bottom bar: 307 × 53 at 20 from the bottom → 342 × 58 at 12; icons 8 % larger; plain grey icons ---- */
+html body #bar.dock,html body #bar.dock.sm,html body #bar.dock:not(.sm){height:58px;bottom:max(12px,calc(var(--bot) - 22px))}
+html body #bar.dock:not(.as-on):not(.x-),html body #bar.dock.sm:not(.as-on):not(.x-){width:min(342px,calc(100% - 40px))}
+/* the niche account's bar has four buttons too: the same width */
+html body #bar.dock.as-on:not(.x-),html body #bar.dock.sm.as-on:not(.x-){width:min(342px,calc(100% - 40px))}
+html body #bar.dock .item .ic{scale:1.08}
+html body #bar.dock .item:not([aria-current=true]){color:color-mix(in srgb,var(--ink) 56%,var(--bg))}
+/* the + that comes when you scroll keeps to the bar's line */
+html body #mkFab{bottom:max(12px,calc(var(--bot) - 22px))}
+</style>
+<style id="v100">
+/* ===== v100 (2026-12-29): Market — built the way the big apps build it
+   - the top niche cards (Apple's shelves): the cover alone with soft corners, then ONE row on one axis — the niche picture,
+     its name and line, a small round Follow (+) / Following (check) — nothing laid over the cover, no frame round the card;
+   - products (the user chose portrait): 4:5 photos with 10 corners and a hairline edge, 8 between columns, 16 between rows,
+     the price first (16, bold, black), the name under it (13.5, grey, one line). Search results copy the Market.
+   (Built on v99.) ===== */
+
+/* ---- the niche card ---- */
+html body #market .nkx1{width:248px;border-radius:0;background:none!important;box-shadow:none!important;overflow:visible}
+html body #market .nkx1 .nkx-cv{position:relative;height:124px;border-radius:14px;overflow:hidden}
+html body #market .nkx1 .nkx-cv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 10%,transparent);pointer-events:none}
+html body #market .nkx1 .nkx-bd{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:10px 0 0}
+html body #market .nkx1 .nkx-row{display:contents}
+html body #market .nkx1 .nkx-av{grid-column:1;grid-row:1;width:36px;height:36px;margin:0;box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 12%,transparent)!important}
+html body #market .nkx1 .nkx-tx{grid-column:2;grid-row:1;display:block;min-width:0;padding:0}
+html body #market .nkx1 .nkx-n{font-size:15px;font-weight:600;line-height:19px}
+html body #market .nkx1 .nkx-vb{width:14px;height:14px}
+html body #market .nkx1 small{margin:1px 0 0;font-size:12.5px;line-height:16px}
+/* the line under the name: the category only, like Apple's shelves (the followers stay on the Suggested cards) */
+html body #market .nkx1 small .nkx-fl{display:none}
+/* Follow: a small round button — black with a +; Following: soft grey with a check */
+html body #market .nkx1 .nc-fol.nkx-f,html body #market .nkx1 .nc-fol.nkx-f.on{grid-column:3;grid-row:1;position:relative;display:grid;place-items:center;width:30px!important;height:30px!important;min-width:0;padding:0!important;border:0!important;border-radius:50%!important;
+  font-size:0!important;line-height:0!important;color:transparent!important;overflow:hidden;transition:background .2s,transform .15s}
+html body #market .nkx1 .nc-fol.nkx-f{background:var(--ink)!important;box-shadow:none!important}
+html body #market .nkx1 .nc-fol.nkx-f.on{background:color-mix(in srgb,var(--ink) 8%,var(--bg))!important;box-shadow:none!important}
+html body #market .nkx1 .nc-fol.nkx-f::before{content:"";width:16px;height:16px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #market .nkx1 .nc-fol.nkx-f.on::before{background:color-mix(in srgb,var(--ink) 72%,var(--bg));
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+html body #market .nkx1 .nc-fol.nkx-f:active{transform:scale(.9)}
+html body #market .nkx1:active{transform:scale(.985)}
+
+/* ---- products: portrait, close together, the price first ---- */
+html body :is(#market,.screen[data-type=sres]) .grid:not(.nv-l-compact):not(.nv-l-list){column-gap:8px;row-gap:16px}
+html body :is(#market,.screen[data-type=sres]) .pc{display:flex;flex-direction:column;gap:0}
+html body :is(#market,.screen[data-type=sres]) .pc .img{aspect-ratio:4/5;border-radius:10px!important;margin:0 0 8px}
+html body :is(#market,.screen[data-type=sres]) .pc .img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none;z-index:3}
+html body :is(#market,.screen[data-type=sres]) .pc .p{order:1;margin:0}
+html body :is(#market,.screen[data-type=sres]) .pc .p>span:first-child{font-size:16px;font-weight:700!important;line-height:20px;letter-spacing:-.2px;color:var(--ink)!important}
+html body :is(#market,.screen[data-type=sres]) .pc .t{order:2;display:block;margin:1px 0 0;font-size:13.5px;font-weight:400!important;line-height:18px;letter-spacing:0;color:color-mix(in srgb,var(--ink) 60%,var(--bg))!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<style id="v101">
+/* ===== v101 (2026-12-29): Market niche card — the user's picture
+   - verified: the app's own symbol (a person with a check) in the user's blue #52B7EB on #ECF8FD, white ring and check — everywhere;
+   - on the top niche cards the check sits on the round picture's bottom-right, in a small circle with a white ring;
+   - a small Follow beside the name (the Feed's small Follow: 1 px #D6D6D6 frame), "Following" in grey once followed.
+   (Built on v100.) ===== */
+
+/* ---- verified, everywhere: the user's blue ---- */
+html body .vbg [fill="#08B9F0"]{fill:#52B7EB}
+html body .vbg{--vb:#ECF8FD}
+html body .pdp-nr .vbg [fill="#08B9F0"]{fill:var(--ink)}
+html body .nkx .nkx-vb,html body .nvx-vb{background:#52B7EB}
+
+/* ---- the top niche card: picture · name + Follow · category ---- */
+html body #market .nkx1 .nkx-bd{display:grid;grid-template-columns:46px minmax(0,max-content) auto 1fr;grid-template-rows:auto auto;column-gap:0;align-items:center;padding:10px 0 0}
+html body #market .nkx1 .nkx-row,html body #market .nkx1 .nkx-tx{display:contents}
+html body #market .nkx1 .nkx-av{grid-column:1;grid-row:1/3;align-self:center;justify-self:start;position:relative;overflow:visible;width:36px;height:36px}
+html body #market .nkx1 .nkx-av>:is(img,svg,.nkx-ch){-webkit-clip-path:circle(50%);clip-path:circle(50%)}
+html body #market .nkx1 .nkx-n{grid-column:2;grid-row:1;min-width:0}
+html body #market .nkx1 small{grid-column:2/5;grid-row:2;min-width:0}
+/* the check on the picture: like the user's picture — blue circle, white check, white ring */
+html body #market .nkx1 .nkx-n .nkx-vb{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
+html body #market .nkx1:has(.nkx-vb) .nkx-av::after{content:"";position:absolute;right:-3px;bottom:-2px;width:15px;height:15px;border-radius:50%;
+  background:#52B7EB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center/10px no-repeat;
+  box-shadow:0 0 0 2px var(--bg)}
+/* Follow beside the name: small, as tall as the name line, as wide as its word */
+html body #market .nkx1 .nc-fol.nkx-f,html body #market .nkx1 .nc-fol.nkx-f.on{grid-column:3;grid-row:1;display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:22px!important;min-width:0;min-height:0;margin:0 0 0 8px;padding:0 9px!important;
+  border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:inset 0 0 0 1px #D6D6D6!important;
+  font-size:12.5px!important;font-weight:600;line-height:22px!important;letter-spacing:0;white-space:nowrap;overflow:visible;color:var(--ink)!important}
+html body #market .nkx1 .nc-fol.nkx-f.on{color:color-mix(in srgb,var(--ink) 50%,var(--bg))!important}
+html body #market .nkx1 .nc-fol.nkx-f::before,html body #market .nkx1 .nc-fol.nkx-f.on::before{content:none}
+html[data-theme=dark] body #market .nkx1 .nc-fol.nkx-f,html[data-theme=dark] body #market .nkx1 .nc-fol.nkx-f.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important}
+</style>
+<style id="v102">
+/* ===== v102 (2026-12-29): the niche card and page, after the user's picture
+   - Following in green (the app's Following green), Follow stays black;
+   - the check on the card's round picture: a little smaller (13) and a little lower, like the picture;
+   - the niche page: the same check on its round picture's bottom-right (24, white ring), not beside the name;
+   - tapping a Market niche card: its cover, picture and name travel into the niche page (script below).
+   (Built on v101.) ===== */
+html body #market .nkx1 .nc-fol.nkx-f.on{color:#1E9A57!important}
+html[data-theme=dark] body #market .nkx1 .nc-fol.nkx-f.on{color:#6BD69B!important}
+html body #market .nkx1:has(.nkx-vb) .nkx-av::after{right:-2px;bottom:-4px;width:13px;height:13px;background-size:8.5px;box-shadow:0 0 0 2px var(--bg)}
+/* the niche page */
+html body section[data-type=niche] .nv-hi h1 .nvx-vb{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
+html body section[data-type=niche]:has(.nv-hi h1 .nvx-vb) .nv-hd .nv-av::after{content:"";position:absolute;z-index:2;right:0;bottom:-1px;width:24px;height:24px;border-radius:50%;
+  background:#52B7EB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow:0 0 0 3px var(--bg)}
+</style>
+<script id="v102-js">
+/* v102: a Market niche card opens its page with its own pieces travelling into place — the cover grows into the page cover,
+   the round picture into the page picture, the name into the title — on the product transition's clock and curve;
+   the rest of the page appears as they land, and Back runs it in reverse. Any other way in or out stays as it was. */
+(function(){
+  const IN=560,OUT=480,E='cubic-bezier(.42,0,.12,1)',calm=matchMedia('(prefers-reduced-motion: reduce)');
+  let last=null,flush=null;
+  document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const c=t.closest('#market .nkx1[data-open^="niche:"]');if(c&&!t.closest('button'))last={el:c,id:c.dataset.open.slice(6),t:Date.now()}},true);
+  const R=e=>{const r=e.getBoundingClientRect();return{left:r.left,top:r.top,width:r.width,height:r.height}};
+  const vis=r=>r&&r.width>10&&r.top+r.height>0&&r.top<innerHeight&&r.left+r.width>0&&r.left<innerWidth;
+  const txt=e=>{if(!e)return null;const c=getComputedStyle(e),r=R(e);return{r,text:e.textContent,fs:parseFloat(c.fontSize),lines:r.height>parseFloat(c.fontSize)*1.8,wt:c.fontWeight,color:c.color,css:`font-family:${c.fontFamily};font-size:${c.fontSize};font-weight:${c.fontWeight};letter-spacing:${c.letterSpacing};line-height:${c.lineHeight};color:${c.color}`}};
+  /* a copy of a picture, painted once at the big size, then only scaled and clipped */
+  function photo(art,big){
+    const v=art.viewBox&&art.viewBox.baseVal,ar=v&&v.width?v.width/v.height:art.naturalWidth?art.naturalWidth/art.naturalHeight:big.width/big.height;
+    const w=big.width/big.height>ar?big.width:big.height*ar,h=w/ar,b=document.createElement('div');
+    b.className='bxm bxm-box';b.style.width=w+'px';b.style.height=h+'px';b.appendChild(art.cloneNode(true));document.body.appendChild(b);
+    const at=(r,rad)=>{const k=Math.max(r.width/w,r.height/h),x=(w-r.width/k)/2,y=(h-r.height/k)/2;
+      return{transform:`translate(${r.left+r.width/2-w*k/2}px,${r.top+r.height/2-h*k/2}px) scale(${k})`,clipPath:`inset(${y}px ${x}px ${y}px ${x}px round ${rad/k}px)`}};
+    return{el:b,at}}
+  /* the name: one copy in the larger style; size, weight and place change together */
+  function words(a,b,D){
+    if(!a||!b)return[];
+    const own=a.fs>b.fs?a:b,LH=1.25,mid=x=>x.lines?x.fs*LH:x.r.height;
+    const d=document.createElement('div');d.className='bxm bxm-tx';d.textContent=own.text;
+    d.style.cssText=own.css+`;line-height:${LH};left:0;top:0`;document.body.appendChild(d);
+    const at=x=>{const k=x.fs/own.fs;return{transform:`translate(${x.r.left}px,${x.r.top+(mid(x)-x.fs*LH)/2}px) scale(${k})`,fontWeight:x.wt,color:x.color}};
+    d.animate([at(a),at(b)],{duration:D,easing:E,fill:'both'});
+    return[d]}
+  const parts=card=>({cv:card.querySelector('.nkx-cv'),av:card.querySelector('.nkx-av'),nm:card.querySelector('.nkx-n>span')});
+  const hero=el=>({cv:el.querySelector(':scope>.scroll>.nv-cover'),av:el.querySelector('.nv-hd>.nv-av'),nm:el.querySelector('.nv-hi h1 .nv-nm')});
+  const rad=e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;
+  /* everything on the page that is not travelling */
+  function rest(el){const sc=el.querySelector(':scope>.scroll'),h=hero(el),out=[...el.children].filter(c=>c!==sc);if(!sc)return out;
+    const main=sc.querySelector(':scope>.nv-main'),hd=main&&main.querySelector(':scope>.nv-hd'),hi=hd&&hd.querySelector(':scope>.nv-hi'),h1=hi&&hi.querySelector(':scope>h1');
+    [...sc.children].forEach(c=>{if(c!==h.cv&&c!==main)out.push(c)});
+    main&&[...main.children].forEach(c=>{if(c!==hd)out.push(c)});
+    hd&&[...hd.children].forEach(c=>{if(c!==h.av&&c!==hi)out.push(c)});
+    hi&&[...hi.children].forEach(c=>{if(c!==h1)out.push(c)});
+    h1&&[...h1.children].forEach(c=>{if(c!==h.nm)out.push(c)});
+    return out}
+  /* never block navigation: a new push or pop ends a running transition at once */
+  const done=(clones,hidden,D,then)=>{let t;const f=()=>{if(flush!==f)return;flush=null;clearTimeout(t);hidden.forEach(x=>x.style.visibility='');clones.forEach(x=>x.remove());then&&then()};flush=f;t=setTimeout(f,D+30)};
+  const fadeOut=(x,D)=>x.animate([{opacity:1},{opacity:1,offset:.72},{opacity:0}],{duration:D,fill:'both'});
+  const fadeIn=(x,D)=>x.animate([{opacity:0},{opacity:1,offset:.24},{opacity:1}],{duration:D,fill:'both'});
+
+  const _push=push;
+  push=function(type,id,src){
+    flush&&flush();
+    const card=type==='niche'&&!calm.matches&&last&&last.id===id&&Date.now()-last.t<900&&last.el;last=null;
+    if(!card||!card.isConnected)return _push.apply(this,arguments);
+    const c=parts(card),rc=c.cv&&R(c.cv),ra=c.av&&R(c.av),artC=c.cv&&c.cv.querySelector('img,svg'),artA=c.av&&c.av.querySelector('img,svg');
+    if(!vis(rc)||!artC)return _push.apply(this,arguments);
+    const nm0=txt(c.nm),rc0=rad(c.cv);
+    _push.apply(this,arguments);
+    const el=S.stack[S.stack.length-1];if(!el||el.dataset.type!=='niche')return;
+    const h=hero(el);if(!h.cv)return;
+    el.classList.remove('sl-r','zm');el.classList.add('zf');el.style.transition='none';el.style.transform='none';
+    const clones=[],toC=R(h.cv),pc=photo(artC,toC);clones.push(pc.el);
+    pc.el.animate([pc.at(rc,rc0),pc.at(toC,rad(h.cv))],{duration:IN,easing:E,fill:'both'});fadeOut(pc.el,IN);
+    if(h.av&&artA&&vis(ra)){const toA=R(h.av),pa=photo(artA,toA);clones.push(pa.el);
+      pa.el.animate([pa.at(ra,ra.width/2),pa.at(toA,toA.width/2)],{duration:IN,easing:E,fill:'both'});fadeOut(pa.el,IN)}
+    if(h.nm&&nm0)words(nm0,txt(h.nm),IN).forEach(d=>{clones.push(d);fadeOut(d,IN)});
+    const hidCard=[c.cv,c.av,c.nm].filter(Boolean),hidPage=[h.cv,h.av,h.nm].filter(Boolean);
+    hidCard.forEach(x=>x.style.visibility='hidden');hidPage.forEach(x=>x.style.visibility='hidden');
+    const sw=setTimeout(()=>hidPage.forEach(x=>x.style.visibility=''),IN*.7);
+    el.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out',fill:'backwards'});
+    rest(el).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:300,delay:IN-170,easing:'ease-out',fill:'backwards'}));
+    el._nh={id,card};
+    done(clones,hidCard.concat(hidPage),IN,()=>{clearTimeout(sw);el.style.transition=el.style.transform=''});
+  };
+
+  const _pop=pop;
+  pop=function(){
+    flush&&flush();
+    const el=S.stack[S.stack.length-1],m=el&&el._nh;
+    if(!m||calm.matches||el.dataset.type!=='niche'||el.style.transform)return _pop.apply(this,arguments);
+    const sc=el.querySelector(':scope>.scroll'),h=hero(el);
+    if(!h.cv||(sc&&sc.scrollTop>60))return _pop.apply(this,arguments);
+    const card=m.card&&m.card.isConnected?m.card:document.querySelector('#market .nkx1[data-open="niche:'+m.id+'"]');
+    const c=card?parts(card):{},rc=c.cv&&R(c.cv),artC=c.cv&&c.cv.querySelector('img,svg');
+    if(!vis(rc)||!artC)return _pop.apply(this,arguments);
+    el._nh=null;
+    const clones=[],fromC=R(h.cv),pc=photo(artC,fromC);clones.push(pc.el);
+    pc.el.animate([pc.at(fromC,rad(h.cv)),pc.at(rc,rad(c.cv))],{duration:OUT,easing:E,fill:'both'});fadeIn(pc.el,OUT);
+    const ra=c.av&&R(c.av),artA=c.av&&c.av.querySelector('img,svg');
+    if(h.av&&artA&&vis(ra)){const fromA=R(h.av),pa=photo(artA,fromA);clones.push(pa.el);
+      pa.el.animate([pa.at(fromA,fromA.width/2),pa.at(ra,ra.width/2)],{duration:OUT,easing:E,fill:'both'});fadeIn(pa.el,OUT)}
+    if(h.nm&&c.nm)words(txt(h.nm),txt(c.nm),OUT).forEach(d=>{clones.push(d);fadeIn(d,OUT)});
+    el.style.transition='none';el.style.transform='none';el.style.opacity='1';
+    /* the page's own cover, picture and name give way once the travelling copies are fully there: never two at once */
+    const own=[h.cv,h.av,h.nm].filter(Boolean);setTimeout(()=>own.forEach(x=>x.style.visibility='hidden'),OUT*.22);
+    rest(el).forEach(x=>x.animate([{opacity:1},{opacity:0}],{duration:90,fill:'forwards'}));
+    el.animate([{opacity:1},{opacity:0}],{duration:OUT*.5,delay:OUT*.3,easing:'ease-in-out',fill:'forwards'});
+    _pop.apply(this,arguments);
+    const hid=[c.cv,c.av,c.nm].filter(Boolean);hid.forEach(x=>x.style.visibility='hidden');
+    done(clones,hid,OUT);
+  };
+})();
+</script>
+<style id="v103">
+/* ===== v103 (2026-12-29): the niche page, after the user's picture
+   - verified = the user's symbol: the app's own person with a check, #52B7EB on #ECF8FD with a white ring round the check —
+     on the round pictures (Market card, niche page) and beside names (Suggested cards, the niche page's top bar);
+   - the niche page's round picture stays a circle when it is a product photo (it showed as an oval in the entry);
+   - the cover sits 4 under the top bar (it was 10);
+   - the niche page's products in the Market's style: portrait 4:5, 10 corners, price first, name grey, 8 / 16 apart.
+   (Built on v102.) ===== */
+html body{--vbs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='14' r='8' fill='%2352B7EB'/%3E%3Cpath d='M4 40c0-9 6-14 15-14 3 0 5.5.6 7.5 1.8A12 12 0 0 0 24 36c0 1.6.3 3.2.9 4.6L25 41H8a4 4 0 0 1-4-4z' fill='%2352B7EB'/%3E%3Ccircle cx='34.5' cy='33.5' r='10' fill='%2352B7EB' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='m29.5 33.7 3.5 3.5 6-6.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--vbt:#ECF8FD}
+html[data-theme=dark] body{--vbs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='14' r='8' fill='%2352B7EB'/%3E%3Cpath d='M4 40c0-9 6-14 15-14 3 0 5.5.6 7.5 1.8A12 12 0 0 0 24 36c0 1.6.3 3.2.9 4.6L25 41H8a4 4 0 0 1-4-4z' fill='%2352B7EB'/%3E%3Ccircle cx='34.5' cy='33.5' r='10' fill='%2352B7EB' stroke='%2312384D' stroke-width='3'/%3E%3Cpath d='m29.5 33.7 3.5 3.5 6-6.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--vbt:#12384D}
+/* on the round pictures */
+html body #market .nkx1:has(.nkx-vb) .nkx-av::after{right:-3px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--vbt) var(--vbs) center/82% no-repeat;box-shadow:0 0 0 2px var(--bg)}
+html body section[data-type=niche]:has(.nv-hi h1 .nvx-vb) .nv-hd .nv-av::after{right:0;bottom:-1px;width:26px;height:26px;border-radius:50%;background:var(--vbt) var(--vbs) center/82% no-repeat;box-shadow:0 0 0 3px var(--bg)}
+/* beside names: the same symbol, no ring */
+html body .nkx .nkx-vb,html body .nvx-vb{border-radius:50%;background:var(--vbt) var(--vbs) center/82% no-repeat!important}
+html body .nkx .nkx-vb>svg,html body .nvx-vb>svg{visibility:hidden}
+html body .nkx .nkx-vb{width:16px;height:16px}
+/* the niche page's round picture: a circle, whatever the picture */
+html body section[data-type=niche] .nv-hd>.nv-av>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* the cover just under the top bar */
+html body section[data-type=niche]>.scroll.nv>.nv-cover{margin-top:calc(var(--nvst,48px) + 4px)}
+/* the niche page's products, like the Market: portrait photo, the price first with the ⋯ beside it, the name under it in grey */
+html body section.screen.detail[data-type="niche"] .nv-main .nv-pp .grid:not(.nv-l-compact):not(.nv-l-list):not(.nv-l-mag){column-gap:8px!important;row-gap:16px!important}
+html body section.screen.detail[data-type="niche"] .nv-main .nv-pp .grid:not(.nv-l-compact):not(.nv-l-list):not(.nv-l-mag)>.pc>.img{position:relative;aspect-ratio:4/5!important;border-radius:10px!important;margin:0 0 8px!important}
+html body section.screen.detail[data-type="niche"] .nv-main .nv-pp .grid:not(.nv-l-compact):not(.nv-l-list):not(.nv-l-mag)>.pc>.img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none;z-index:3}
+html body section.screen.detail[data-type="niche"] .nv-main .nv-pp .grid:not(.nv-l-compact):not(.nv-l-list):not(.nv-l-mag)>.pc>.p>span:first-child{grid-row:2!important;align-self:center;margin:0!important;font-size:16px!important;font-weight:700!important;line-height:20px!important;letter-spacing:-.2px;color:var(--ink)!important}
+html body section.screen.detail[data-type="niche"] .nv-main .nv-pp .grid:not(.nv-l-compact):not(.nv-l-list):not(.nv-l-mag)>.pc>.p>.pc-more{grid-row:2!important;align-self:center!important}
+html body section.screen.detail[data-type="niche"] .nv-main .nv-pp .grid:not(.nv-l-compact):not(.nv-l-list):not(.nv-l-mag)>.pc>.t{grid-column:1/-1!important;grid-row:3!important;margin:1px 0 0!important;font-size:13.5px!important;font-weight:400!important;line-height:18px!important;color:color-mix(in srgb,var(--ink) 60%,var(--bg))!important;display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset!important}
+</style>
+<style id="v104">
+/* ===== v104 (2026-12-29): Feed
+   - the strip under the video is black again (light mode too); the bar on the Feed is see-through again (dark glass, white icons);
+   - the long dark fade over the bottom of the video is gone (the user's choice): only the short shade behind the title stays;
+     the caption keeps a soft text shadow so white words stay readable on light videos;
+   - the save icon has round corners;
+   - one title instead of two tabs, on the left: "Feed" (or "Following") in a rounded type, a little bigger, with a small down arrow;
+     tapping it drops a small window (the Messages window) with Feed and Following. ===== */
+/* the strip under the video: black; the bar on it is see-through (the app's own dark "onfeed" glass, white icons), not white */
+html:not([data-theme=dark]) body #feed{box-shadow:0 calc(var(--bot) + 80px) 0 #000}
+/* no long fade at the bottom of the video */
+html body #feed .reel .bg::after{display:none!important}
+html body #feed .rv-cap :is(small,b,p){text-shadow:0 1px 2px rgba(0,0,0,.42),0 0 14px rgba(0,0,0,.26)}
+/* the save icon, round */
+html body #feed .rs-save svg{stroke-linejoin:round;stroke-linecap:round}
+/* the title, on the left */
+html body #fvh .rv-r1{grid-template-columns:1fr 44px}
+html body #fvh .rv-sp{display:none}
+html body #fvh .rv-tabs{justify-content:flex-start}
+html body #fvh .rv-tabs button.on{margin-left:-2px}
+html body .rv-tabs{gap:0}
+html body .rv-tabs button:not(.on){display:none}
+html body .rv-tabs button.on{display:inline-flex;align-items:center;gap:5px;padding:6px 4px 7px;
+  font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,system-ui,sans-serif!important;font-size:23px!important;font-weight:700!important;letter-spacing:0!important;line-height:28px}
+html body .rv-tabs button.on::after{content:"";position:static;flex:none;width:13px;height:13px;margin:3px 0 0;border-radius:0;transform:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+html body .rv-tabs button.on[aria-expanded=true]::after{transform:rotate(180deg)}
+html body .rv-tabs button.on:active{opacity:.7}
+/* the window */
+html body .fdm-pop{width:216px}
+html body .fdm-pop .fdm-i{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body .fdm-scr{background:rgba(0,0,0,.06)}
+</style>
+<script id="v104-js">
+/* v104: the Feed title opens a small window with Feed and Following (it was two tabs side by side).
+   The window's choice presses the app's own tab, so the switch works exactly as before. */
+(function(){
+  const FI='<svg class="fdm-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M10 8.8v6.4l5.2-3.2z"/></svg>';
+  const UI='<svg class="fdm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+  const CK='<svg class="cst-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const cur=()=>S.fmode==='fol'?'fol':'all';
+  let M=null;
+  function close(fast){if(!M)return;const m=M;M=null;m.btn.setAttribute('aria-expanded','false');
+    [m.pop,m.scr].forEach(e=>{if(fast){e.remove();return}e.classList.remove('on');e.classList.add('out');setTimeout(()=>e.remove(),230)});
+    if(!fast&&m.btn.isConnected)try{m.btn.focus({preventScroll:true})}catch(e){}}
+  function open(btn){close(true);const app=document.getElementById('app');if(!app)return;
+    const ar=app.getBoundingClientRect(),br=btn.getBoundingClientRect(),k0=cur();
+    const rows=[['all','Feed',FI],['fol','Following',UI]].map(([k,l,i],n)=>`<button type="button" role="menuitemradio" aria-checked="${k===k0}" class="cst-o" data-fdm="${k}" style="--i:${n}">${i}<span class="cst-l">${l}</span>${k===k0?CK:''}</button>`).join('');
+    const scr=document.createElement('div');scr.className='cst-scr fdm-scr';scr.setAttribute('aria-hidden','true');app.appendChild(scr);
+    const pop=document.createElement('div');pop.className='cst-pop fdm-pop';pop.setAttribute('role','menu');pop.setAttribute('aria-label','Choose what to watch');pop.tabIndex=-1;pop.innerHTML=rows;app.appendChild(pop);
+    const W=ar.width,pw=pop.offsetWidth,cx=br.left-ar.left+br.width/2,left=Math.max(16,Math.min(cx-pw/2,W-16-pw));
+    pop.style.left=left+'px';pop.style.top=(br.bottom-ar.top+4)+'px';pop.style.setProperty('--ox',(cx-left)+'px');pop.style.setProperty('--oy','0px');
+    M={pop,scr,btn};btn.setAttribute('aria-haspopup','menu');btn.setAttribute('aria-expanded','true');
+    pop.offsetWidth;requestAnimationFrame(()=>{scr.classList.add('on');pop.classList.add('on')});
+    try{pop.focus({preventScroll:true})}catch(e){}}
+  document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+    if(M){const o=t.closest('.fdm-pop [data-fdm]');
+      if(o){e.preventDefault();e.stopPropagation();const k=o.dataset.fdm;close();if(k!==cur()){const b=document.querySelector('[data-vxtab="'+k+'"]');if(b)b.click()}return}
+      if(t.closest('.fdm-scr')){e.preventDefault();e.stopPropagation();close();return}
+      if(t.closest('.fdm-pop')){e.stopPropagation();return}}
+    const b=t.closest('.rv-tabs button.on');if(b){e.preventDefault();e.stopPropagation();if(M)close();else open(b)}
+  },true);
+  document.addEventListener('keydown',e=>{if(M&&e.key==='Escape'){e.preventDefault();close()}});
+  /* the window never stays behind when the page changes */
+  const _st=setTab;setTab=function(){close(true);return _st.apply(this,arguments)};
+})();
+</script>
+<style id="v105">
+/* ===== v105 (2026-12-29): Feed comments
+   - pressing Comments: the video shrinks and rises to the top, rounded (the picture's style), on black;
+     a solid dark sheet under it with the comments; a tap on the small video (or a drag down) closes and the video grows back;
+   - a row of quick emojis above the field; the field is the Messages field (52 px pill, your photo in the + place, plain Send);
+   - a sent comment rises from the field into its place; a sent chat message rises from the field too;
+   - liking a comment rolls its number: the next one comes up from below (the one before comes back down on unlike). ===== */
+/* while the video is small */
+html body #app.cmx-on #fvh{opacity:0!important;visibility:hidden;pointer-events:none}
+html body #feed.cmx-lock{overflow:hidden!important;scroll-snap-type:none!important}
+html body #feed .reel.cmx-r{z-index:1;will-change:transform,clip-path}
+html body #feed .reel.cmx-hide>:not(.bg){opacity:0!important;pointer-events:none;transition:opacity .16s!important}
+html body #feed .reel.cmx-back>:not(.bg){transition:opacity .26s!important}
+/* the sheet */
+html body .vxs.cmx .vxs-sc{background:transparent}
+html body .vxs.cmx:not(.cmx-v).in .vxs-sc{background:rgba(0,0,0,.5)}
+html body .vxs.cmx .vxs-sh{height:60%;border-radius:24px 24px 0 0;background:#1B1C20;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.1)}
+html body .vxs.cmx .vxs-hd{padding:6px 16px 2px}
+html body .vxs.cmx .vxs-gr{width:36px;height:4px;margin:2px auto 8px;background:rgba(255,255,255,.26)}
+html body .vxs.cmx .vxs-t{min-height:38px;gap:7px}
+html body .vxs.cmx .vxs-t b{font-size:16px;font-weight:700;letter-spacing:-.2px}
+html body .vxs.cmx .vxs-t b{line-height:20px}
+html body .vxs.cmx .vxs-t .cn{display:block;padding:0;position:relative;top:1px;font-size:14px;font-weight:600;line-height:20px;color:rgba(255,255,255,.5)}
+html body .vxs.cmx .cm-sort{padding:2px;border-radius:15px;background:rgba(255,255,255,.08)}
+html body .vxs.cmx .cm-sort button{height:26px;padding:0 11px;border-radius:13px;font-size:12.5px}
+/* the comments */
+html body .vxs.cmx .cm-list{border-top:0;padding:0 16px 10px}
+html body .vxs.cmx .cmi{grid-template-columns:36px 1fr 40px;gap:12px;padding:12px 0}
+html body .vxs.cmx .cmi.rp{margin-left:48px;grid-template-columns:28px 1fr 40px;gap:10px;padding:4px 0 12px}
+html body .vxs.cmx .cm-m{gap:6px;font-size:13.5px}
+html body .vxs.cmx .cm-m b{font-weight:600;color:rgba(255,255,255,.94)}
+html body .vxs.cmx .cm-m span{font-size:12.5px;color:rgba(255,255,255,.45)}
+html body .vxs.cmx .cmi p{margin-top:2px;font-size:15px;line-height:1.38}
+html body .vxs.cmx .cm-a button{min-height:28px;margin-top:2px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5)}
+html body .vxs.cmx .cm-lk{min-width:40px;gap:3px;padding-top:3px;color:rgba(255,255,255,.62);font-size:12px;font-weight:500;-webkit-tap-highlight-color:transparent}
+html body .vxs.cmx .cm-lk .ic{width:20px;height:20px;stroke-width:1.9}
+html body .vxs.cmx .cm-lk.on{color:#FF3B5C}
+html body .vxs.cmx .cm-lk span{color:rgba(255,255,255,.62)}
+html body .vxs.cmx .cm-rp{padding:9px 18px;background:none;border-top:.5px solid rgba(255,255,255,.1)}
+/* quick emojis */
+html body .vxs.cmx .cmx-emo{flex:none;display:flex;justify-content:space-between;padding:7px 14px 3px;border-top:.5px solid rgba(255,255,255,.1)}
+html body .vxs.cmx .cm-rp:not([hidden])+.cmx-emo{border-top:0}
+html body .vxs.cmx .cmx-emo button{flex:none;width:40px;height:40px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;font-size:26px;line-height:40px;text-align:center;-webkit-tap-highlight-color:transparent;transition:background .15s}
+html body .vxs.cmx .cmx-emo button:active{background:rgba(255,255,255,.08)}
+/* the field: the Messages field */
+html body .vxs.cmx .cm-in{display:block;padding:6px 12px calc(var(--bot) + 10px);border-top:0}
+html body .vxs.cmx .cmx-fd{display:flex;align-items:center;height:52px;padding:4px;border-radius:26px;background:rgba(255,255,255,.09)}
+html body .vxs.cmx .cmx-fd .cm-av{flex:none;width:32px;height:32px;margin:0 6px}
+html body .vxs.cmx .cmx-fd input{flex:1;min-width:0;height:44px;padding:0 6px 0 4px;border:0;border-radius:0;outline:none;background:none;box-shadow:none;font-size:16px;color:#fff;caret-color:#fff}
+html body .vxs.cmx .cmx-fd input:focus{box-shadow:none}
+html body .vxs.cmx .cmx-fd input::placeholder{color:rgba(255,255,255,.45);opacity:1}
+html body .vxs.cmx .cm-in .cmx-go{flex:none;width:44px;height:44px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;box-shadow:none;color:#fff;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .3s cubic-bezier(.32,.72,0,1)}
+html body .vxs.cmx .cm-in .cmx-go:disabled{opacity:.3}
+html body .vxs.cmx .cm-in .cmx-go:not(:disabled):active{transform:scale(.86)}
+html body .vxs.cmx .cmx-go svg{width:21px;height:21px}
+/* a sent comment on its way up */
+html body .vxs.cmx .cmx-gh{background:#1B1C20;border-radius:14px;box-shadow:0 12px 30px -14px rgba(0,0,0,.7)}
+/* a number that rolls, digit by digit (only the digits that change move) */
+html body .cmx-rl{display:inline-flex!important;align-items:flex-start;vertical-align:top;white-space:nowrap;clip-path:inset(0 -14px)}
+html body .cmx-rl i{font-style:normal}
+html body .cmx-rl>i.s{display:block}
+html body .cmx-rl>i.c{display:grid;justify-items:center}
+html body .cmx-rl>i.c>i{grid-area:1/1;display:block}
+</style>
+<script id="v105-js">
+/* v105: Feed comments — the video shrinks and rises (rounded, on black) above a solid dark sheet; quick emojis;
+   the Messages-style field; a sent comment / chat message rises into place; a liked comment's number rolls up. */
+(function(){
+  const E='cubic-bezier(.32,.72,0,1)',D=500;
+  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.rm==='1';
+  const PLANE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/></svg>';
+  const EMO=['❤️','🙌','🔥','👏','😢','😍','😮','😂'];
+  let R=null;
+
+  /* the Feed video the comments belong to, if it is the one on screen */
+  function reelFor(vid){
+    const f=document.getElementById('feed');
+    if(!f||!f.classList.contains('active')||S.tab!=='feed'||(S.stack&&S.stack.length)||document.querySelector('.vxs.sv'))return null;
+    const fr=f.getBoundingClientRect();let best=null,bd=1e9;
+    f.querySelectorAll('.reel').forEach(r=>{if(r.dataset.vid!==String(vid))return;const b=r.getBoundingClientRect(),d=Math.abs(b.top-fr.top);
+      if(b.bottom>fr.top+60&&b.top<fr.bottom-60&&d<bd){bd=d;best=r}});
+    return best}
+  function safeTop(app){const p=document.createElement('div');p.style.cssText='position:absolute;left:0;top:0;width:0;height:var(--top,0px);visibility:hidden;pointer-events:none';app.appendChild(p);const t=p.offsetHeight||0;p.remove();return t}
+  /* where the small video goes: centred, 3:4, between the top and the sheet (60 %) */
+  function geo(reel,app){
+    const A=app.getBoundingClientRect(),b=reel.getBoundingClientRect(),top=safeTop(app)+10;
+    const H=A.height-Math.round(A.height*.6)-14-top;
+    let W=Math.min(A.width-48,Math.round(H*.75)),s=W/b.width,ct=(b.height-H/s)/2;
+    if(ct<0){s=H/b.height;W=b.width*s;ct=0}
+    return{s,ct,tx:A.left+(A.width-W)/2-b.left,ty:A.top+top-b.top-ct*s,r:16/s}}
+  function shrink(reel,g,anim){
+    clearTimeout(reel._cmxT);reel.classList.remove('cmx-back');reel.classList.add('cmx-r','cmx-hide');
+    reel.style.transition='none';reel.style.transformOrigin='0 0';reel.style.transform='translate(0px,0px) scale(1)';reel.style.clipPath='inset(0px 0px 0px 0px round 0px)';
+    reel.offsetWidth;
+    if(anim)reel.style.transition=`transform ${D}ms ${E},clip-path ${D}ms ${E}`;
+    reel.style.transform=`translate(${g.tx}px,${g.ty}px) scale(${g.s})`;
+    reel.style.clipPath=`inset(${g.ct}px 0px ${g.ct}px 0px round ${g.r}px)`}
+  /* the feed stays locked (no scrolling, no snapping to the moved video) until the video is full size again */
+  function reset(reel){clearTimeout(reel._cmxT);reel.classList.remove('cmx-r','cmx-hide','cmx-back');['transition','transform','clipPath','transformOrigin'].forEach(k=>reel.style[k]='');
+    if(!R){const f=document.getElementById('feed');if(f)f.classList.remove('cmx-lock')}}
+  function grow(now){
+    if(!R)return;const{reel,app,feed}=R;R=null;
+    app.classList.remove('cmx-on');
+    if(now||calm()||!reel.isConnected){reset(reel);feed.classList.remove('cmx-lock');return}
+    reel.classList.add('cmx-back');
+    reel.style.transition=`transform ${D-40}ms ${E},clip-path ${D-40}ms ${E}`;
+    reel.style.transform='translate(0px,0px) scale(1)';reel.style.clipPath='inset(0px 0px 0px 0px round 0px)';
+    reel._cmxT=setTimeout(()=>{reel.classList.remove('cmx-hide');reel._cmxT=setTimeout(()=>reset(reel),300)},D-220)}
+
+  /* the sheet's own parts: no ×, quick emojis, the Messages field */
+  function dress(el){
+    const x=el.querySelector('.vxs-x');if(x)x.remove();
+    const f=el.querySelector('form.cm-in');if(!f)return;
+    f.innerHTML=`<div class="cmx-fd">${meAv()}<input id="cmIn" type="text" maxlength="400" placeholder="Add a comment…" aria-label="Add a comment" enterkeyhint="send" autocomplete="off"><button type="submit" class="cmx-go" aria-label="Send comment" disabled>${PLANE}</button></div>`;
+    const em=document.createElement('div');em.className='cmx-emo';em.setAttribute('role','group');em.setAttribute('aria-label','Add an emoji');
+    em.innerHTML=EMO.map(e=>`<button type="button" data-cmxe="${e}" aria-label="Add ${e}">${e}</button>`).join('');
+    f.parentNode.insertBefore(em,f)}
+
+  const _open=openComments;
+  openComments=function(vid,focus,cid){
+    const reel=reelFor(vid);
+    const r=_open.apply(this,arguments);
+    const el=vxEl();if(!el||!el.classList.contains('cm'))return r;
+    el.classList.add('cmx');dress(el);
+    if(cid){const l=el.querySelector('.cm-list'),it=l&&l.querySelector('.cmi[data-cid="'+cid+'"]');
+      if(it)l.scrollTop=Math.max(0,it.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop-8)}
+    if(reel){const app=document.getElementById('app'),feed=document.getElementById('feed');
+      if(R&&R.reel!==reel)grow(true);
+      el.classList.add('cmx-v');const g=geo(reel,app);R={reel,app,feed};
+      app.classList.add('cmx-on');feed.classList.add('cmx-lock');
+      const go=()=>{if(R&&R.reel===reel)shrink(reel,g,!calm())};
+      calm()?go():requestAnimationFrame(()=>requestAnimationFrame(go))}
+    return r};
+
+  const _close=vxClose;
+  vxClose=function(now){const el=vxEl();if(R&&(!el||el.classList.contains('cmx')))grow(now);return _close.apply(this,arguments)};
+
+  /* a number that rolls, digit by digit: only the digits that change move (24 → 25: the 4 goes up, the 5 comes up from below,
+     the 2 stays); up = the next one comes from below, down (unlike) = it comes from above. Digits line up from the right. */
+  function roll(sp,from,to,up){
+    if(!sp)return;from=String(from);to=String(to);
+    if(calm()||from===to){sp._rl=(sp._rl||0)+1;sp.textContent=to;sp.classList.remove('cmx-rl');return}
+    const L=Math.max(from.length,to.length),A=from.padStart(L,'\0'),B=to.padStart(L,'\0'),k=up?1:-1,cells=[];
+    sp.classList.add('cmx-rl');sp.textContent='';
+    for(let j=0;j<L;j++){const a=A[j]==='\0'?'':A[j],b=B[j]==='\0'?'':B[j];
+      if(a===b){const t=document.createElement('i');t.className='s';t.textContent=b;sp.appendChild(t);continue}
+      const c=document.createElement('i');c.className='c';
+      const n=document.createElement('i');n.className='n';n.textContent=b;
+      const o=document.createElement('i');o.className='o';o.textContent=a;
+      c.append(n,o);sp.appendChild(c);cells.push({c,n,o})}
+    cells.forEach(({c,n,o})=>{const wn=n.offsetWidth,wo=o.offsetWidth;
+      if(wn!==wo)c.animate([{width:wo+'px'},{width:wn+'px'}],{duration:360,easing:E,fill:'forwards'});
+      n.animate([{transform:`translateY(${100*k}%)`,opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.3,1.3,.5,1)'});
+      o.animate([{transform:'none',opacity:1},{transform:`translateY(${-100*k}%)`,opacity:0}],{duration:300,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})});
+    const tok=sp._rl=(sp._rl||0)+1;
+    setTimeout(()=>{if(sp._rl===tok){sp.textContent=to;sp.classList.remove('cmx-rl')}},440)}
+
+  /* like a comment: in place (no reordering), the heart pops, the number rolls */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#vxs.cmx [data-vxckl]');if(!b)return;e.preventDefault();e.stopPropagation();
+    const id=b.dataset.vxckl,K=cmLiked(),on=!K[id];if(on)K[id]=1;else delete K[id];cmSave();
+    const c=cmFlat(VX.vid).find(x=>x.id===id),base=(c&&c.l)||0,n=base+(on?1:0),n0=base+(on?0:1);
+    b.classList.toggle('on',on);
+    roll(b.querySelector('span'),n0?fmtK(n0):'',n?fmtK(n):'',on);
+    const h=b.querySelector('svg');if(h&&on&&!calm())h.animate([{transform:'scale(1)'},{transform:'scale(1.3)',offset:.35},{transform:'scale(.92)',offset:.7},{transform:'scale(1)'}],{duration:440,easing:'ease-out'})},true);
+
+  /* quick emojis go where the cursor is */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#vxs.cmx [data-cmxe]');if(!b)return;e.preventDefault();e.stopPropagation();
+    const i=document.getElementById('cmIn');if(!i)return;const t=b.dataset.cmxe,v=i.value;if(v.length+t.length>400)return;
+    const f=document.activeElement===i,a=f?i.selectionStart:v.length,z=f?i.selectionEnd:v.length;
+    i.value=v.slice(0,a)+t+v.slice(z);i.dispatchEvent(new Event('input',{bubbles:true}));
+    try{i.focus({preventScroll:true});i.setSelectionRange(a+t.length,a+t.length)}catch(_){}
+    if(!calm())b.animate([{transform:'scale(1)'},{transform:'scale(1.34)',offset:.4},{transform:'scale(1)'}],{duration:340,easing:'cubic-bezier(.3,1.4,.5,1)'})},true);
+
+  /* a sent comment rises from the field into its place */
+  function rise(el,id,fr){
+    const l=el.querySelector('.cm-list'),row=l&&l.querySelector('.cmi[data-cid="'+id+'"]');if(!row)return;
+    const lr=l.getBoundingClientRect();let rr=row.getBoundingClientRect();
+    if(rr.top<lr.top||rr.bottom>lr.bottom){l.scrollTop+=rr.top-lr.top-Math.max(8,(lr.height-rr.height)/2);rr=row.getBoundingClientRect()}
+    const er=el.getBoundingClientRect(),h=rr.height,cs=getComputedStyle(row);
+    const g=row.cloneNode(true);g.classList.add('cmx-gh');g.removeAttribute('data-cid');g.setAttribute('aria-hidden','true');
+    g.style.cssText=`position:absolute;left:${rr.left-er.left}px;top:${rr.top-er.top}px;width:${rr.width}px;height:${h}px;margin:0;z-index:5;pointer-events:none`;
+    el.appendChild(g);row.style.opacity='0';
+    row.animate([{height:'0px',paddingTop:'0px',paddingBottom:'0px',boxSizing:'border-box',overflow:'hidden'},{height:h+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,boxSizing:'border-box',overflow:'hidden'}],{duration:440,easing:E});
+    const dy=(fr.top+fr.height/2)-(rr.top+h/2);
+    g.animate([{transform:`translateY(${dy}px) scale(.94)`,opacity:0},{opacity:1,offset:.22},{transform:'none',opacity:1}],{duration:580,easing:'cubic-bezier(.2,.85,.25,1)'})
+      .onfinish=()=>{row.style.opacity='';g.remove()}}
+  const _send=cmSend;
+  cmSend=function(){
+    const el=vxEl(),i=el&&el.querySelector('#cmIn'),vid=VX.vid;
+    const ok=!!(el&&el.classList.contains('cmx')&&i&&i.value.trim()&&!calm());
+    const fd=ok&&el.querySelector('.cmx-fd'),fr=fd&&fd.getBoundingClientRect(),cn=el&&el.querySelector('.vxs-t .cn'),c0=cn?cn.textContent:'';
+    const n0=(CMU[vid]||[]).length;
+    const r=_send.apply(this,arguments);
+    const L=CMU[vid]||[];if(!ok||L.length<=n0)return r;
+    if(cn)roll(cn,c0,cn.textContent,true);
+    if(fr)rise(el,L[L.length-1].id,fr);
+    return r};
+
+  /* a sent chat message rises from the field too */
+  window.addEventListener('submit',e=>{
+    const f=e.target&&e.target.closest&&e.target.closest('section[data-type=chat] form.cpx');if(!f||calm()||f.classList.contains('cpx-ed'))return;
+    const i=f.querySelector('#chIn');if(!i||!i.value.trim())return;
+    const sec=f.closest('section'),fr=f.getBoundingClientRect(),seen=new Set([...sec.querySelectorAll('.mr[data-mid]')].map(x=>x.dataset.mid));
+    requestAnimationFrame(()=>{
+      const rows=[...sec.querySelectorAll('.mr.me[data-mid]')].filter(x=>!seen.has(x.dataset.mid)),row=rows[rows.length-1];if(!row)return;
+      const b=row.querySelector('.mr-b')||row,br=b.getBoundingClientRect(),dy=(fr.top+fr.height/2)-(br.top+br.height/2);
+      if(dy<=0)return;
+      b.style.transformOrigin='100% 100%';
+      b.animate([{transform:`translateY(${dy}px) scale(.9)`,opacity:.2},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.85,.25,1)'})
+        .onfinish=()=>{b.style.transformOrigin=''};
+      /* "Sent just now" waits until the message has landed */
+      const st=sec.querySelector('.mr-st');if(st)st.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:560,easing:'ease-out'})})},true);
+
+  /* leaving the Feed never leaves the video small */
+  const _st=setTab;setTab=function(){if(R)vxClose(true);return _st.apply(this,arguments)};
 })();
 </script>
 </body>
