@@ -5555,10 +5555,10 @@ function vxCluster(){
   const F=DB.niches.filter(n=>S.followed.has(n.id)&&nVisible(n)),L=F.length?F:DB.niches.filter(nVisible),more=F.length-3;
   return L.slice(0,3).map(n=>`<span class="cl-av${F.length?'':' sug'}">${vxAv(n)}</span>`).join('')+(more>0?`<span class="cl-n">+${more}</span>`:F.length?'':'<span class="cl-n">Following</span>')}
 function reelHTML(v){
-  const isN=v.ref[0]==='niche',o=isN?DB.niches.find(n=>n.id===v.ref[1]):DB.products.find(p=>p.id===v.ref[1]);
+  const isN=v.ref[0]==='niche',o=isN?DB.niches.find(n=>n.id===v.ref[1]):v.ref[0]==='solo'?{seller:v.by||DB.me.id,niche:null,art:'mug',h:24,_me:(v.by||DB.me.id)===DB.me.id}:DB.products.find(p=>p.id===v.ref[1]);
   const pr=(isN?DB.products.find(p=>p.niche===o.id):o)||{art:'mug',h:24},sl=seller(o.seller),nn=isN?o:(DB.niches.find(n=>n.id===o.niche)||null);
-  const who=nn?nn.name:sl.name;
-  const av=`<span class="av3">${nn?vxAv(nn):(sl.av?scene(sl.av.art,sl.av.h,2):ic('user','sm'))}</span>`;
+  const who=nn?nn.name:o&&o._me&&window.fdMeName?fdMeName():sl.name;
+  const av=`<span class="av3">${nn?vxAv(nn):(o&&o._me&&window.fdMePic&&fdMePic()?`<img class="fsx-me" alt="" src="${fdMePic()}">`:sl.av?scene(sl.av.art,sl.av.h,2):ic('user','sm'))}</span>`;
   const on=nn&&S.followed.has(nn.id),canF=nn&&nn.seller!==DB.me.id;
   const views=v.views!=null?v.views:0,age=v.age!=null?v.age:(v.at?(Date.now()-v.at)/36e5:0),key=v.ref.join(':');
   const idT=nn?'button':'span',idA=nn?` type="button" data-open="niche:${nn.id}" aria-label="Open niche ${esc(nn.name)}"`:'';
@@ -5566,7 +5566,7 @@ function reelHTML(v){
   return `<article class="reel" data-vid="${v.id}"><div class="bg">${v.media?`<video class="rv" src="${v.media.url}"${v.cover?` poster="${v.cover}"`:''} data-dur="${v.media.dur||0}" loop muted playsinline preload="auto"></video>`:(pr.id?pimg(pr):scene(pr.art,pr.h,1))}</div>${v.media?`<div class="rp-g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.6-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z"/></svg></div><div class="rp" data-rp role="slider" aria-label="Video progress"><span class="rp-t"><i class="rp-f"></i></span><span class="rp-tm">0:00 / 0:00</span></div>`:''}
     ${TAG.layer(v)}
     <div class="rv-hd"><div class="rv-r1"><i class="rv-sp"></i><div class="rv-tabs" role="tablist"><button role="tab" class="${S.fmode==='fol'?'':'on'}" data-vxtab="all" aria-selected="${S.fmode!=='fol'}">Feed</button><button role="tab" class="${S.fmode==='fol'?'on':''}" data-vxtab="fol" aria-selected="${S.fmode==='fol'}">Following</button></div><button class="rv-ib" data-vxsearch aria-label="Search">${ic('search')}</button></div></div>
-    <div class="rv-stack"><div class="rv-cap">${idRow}<p>${esc(v.text||v.title)}</p></div></div>
+    <div class="rv-stack"><div class="rv-cap">${idRow}${v.solo&&!v.text?'':`<p>${esc(v.text||v.title)}</p>`}</div></div>
     <div class="rv-sw"><div class="rv-side"><div class="rs-g"><button class="rs-b like${S.liked[v.id]?' on':''}" data-like="${v.id}" aria-label="Like">${VX_HEART}</button><button class="rs-n${S.liked[v.id]?' on':''}" data-vxstats="${v.id}" aria-label="Likes and views"><small data-lc="${v.id}">${fmtK(vxLikes(v))}</small></button></div><button class="rs-b" data-vxcm="${v.id}" aria-label="Comments">${VX_BUB}<small data-cn="${v.id}">${fmtK(cmCount(v.id))}</small></button><button class="rs-b" data-vxshare="${v.id}" aria-label="Share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><small data-sn="${v.id}">${fmtK(parseK(v.shares||0))}</small></button><button class="rs-b rs-save${S.saved[v.ref[0]+':'+v.ref[1]]?' on':''}" data-save="${v.ref[0]}:${v.ref[1]}" data-vid="${v.id}" aria-label="Save" aria-pressed="${!!S.saved[v.ref[0]+':'+v.ref[1]]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><small data-svn="${v.id}">${fmtK(vxSaves(v))}</small></button><button class="rs-b" data-vxmore="${v.id}" aria-label="More">${ic('dots')}</button></div></div></article>`}
 
 /* ---- sheets (comments, send, more) ---- */
@@ -9364,16 +9364,16 @@ function reelSheet(pid){
 
 /* 2. editor ("Next" is the blue button) */
 function feedEdit(D,o){
-  const p=DB.products.find(x=>x.id===D.pid);if(!p){feedExit(D);return}
+  const p=D.solo?null:DB.products.find(x=>x.id===D.pid);if(!p&&!D.solo){feedExit(D);return}
   ED.open({media:o.media||(D.res&&D.res.media),edit:o.media?undefined:(D.res&&D.res.edit)||undefined,tool:o.tool,next:true,
-    ctx:{name:p.name,price:money(p.price),pid:p.id},
+    ctx:p?{name:p.name,price:money(p.price),pid:p.id}:{name:'Your title',price:''},
     onDone:r=>{const old=D.res;D.res=r;if(old)ED.free(old,fdKeep(r));D.auto=true;D.cover=null;feedPost(D)},
     onCancel:()=>feedExit(D)})}
 function feedExit(D){if(D.res)ED.free(D.res);D.res=null;if(FDR===D)FDR=null;const a=document.getElementById('fp'),b=document.getElementById('fc'),c=document.getElementById('fs');[a,b,c].forEach(x=>x&&x.remove())}
 
 /* 3. New feed page: caption, then the video, then the options */
 function feedPost(D){
-  const p=DB.products.find(x=>x.id===D.pid);if(!p){feedExit(D);return}
+  const p=D.solo?null:DB.products.find(x=>x.id===D.pid);if(!p&&!D.solo){feedExit(D);return}
   const old=document.getElementById('fp');if(old)old.remove();
   const r=D.res,nt=fdTags(r).length,dur=Math.round(r.media.dur||0);
   const el=document.createElement('div');el.className='fp';el.id='fp';el.setAttribute('role','dialog');el.setAttribute('aria-label','New feed');
@@ -9382,11 +9382,11 @@ function feedPost(D){
       <div class="fp-c"><textarea class="fp-ta" id="fpCap" rows="3" maxlength="300" dir="auto" placeholder="Write a caption…" aria-label="Caption"></textarea><span class="fp-n" id="fpN">0/300</span></div>
       <button type="button" class="fp-cv ld" id="fpCv" data-fp="cover" aria-label="Edit cover"><img id="fpImg" alt="" hidden><span class="fp-du">0:${String(dur).padStart(2,'0')}</span><span class="fp-ec">Edit cover</span></button>
       <div class="fp-l">
-        <div class="fp-r"><span class="th">${pimg(p)}</span><span class="ti"><b>${esc(p.name)}</b><span class="s">Linked product · ${money(p.price)}</span></span></div>
-        ${r.edit?`<button type="button" class="fp-r" data-fp="spots"><span class="th ico">${ic('tag')}</span><span class="ti"><b>Tap spots</b><span class="s">${nt?`${nt} ${nt===1?'spot':'spots'} on the video. Viewers tap a spot to open the product`:'Mark where the product is, so viewers can tap it'}</span></span>${ic('chevr','sm')}</button>`:''}
+        ${window.fpLinkRow?fpLinkRow(D,p):''}
+        ${r.edit?`<button type="button" class="fp-r" data-fp="spots"><span class="th ico">${ic('tag')}</span><span class="ti"><b>Tap spots</b><span class="s">${nt?nt+' '+(nt===1?'spot':'spots'):'None'}</span></span>${ic('chevr','sm')}</button>`:''}
       </div>
     </div>
-    <footer class="fp-f"><button type="button" class="fp-go" id="fpGo" data-fp="share">Share</button></footer>`;
+    <footer class="fp-f">${window.fpAsLine?fpAsLine(D,p):''}<button type="button" class="fp-go" id="fpGo" data-fp="share">Share</button></footer>`;
   $('#app').appendChild(el);
   const cap=el.querySelector('#fpCap');cap.value=D.cap||'';el.querySelector('#fpN').textContent=cap.value.length+'/300';
   cap.oninput=()=>{D.cap=cap.value;el.querySelector('#fpN').textContent=cap.value.length+'/300'};
@@ -11404,7 +11404,7 @@ function pfTabBody(k){
   if(k==='f'){
     const V=DB.videos.filter(v=>v.mine&&(!window.asVidOwn||asVidOwn(v)===(S.as||null)));
     if(!V.length)return E('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.8v6.4l5.2-3.2z"/>','No videos yet','','<p class="pf-nx">Show a product in action. <button type="button" class="pf-lk" data-pffeed>Post a video</button> and buyers see it here and in the Feed.</p>');
-    return `<div class="pf-vg">${V.map(v=>{const p=v.ref&&v.ref[0]==='product'?prod(v.ref[1]):null;return `<button type="button" class="pf-vt"${p?` data-open="product:${p.id}"`:''} aria-label="${esc(v.title||'Video')}">${p?pimg(p):''}<span class="pf-vlk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${esc(String(v.likes||0))}</span></button>`}).join('')}</div>`}
+    return `<div class="pf-vg">${V.map(v=>{const p=v.ref&&v.ref[0]==='product'?prod(v.ref[1]):null;return `<button type="button" class="pf-vt"${p?` data-open="product:${p.id}"`:v.media?` data-reel="${v.id}"`:''} aria-label="${esc(v.title||'Video')}">${p?pimg(p):v.cover?`<img src="${v.cover}" alt="">`:''}<span class="pf-vlk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${esc(String(v.likes||0))}</span></button>`}).join('')}</div>`}
   if(k==='s'){
     const v=savedItems();
     if(!v.p.length&&!v.n.length)return E('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>','Nothing saved yet','Tap Save on a product or a video and it waits for you here.');
@@ -14722,11 +14722,11 @@ html body #create .pf-fb:active{opacity:.7}
   window.pfGrid=P=>`<div class="pgx">${P.map(p=>`<button type="button" class="pgx-t" data-open="product:${p.id}" aria-label="${esc(p.name)}, ${money(p.price)}">${pimg(p)}</button>`).join('')}</div>`;
   /* saved videos have their own record (saving a video also keeps what it shows) */
   const vidOf=v=>{const r=v.ref||[];if(r[0]==='product'){const p=DB.products.find(x=>x.id===r[1]);if(p)return pimg(p)}
-    if(r[0]==='niche'){const n=DB.niches.find(x=>x.id===r[1]);if(n){if(n.cover)return `<img src="${n.cover}" alt="">`;const ps=nProds(n.id);if(ps[0])return pimg(ps[0])}}return ''};
+    if(r[0]==='niche'){const n=DB.niches.find(x=>x.id===r[1]);if(n){if(n.cover)return `<img src="${n.cover}" alt="">`;const ps=nProds(n.id);if(ps[0])return pimg(ps[0])}}return v.cover?`<img src="${v.cover}" alt="">`:''};
   const savedVids=()=>DB.videos.filter(v=>S.saved['video:'+v.id]);
   addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rs-save[data-vid],[data-vxmo="save"][data-v]');if(!b)return;
     const vid=b.dataset.vid||b.dataset.v,v=DB.videos.find(x=>x.id===vid);if(v)S.saved['video:'+vid]=!S.saved[(v.ref||[]).join(':')]},true);
-  const vTile=v=>`<button type="button" class="vgx-t pf-vt"${(v.ref||[]).length?` data-open="${v.ref[0]}:${v.ref[1]}"`:''} aria-label="${esc(v.title||'Video')}">${vidOf(v)}<span class="vgx-l">${PLAY}${esc(String(v.likes||0))}</span></button>`;
+  const vTile=v=>`<button type="button" class="vgx-t pf-vt"${(v.ref||[])[0]==='solo'?` data-reel="${v.id}"`:(v.ref||[]).length?` data-open="${v.ref[0]}:${v.ref[1]}"`:''} aria-label="${esc(v.title||'Video')}">${vidOf(v)}<span class="vgx-l">${PLAY}${esc(String(v.likes||0))}</span></button>`;
   window.pfTabBody2=k=>{
     if(k==='s'){
       const P=savedItems().p,V=savedVids();
@@ -16227,8 +16227,8 @@ html body .cte-add{display:flex;align-items:center;justify-content:center;gap:6p
     return `<${tg} ${attr?'type="button" '+attr:''} class="rv-pc${attr?'':' lit'}"><span class="rv-pci">${p.img||I('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',1.8)}</span><span class="rv-pct"><b>${esc(p.name)}</b><small>${money(p.price)}</small></span><span class="rv-pcb">View</span></${tg}>`};
   const PR=id=>DB.products.find(x=>x.id===id),NI=id=>DB.niches.find(x=>x.id===id);
   function refs(v){const c=v.cta||{};let p=null,n=null;
-    if(v.ref[0]==='product'){p=PR(v.ref[1])||null;n=p&&p.niche?NI(p.niche)||null:null}else{n=NI(v.ref[1])||null;p=DB.products.find(x=>x.niche===v.ref[1])||null}
-    if(c.pid&&PR(c.pid))p=PR(c.pid);return{p,n,sid:(p&&p.seller)||(n&&n.seller)||null}}
+    if(v.ref[0]==='product'){p=PR(v.ref[1])||null;n=p&&p.niche?NI(p.niche)||null:null}else{n=NI(v.ref[1])||null;p=v.solo?null:DB.products.find(x=>x.niche===v.ref[1])||null}
+    if(c.pid&&PR(c.pid))p=PR(c.pid);return{p,n,sid:(p&&p.seller)||(n&&n.seller)||v.by||null}}
 
   /* ---------- on the video ---------- */
   const _rh=reelHTML;
@@ -16298,7 +16298,7 @@ html body .cte-add{display:flex;align-items:center;justify-content:center;gap:6p
       <p class="cte-lb">Buyers see</p><div class="cte-cp" id="cteCp">${chatPv()}</div>`:''}</div>`}
   function btnPart(){const nn=!!O.niche;
     return `<p class="cte-lb">Opens</p><div class="cte-to" role="radiogroup" aria-label="Opens">${['niche','chat'].map(k=>{const dis=k==='niche'&&!nn;
-        return `<button type="button" class="cte-o" role="radio" data-ce="to" data-v="${k}" aria-checked="${C.to===k}"${dis?' disabled':''}><span class="cte-ot"><b>${TO[k].l}</b><small>${dis?'This product is not in a niche':k==='niche'&&O.niche?esc(O.niche.name)+' · all its products':TO[k].s}</small></span><i class="xn-r" aria-hidden="true"></i></button>`}).join('')}</div>
+        return `<button type="button" class="cte-o" role="radio" data-ce="to" data-v="${k}" aria-checked="${C.to===k}"${dis?' disabled':''}><span class="cte-ot"><b>${TO[k].l}</b><small>${dis?(O.solo?'Switch to a niche to use it':'This product is not in a niche'):k==='niche'&&O.niche?esc(O.niche.name)+' · all its products':TO[k].s}</small></span><i class="xn-r" aria-hidden="true"></i></button>`}).join('')}</div>
       <p class="cte-lb">Text</p><div class="cte-tx">${TO[C.to].t.map(t=>`<button type="button" class="xz-z" data-ce="t" data-v="${t}" aria-pressed="${txt(C)===t}">${t}</button>`).join('')}</div>
       <label class="cte-in"><input id="cteTx" value="${esc(C.t||'')}" maxlength="24" dir="auto" placeholder="Or write your own" autocomplete="off" aria-label="Button text"><small id="cteTn">${(C.t||'').length}/24</small></label>
       <p class="cte-lb">Color</p><div class="cte-cs" role="radiogroup" aria-label="Color">${COLS.map(([l,h])=>`<button type="button" class="cte-sw" role="radio" data-ce="c" data-v="${h}" aria-checked="${(C.c||'').toUpperCase()===h.toUpperCase()}" aria-label="${l}" style="--c:${h}"><i></i></button>`).join('')}<label class="cte-well" style="--w:${HEX(C.c)?C.c:LOGO}" title="Any color"><input type="color" id="ctePk" value="${(HEX(C.c)?C.c:LOGO).toLowerCase()}" aria-label="Any color"></label></div>
@@ -16307,14 +16307,14 @@ html body .cte-add{display:flex;align-items:center;justify-content:center;gap:6p
     return `<div class="cte-cd"><span class="cte-cdi">${p.img||''}</span><span class="cte-cdt"><b>${esc(p.name)}</b><small>${money(p.price)} · opens the product page</small></span></div><p class="cte-n">The card shows the photo, the name and the price over the video. A tap opens the product.</p>`}
   function draw(keep){const s=document.getElementById('cteS');if(!s||!C)return;const y=keep?s.scrollTop:0;
     s.innerHTML=`<div class="cte-fr" id="cteFr">${frame()}</div>
-      <p class="cte-lb">Show</p><div class="cte-ks" role="radiogroup" aria-label="Show">${KINDS.map(([k,l,d])=>`<button type="button" class="cte-k" role="radio" data-ce="k" data-v="${k}" aria-checked="${C.k===k}"><span>${I(d,1.7)}</span><b>${l}</b></button>`).join('')}</div>
+      <p class="cte-lb">Show</p><div class="cte-ks" role="radiogroup" aria-label="Show">${KINDS.filter(([k])=>!(O.solo&&k==='card')).map(([k,l,d])=>`<button type="button" class="cte-k" role="radio" data-ce="k" data-v="${k}" aria-checked="${C.k===k}"><span>${I(d,1.7)}</span><b>${l}</b></button>`).join('')}</div>
       ${C.k==='btn'?btnPart():C.k==='card'?cardPart():'<p class="cte-n">Nothing is shown on the video.</p>'}`;
     if(keep)s.scrollTop=y}
   const soft=()=>{const f=document.getElementById('cteFr');if(f)f.innerHTML=frame();const p=document.getElementById('cteCp');if(p)p.innerHTML=chatPv()};
   function leave(fn){const el=document.getElementById('cte');C=null;const o=O;O=null;if(!el){fn&&fn(o);return}el.classList.remove('in');setTimeout(()=>{el.remove();fn&&fn(o)},320)}
   window.ctaEdit=function(o){O=Object.assign({prod:{name:'Product',price:0,img:''},niche:null,who:{name:'You'}},o);
     C=o.cta?JSON.parse(JSON.stringify(o.cta)):ctaDef(O.prod.name);if(!C.k||asCard(C))C.k=C.k==='none'?'none':'card';if(!TO[C.to]||C.to==='product'){C.to='chat';C.t=''}if(!HEX(C.c))C.c=LOGO;
-    if(!C.auto)C.auto=defAuto(O.prod.name);if(!Array.isArray(C.auto.qs))C.auto.qs=[];if(C.to==='niche'&&!O.niche){C.to='chat';C.t=''}
+    if(!C.auto)C.auto=defAuto(O.prod.name);if(!Array.isArray(C.auto.qs))C.auto.qs=[];if(C.to==='niche'&&!O.niche){C.to='chat';C.t=''}if(O.solo&&C.k==='card')C.k='none';
     const old=document.getElementById('cte');if(old)old.remove();
     const el=document.createElement('div');el.className='fp cte';el.id='cte';el.setAttribute('role','dialog');el.setAttribute('aria-label','Button on the video');
     el.innerHTML=`<header class="fp-h"><button type="button" class="fp-b" data-ce="back" aria-label="Back">${ic('back')}</button><h2>Button on the video</h2><span></span></header><div class="fp-s cte-s" id="cteS"></div><footer class="fp-f"><button type="button" class="fp-go" data-ce="done">Done</button></footer>`;
@@ -16345,15 +16345,15 @@ html body .cte-add{display:flex;align-items:center;justify-content:center;gap:6p
 
   /* ---------- the New feed page: a row under the linked product ---------- */
   const _fp=feedPost;
-  feedPost=function(D){if(D&&D.cta===undefined){const p=PR(D.pid);D.cta=ctaDef(p&&p.name)}
+  feedPost=function(D){if(D&&D.cta===undefined){const p=PR(D.pid);D.cta=ctaDef(p&&p.name);if(D.solo)D.cta.k='none'}
     const r=_fp.apply(this,arguments);try{fpRow(D)}catch(e){}return r};
   function fpRow(D){const el=document.getElementById('fp');if(!el)return;const l=el.querySelector('.fp-l');if(!l||l.querySelector('.fp-cta'))return;
     const b=document.createElement('button');b.type='button';b.className='fp-r fp-cta';
     const paint=()=>{const c=D.cta;b.innerHTML=`<span class="th ico">${I(TAP,1.8)}</span><span class="ti"><b>Button on the video</b><span class="s">${esc(ctaSum(c))}</span></span>${c&&c.k==='btn'&&!asCard(c)?`<i class="fp-cdot" style="--c:${HEX(c.c)?c.c:LOGO}" aria-hidden="true"></i>`:''}${ic('chevr','sm')}`;b.setAttribute('aria-label','Button on the video: '+ctaSum(c))};
     paint();const first=l.querySelector('.fp-r');if(first)first.after(b);else l.prepend(b);
-    b.addEventListener('click',e=>{e.stopPropagation();const p=PR(D.pid);if(!p)return;const nn=p.niche?NI(p.niche)||null:null,cap=el.querySelector('#fpCap');if(cap)D.cap=cap.value;
-      ctaEdit({cta:D.cta,prod:{name:p.name,price:p.price,img:pimg(p)},niche:nn,cover:D.cover&&D.cover.url,video:D.res&&D.res.media&&D.res.media.url,cap:(D.cap||'').trim()||p.name,
-        who:nn?{name:nn.name,av:typeof vxAv==='function'?vxAv(nn):''}:{name:sellerName(seller(p.seller)),av:''},onDone:c=>{D.cta=c;paint()}})})}
+    b.addEventListener('click',e=>{e.stopPropagation();const p=PR(D.pid);if(!p&&!D.solo)return;const nn=p?(p.niche?NI(p.niche)||null:null):(D.as?NI(D.as)||null:null),cap=el.querySelector('#fpCap');if(cap)D.cap=cap.value;
+      ctaEdit({cta:D.cta,solo:!!D.solo,prod:p?{name:p.name,price:p.price,img:pimg(p)}:{name:'',price:0,img:''},niche:nn,cover:D.cover&&D.cover.url,video:D.res&&D.res.media&&D.res.media.url,cap:(D.cap||'').trim()||(p?p.name:''),
+        who:nn?{name:nn.name,av:typeof vxAv==='function'?vxAv(nn):''}:(p?{name:sellerName(seller(p.seller)),av:''}:{name:window.fdMeName?fdMeName():sellerName(seller(DB.me.id)),av:window.fdMePic&&fdMePic()?`<img src="${fdMePic()}" alt="">`:''}),onDone:c=>{D.cta=c;paint()}})})}
 })();
 </script>
 <style id="feed-v43">
@@ -17783,14 +17783,8 @@ html body .asx-a{position:absolute;width:1px;height:1px;overflow:hidden;clip:rec
 
   /* New feed: your live products (inside a niche, its products), then the gallery for the video */
   const own=p=>p&&p.seller===DB.me.id&&!p.sold&&!p.hidden&&(!window.asOwn||asOwn(p)===(S.as||null));
-  function feedSheet(){
-    const L=DB.products.filter(own).sort((a,b)=>(b.at||0)-(a.at||0));
-    const any=DB.products.some(p=>p&&p.seller===DB.me.id&&(!window.asOwn||asOwn(p)===(S.as||null)));
-    openSheet(`<div class="hb-sheet ksh"><i class="ksh-gr" aria-hidden="true"></i><h3>New feed</h3>`+(L.length
-      ?`<p class="ksh-sp">Choose the product your video is for.</p><div class="ksh-g ksh-pl">${L.map(p=>`<button type="button" class="ksh-r" data-cxp="${esc(p.id)}" aria-label="${esc(p.name)}, ${money(p.price)}"><span class="ksh-th">${pimg(p)}</span><span class="ksh-pt"><b dir="auto">${esc(p.name)}</b><small>${money(p.price)}</small></span>${SV(I.chev,'ksh-ch')}</button>`).join('')}</div>`
-      :`<div class="ksh-em"><b>${any?'No product on the market':'No products yet'}</b><span>${any?'Your products are sold or hidden. A feed video needs a product people can buy.':'A feed video is always linked to one of your products. Publish one first.'}</span><button type="button" data-cx="product">New product</button></div>`)
-      +`</div>`);
-    const sh=document.getElementById('sheet');if(sh)sh.setAttribute('aria-label','New feed')}
+  /* v110: New feed opens your videos at once (one tap); a product can be linked, if you like, on the New feed page */
+  function feedSheet(){try{if(window.fdSolo)fdSolo()}catch(e){console.error(e)}closeSheet()}
 
   window.blexFeedSheet=feedSheet;   /* v88: the Profile's empty Feed tab opens it */
   /* My purchase details: the form straight away; Back, Cancel and Save close it */
@@ -19460,7 +19454,7 @@ html body #sheet .ksh.prl .prl-x{opacity:.6}
       +(me?`<span class="sof-s">${ex?'Expired':'Sent · Expires in '+left(ms)}</span>`
         :`<button type="button" class="sof-buy" data-sof="buy" data-sofid="${esc(o.id)}"${ex?' disabled':''}>${ex?'Offer expired':'Buy for '+money(o.pr)}</button><span class="sof-s sof-sc">${ex?'':'Expires in '+left(ms)}</span>`)
       +`</div>`}
-  window.cbMsg=m=>{try{if(m.vn)return vnHTML(m);if(m.md)return mdHTML(m);if(m.so)return sofHTML(m);if(m.pr)return prHTML(m)}catch(e){console.error(e)}return ''};
+  window.cbMsg=m=>{try{if(m.vn)return vnHTML(m);if(m.md)return mdHTML(m);if(m.so)return sofHTML(m);if(m.pr)return prHTML(m);if(m.fv&&window.fvHTML)return fvHTML(m,fresh(m))}catch(e){console.error(e)}return ''};
   window.cbPrev=l=>{const y=l.from==='me'?'You: ':'';
     if(l.vn)return y+'Voice message · '+fmR(l.vn.d);if(l.md)return y+(l.md.k==='v'?'Video':'Photo')+(l.md.cap?' · '+esc(l.text||''):'');if(l.so)return y+'Special offer · '+money(l.so.pr);if(l.pr)return y+esc(l.text||'Product');return ''};
   const _cb=window.chBody;window.chBody=function(){const h=_cb.apply(this,arguments);Promise.resolve().then(hydrate);return h};
@@ -19482,8 +19476,8 @@ html body #sheet .ksh.prl .prl-x{opacity:.6}
   let SH=null;
   function plusSheet(sid){
     openSheet(`<div class="hb-sheet ksh cpx-sh"><i class="ksh-gr" aria-hidden="true"></i><div class="cpx-vp"><div class="cpx-pgs">`
-      +`<div class="cpx-pg"><h3>Send</h3><div class="ksh-g">${row('photo','photo','Photo')}${row('video','video','Video')}${row('prods','bag','Products',true)}${row('offer','offer','Special offer',true)}</div></div>`
-      +`<div class="cpx-pg" inert></div><div class="cpx-pg" inert></div><div class="cpx-pg" inert></div></div></div></div>`);
+      +`<div class="cpx-pg"><h3>Send</h3><div class="ksh-g">${row('photo','photo','Photo')}${row('video','video','Video')}<button type="button" class="ksh-r" data-cpxs="feed">${SV('<rect x="4.5" y="2.5" width="15" height="19" rx="4.5"/><path d="M10.3 9v6l4.7-3z"/>','',1.78)}<span>Feed</span>${SV(I.chevR,'ksh-ch',2)}</button>${row('prods','bag','Products',true)}${row('offer','offer','Special offer',true)}</div></div>`
+      +`<div class="cpx-pg" inert></div><div class="cpx-pg" inert></div><div class="cpx-pg" inert></div><div class="cpx-pg" inert></div></div></div></div>`);
     SH={sid,pg:0,pid:null};const sh=document.getElementById('sheet');if(sh)sh.setAttribute('aria-label','Send');
     requestAnimationFrame(()=>go(0,true))}
   function go(i,now){const sh=document.querySelector('#sheet .cpx-sh');if(!sh||!SH)return;SH.pg=i;const vp=sh.querySelector('.cpx-vp'),pgs=sh.querySelector('.cpx-pgs'),P=[...pgs.children];
@@ -19570,11 +19564,13 @@ html body #sheet .ksh.prl .prl-x{opacity:.6}
     if(a==='photo'||a==='video'){const sid=SH.sid;pick(a==='video'?'v':'i',sid);SH=null;closeSheet();return}
     if(a==='offer'){listPage();go(1);return}
     if(a==='prods'){prodsPage();go(3);return}
-    if(a==='back'){go(SH.pg===3?0:Math.max(0,SH.pg-1));return}
+    if(a==='feed'){if(window.fvsPage)fvsPage();go(4);return}
+    if(a==='back'){go(SH.pg===3||SH.pg===4?0:Math.max(0,SH.pg-1));return}
     if(t.dataset.sofp){pricePage(t.dataset.sofp);go(2);setTimeout(()=>{const i=document.getElementById('sofIn');if(i){try{i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}catch(_){}}},360);return}
     if(t.dataset.sofd){const p=prod(SH.pid),i=document.getElementById('sofIn');if(p&&i){i.value=fmN(round10(p.price*(1-t.dataset.sofd/100)));sofSync()}return}
     if(t.dataset.sofs!==undefined)sofSend()},true);
   const _cs=closeSheet;closeSheet=function(){SH=null;return _cs.apply(this,arguments)};
+  window.cpxApi={sh:()=>SH,go:i=>go(i),say:(sid,m)=>say(sid,m),peer:sid=>peerName(sid)};   /* v110: for the Feed page */
 
   /* ================= v76: reply, reactions, edit, delete, earlier conversations ================= */
   const RX=['❤️','😂','😮','😢','😡','👍'];
@@ -19670,7 +19666,7 @@ html body #sheet .ksh.prl .prl-x{opacity:.6}
   window.cbMsg=function(m){try{
     if(!m||(m.from!=='me'&&m.from!=='them'))return '';
     if(!m.id){m.id=mid();saveSoon()}
-    const kind=m.del?'del':m.vn?'vn':m.md?'md':m.so?'so':m.pr?'pr':'tx';
+    const kind=m.del?'del':m.vn?'vn':m.md?'md':m.so?'so':m.pr?'pr':m.fv?'fv':'tx';
     let inner;
     if(m.del)inner=`<div class="cb ${m.from} cb-del${fresh({ts:m.del})}">${SV(I.ban,'',1.9)}<span>${m.from==='me'?'You deleted this message':'This message was deleted'}</span></div>`;
     else if(kind==='tx')inner=m.text?`<div class="cb ${m.from}${fresh(m)}" dir="auto">${esc(m.text)}${m.ed?'<span class="cb-ed">Edited</span>':''}</div>`:'';
@@ -19719,7 +19715,7 @@ html body #sheet .ksh.prl .prl-x{opacity:.6}
   function openMenu(r){if(!r||!r.isConnected)return;const sec=r.closest('section'),sid=sidOfRow(r),m=sid&&byId(sid,r.dataset.mid);if(!m||sec.querySelector('.mx-ov'))return;
     if(R)return;swallow=Date.now();buzz(12);try{document.activeElement&&document.activeElement.blur()}catch(e){}
     const b=r.querySelector('.mr-b'),sb=sec.getBoundingClientRect(),rb=b.getBoundingClientRect(),me=m.from==='me',W=sb.width,H=sb.height;
-    const txt=!m.del&&!m.vn&&!m.md&&!m.so&&!m.pr&&!!m.text,cap=!m.del&&m.md&&m.md.cap&&m.text;
+    const txt=!m.del&&!m.vn&&!m.md&&!m.so&&!m.pr&&!m.fv&&!!m.text,cap=!m.del&&m.md&&m.md.cap&&m.text;
     const A=[!m.del&&['rp','Reply',I.reply],(txt||cap)&&['cp','Copy',I.copy],me&&txt&&['ed','Edit',I.edit],me&&!m.del&&['dl','Delete',I.trash,'bad']].filter(Boolean);
     const mine=(m.rx||{}).me;
     const ov=document.createElement('div');ov.className='mx-ov '+(me?'me':'th');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Message options');
@@ -20304,19 +20300,33 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
   S.cstF='';
 
   /* ---- the row under the search ---- */
-  const rowHTML=()=>{const k=S.cstF||'';
-    return `<div class="cst-row" role="toolbar" aria-label="Conversation status"><button type="button" class="cst-c" data-cst="all" aria-pressed="${!k}">All</button>`+
-      (k?`<button type="button" class="cst-c cst-sel" data-cst="pick" aria-pressed="true" aria-haspopup="menu" aria-label="${lab(k)}, change the status">${dot(k)}<span>${lab(k)}</span></button>`:'')+
-      `<button type="button" class="cst-add" data-cst="add" aria-haspopup="menu" aria-expanded="false" aria-label="Filter by status">${PLUS}</button></div>`};
+  /* v107: the tabs the person adds stay (blex.chtabs), as many as they like; the x on the chosen tab removes it */
+  const TKEY='blex.chtabs';let TB=[];try{const a=JSON.parse(localStorage.getItem(TKEY)||'[]');if(Array.isArray(a))TB=a.filter((k,i)=>(k==='offers'||ST.some(s=>s[0]===k))&&a.indexOf(k)===i)}catch(e){}
+  const tbSave=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(e){}};
+  /* v108: the Offers tab is there from the start (once); it can be removed with its x and added again from the + */
+  try{if(!localStorage.getItem('blex.chof1')){if(!TB.includes('offers'))TB.unshift('offers');localStorage.setItem('blex.chof1','1');tbSave()}}catch(e){}
+  const TAGI='<svg class="cst-ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".6"/></svg>';
+  const tl=k=>k==='offers'?'Offers':lab(k),ti=k=>k==='offers'?TAGI:dot(k);
+  const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+  let FR='';
+  const rowHTML=()=>{const k=S.cstF||'',L=TB.slice();if(k&&!L.includes(k))L.push(k);
+    const h=`<div class="cst-row" role="toolbar" aria-label="Conversation tabs"><button type="button" class="cst-c" data-cst="all" aria-pressed="${!k}">All</button>`+
+      L.map(t=>`<span class="cst-w"><button type="button" class="cst-c cst-tab${t===FR?' cst-in':''}" data-cst="tab" data-cstk="${t}" aria-pressed="${t===k}">${ti(t)}<span>${tl(t)}</span></button><button type="button" class="cst-x" data-cstx="${t}" aria-label="Remove the ${tl(t)} tab">${XI}</button></span>`).join('')+
+      (TB.length<ST.length+1?`<button type="button" class="cst-add" data-cst="add" aria-haspopup="menu" aria-expanded="false" aria-label="Add a tab">${PLUS}</button>`:'')+`</div>`;FR='';return h};
+  const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+  const rowEnd=sec=>setTimeout(()=>{const r=sec&&sec.querySelector('.cst-row');if(r&&r.scrollWidth>r.clientWidth)r.scrollTo({left:r.scrollWidth,behavior:RM()})},40);
+  const seeSel=n=>{const s=n.querySelector('.cst-c[aria-pressed=true]');if(!s)return;const a=n.getBoundingClientRect(),b=(s.closest('.cst-w')||s).getBoundingClientRect();
+    if(b.left<a.left+16)n.scrollBy({left:b.left-a.left-16,behavior:RM()});else if(b.right>a.right-16)n.scrollBy({left:b.right-a.right+16,behavior:RM()})};
   const _cv=chatsView;chatsView=function(){S.cstF='';const h=_cv.apply(this,arguments),at=h.indexOf('<div class="ms-ofw">')>=0?'<div class="ms-ofw">':'<div id="chRows">';return h.replace(at,rowHTML()+at)};
-  const _cp=chPass;chPass=function(x){return _cp.apply(this,arguments)&&(!S.cstF||get(x.c.sid)===S.cstF)};
+  const _cp=chPass;chPass=function(x){return _cp.apply(this,arguments)&&(!S.cstF||(S.cstF==='offers'?!!(window.chHasOffer&&chHasOffer(x)):get(x.c.sid)===S.cstF))&&(!(S.chPF&&S.chPF.length)||!!(window.chAbout&&S.chPF.some(p=>chAbout(x,p))))};
   const _cl=chList;chList=function(){const h=_cl.apply(this,arguments);
     return h.replace(/(<button type="button" class="ms-r[^"]*" data-open="chat:([^"]*)">)/g,(m,a,sid)=>{const k=get(sid);return k?a+`<i class="cst-rd cst-${k}" role="img" aria-label="${lab(k)}"></i>`:a})};
   const _cr=chRows;chRows=function(){const h=_cr.apply(this,arguments);
     if(!S.cstF||/class="ms-r/.test(h)||(S.chQ||'').trim())return h;const k=S.cstF;
+    if(k==='offers')return `<div class="cst-emp cst-emo">${TAGI}<b>No offers yet</b><p>When a buyer makes an offer on your product, or you make one, the conversation shows here.</p></div>`;
     return `<div class="cst-emp">${dot(k)}<b>No “${lab(k)}” conversations</b><p>Long press a conversation, or tap its status at the top of the chat, to give it one.</p></div>`};
-  function applyF(sec,fresh){sec=sec||secC();if(!sec)return;sec.classList.toggle('cst-on',!!S.cstF);
-    const r=sec.querySelector('.cst-row');if(r){r.outerHTML=rowHTML();const s=sec.querySelector('.cst-row .cst-sel');if(s&&fresh)s.classList.add('cst-in')}
+  function applyF(sec,fresh){sec=sec||secC();if(!sec)return;sec.classList.toggle('cst-on',!!S.cstF||!!(S.chPF&&S.chPF.length));
+    const r=sec.querySelector('.cst-row');if(r){const x=r.scrollLeft;r.outerHTML=rowHTML();const n=sec.querySelector('.cst-row');if(n){n.scrollLeft=x;seeSel(n)}}
     try{chRefresh()}catch(e){}}
 
   /* ---- the status at the top of the chat ---- */
@@ -20330,7 +20340,10 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
     try{chRefresh()}catch(e){}
     if(k)document.querySelectorAll('section[data-type=chats] #chRows .ms-r').forEach(r=>{if(r.dataset.open==='chat:'+sid){const d=r.querySelector('.cst-rd');if(d)d.classList.add('cst-new')}});
     hdrUp(sid)}
-  window.chStatus={list:ST,get,label:lab,set:setSt};
+  function setMany(L,k){L=L.map(String);L.forEach(s=>{if(k)M[s]=k;else delete M[s]});save();try{chRefresh()}catch(e){}
+    if(k)document.querySelectorAll('section[data-type=chats] #chRows .ms-r').forEach(r=>{if(L.includes((r.dataset.open||'').slice(5))){const d=r.querySelector('.cst-rd');if(d)d.classList.add('cst-new')}});
+    L.forEach(hdrUp)}
+  window.chStatus={list:ST,get,label:lab,set:setSt,setMany,open:o=>open(o),close:f=>close(f),isOpen:()=>!!MN,applyF:x=>applyF(x)};
 
   /* ---- the window ---- */
   let MN=null;
@@ -20340,10 +20353,10 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
     [m.pop,m.scr,m.cw].forEach(e=>{if(!e)return;if(fast){e.remove();return}e.classList.remove('on');e.classList.add('out');setTimeout(()=>e.remove(),230)});
     if(m.ret&&m.ret.isConnected&&!fast)try{m.ret.focus({preventScroll:true})}catch(e){}}
   function open(o){close(true);
-    const sec=o.sec;if(!sec)return;const sr=sec.getBoundingClientRect(),filt=o.mode==='filter',cur=filt?(S.cstF||''):get(o.sid);
+    const sec=o.sec;if(!sec)return;const sr=sec.getBoundingClientRect(),filt=o.mode==='filter',SS=o.sids&&o.sids.length?o.sids:null,cur=filt?(S.cstF||''):SS?(SS.every(s=>get(s)===get(SS[0]))?get(SS[0]):''):get(o.sid),on=k=>filt?TB.includes(k):k===cur;
     const cnt={};if(filt)try{chItems().forEach(x=>{const k=get(x.c.sid);if(k)cnt[k]=(cnt[k]||0)+1})}catch(e){}
-    const items=ST.map(([k,l],i)=>`<button type="button" role="menuitemradio" aria-checked="${k===cur}" class="cst-o" data-csto="${k}" style="--i:${i}">${dot(k)}<span class="cst-l">${l}</span>${k===cur?CK:(filt&&cnt[k]?`<em aria-label="${cnt[k]} conversation${cnt[k]>1?'s':''}">${cnt[k]}</em>`:'')}</button>`).join('');
-    const foot=!filt&&cur?`<div class="cst-hr" aria-hidden="true"></div><button type="button" role="menuitem" class="cst-o cst-rm" data-csto="" style="--i:6"><i class="cst-dt cst-none" aria-hidden="true"></i><span class="cst-l">Remove status</span></button>`:'';
+    const items=ST.map(([k,l],i)=>`<button type="button" role="${filt?'menuitemcheckbox':'menuitemradio'}" aria-checked="${on(k)}" class="cst-o" data-csto="${k}" style="--i:${i}">${dot(k)}<span class="cst-l">${l}</span>${on(k)?CK:(filt&&cnt[k]?`<em aria-label="${cnt[k]} conversation${cnt[k]>1?'s':''}">${cnt[k]}</em>`:'')}</button>`).join('');
+    const foot=!filt&&(SS?SS.some(s=>get(s)):cur)?`<div class="cst-hr" aria-hidden="true"></div><button type="button" role="menuitem" class="cst-o cst-rm" data-csto="" style="--i:6"><i class="cst-dt cst-none" aria-hidden="true"></i><span class="cst-l">Remove status</span></button>`:'';
     const scr=document.createElement('div');scr.className='cst-scr'+(o.row?' deep':'');scr.setAttribute('aria-hidden','true');sec.appendChild(scr);
     let cw=null;
     if(o.row){const rr=o.row.getBoundingClientRect();cw=document.createElement('div');cw.className='ms-list cst-cw';cw.setAttribute('aria-hidden','true');
@@ -20351,7 +20364,9 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
       Object.assign(cw.style,{left:(rr.left-sr.left-10)+'px',top:(rr.top-sr.top)+'px',width:(rr.width+20)+'px'});sec.appendChild(cw);o.row.classList.add('cst-lift')}
     const pop=document.createElement('div');pop.className='cst-pop';pop.setAttribute('role','menu');pop.tabIndex=-1;
     pop.setAttribute('aria-label',filt?'Filter by status':'Set status');
-    pop.innerHTML=`<p class="cst-h">${filt?'Filter by status':'Set status'}</p>${items}${foot}`;sec.appendChild(pop);
+    let ofr='';if(filt){let n=0;try{n=chItems().filter(x=>window.chHasOffer&&chHasOffer(x)).length}catch(e){}const a=TB.includes('offers');
+      ofr=`<button type="button" role="menuitemcheckbox" aria-checked="${a}" class="cst-o cst-of" data-csto="offers" style="--i:0">${TAGI}<span class="cst-l">Offers</span>${a?CK:(n?`<em aria-label="${n} conversation${n>1?'s':''}">${n}</em>`:'')}</button><div class="cst-hr" aria-hidden="true"></div>`}
+    pop.innerHTML=`${ofr}<p class="cst-h${filt?' cst-hx':''}">${filt?'<span>Filter by status</span>'+(window.cstSwapBtn?cstSwapBtn():''):'Set status'}</p>${items}${foot}`;sec.appendChild(pop);
     const W=sr.width,H=sr.height,pw=pop.offsetWidth,ph=pop.offsetHeight,ar=(cw||o.anchor).getBoundingClientRect();
     const ax=ar.left-sr.left,ay=ar.top-sr.top,ab=ar.bottom-sr.top;
     let left=o.row?ax+10+64:ax-4;left=Math.max(16,Math.min(left,W-16-pw));
@@ -20360,7 +20375,7 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
     if(top+ph>H-16)top=Math.max(16,H-16-ph);
     pop.style.left=left+'px';pop.style.top=top+'px';
     const ox=Math.max(14,Math.min(pw-14,(o.row?ax+10+64+18:ax+ar.width/2)-left));pop.style.setProperty('--ox',ox+'px');pop.style.setProperty('--oy',up?ph+'px':'0px');
-    MN={sec,pop,scr,cw,row:o.row||null,mode:o.mode,sid:o.sid,anchor:o.anchor,ret:o.ret||o.anchor};
+    MN={sec,pop,scr,cw,row:o.row||null,mode:o.mode,sid:o.sid,anchor:o.anchor,ret:o.ret||o.anchor,onPick:o.onPick||null};
     if(o.anchor&&o.anchor.hasAttribute('aria-expanded'))o.anchor.setAttribute('aria-expanded','true');
     if(o.mode==='filter'){const a=sec.querySelector('.cst-add');if(a)a.setAttribute('aria-expanded','true')}
     pop.offsetWidth;requestAnimationFrame(()=>{scr.classList.add('on');pop.classList.add('on');if(cw)cw.classList.add('on')});
@@ -20372,12 +20387,14 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
   document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
     if(Date.now()-LPF<700&&T.closest(ROW)){e.preventDefault();e.stopPropagation();return}
     const o=T.closest('.cst-o');if(o&&MN&&MN.pop.contains(o)){e.preventDefault();e.stopPropagation();const k=o.dataset.csto,m=MN;
-      if(m.mode==='filter'){const was=S.cstF;S.cstF=k===was?'':k;close();applyF(m.sec,!!S.cstF&&S.cstF!==was);const sc=m.sec.querySelector('.ms-pg');if(sc&&sc.scrollTop>0)sc.scrollTo({top:0,behavior:'smooth'})}
-      else{close();setSt(m.sid,k)}return}
+      if(m.mode==='filter'){let nw=false;if(k&&!TB.includes(k)){TB.push(k);tbSave();FR=k;nw=true}S.cstF=k;close();applyF(m.sec);if(nw)rowEnd(m.sec);const sc=m.sec.querySelector('.ms-pg');if(sc&&sc.scrollTop>0)sc.scrollTo({top:0,behavior:'smooth'})}
+      else{close();if(m.onPick)m.onPick(k);else setSt(m.sid,k)}return}
     if(T.closest('.cst-scr')){e.preventDefault();e.stopPropagation();close();return}
     if(MN&&MN.pop.contains(T)){e.stopPropagation();return}
+    const cx=T.closest('section[data-type=chats] [data-cstx]');if(cx){e.preventDefault();e.stopPropagation();const sec=cx.closest('section'),k=cx.dataset.cstx;TB=TB.filter(y=>y!==k);tbSave();if(S.cstF===k)S.cstF='';applyF(sec);return}
     const c=T.closest('section[data-type=chats] [data-cst]');if(c){e.preventDefault();e.stopPropagation();const sec=c.closest('section');
       if(c.dataset.cst==='all'){if(S.cstF){S.cstF='';applyF(sec)}return}
+      if(c.dataset.cst==='tab'){const k=c.dataset.cstk;if(k&&S.cstF!==k){S.cstF=k;applyF(sec)}return}
       open({sec,anchor:c.dataset.cst==='add'?c:(sec.querySelector('.cst-add')||c),mode:'filter',ret:c});return}
     const hb=T.closest('section[data-type=chat] [data-csth]');if(hb){e.preventDefault();e.stopPropagation();open({sec:hb.closest('section'),anchor:hb,mode:'set',sid:hb.dataset.sid});return}},true);
   document.addEventListener('keydown',e=>{if(!MN)return;
@@ -20387,16 +20404,16 @@ html body section[data-type=chat] .np-tr .cst-hb[aria-expanded=true] .cst-cv{tra
 
   /* ---- long press on a conversation ---- */
   let LP=null;
-  const lpEnd=()=>{if(!LP)return;clearTimeout(LP.t1);clearTimeout(LP.t2);LP.r.classList.remove('cst-pr');LP=null};
+  const lpEnd=()=>{if(!LP)return;clearTimeout(LP.t1);clearTimeout(LP.t2);LP.r.classList.remove('cst-pr');LP=null};window.cstLpEnd=lpEnd;
   function fromRow(r){const sid=(r.dataset.open||'').slice(5);if(!sid)return;LPF=Date.now();try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(8)}catch(e){}
     open({sec:r.closest('section'),anchor:r,row:r,mode:'set',sid,ret:r})}
-  document.addEventListener('pointerdown',e=>{if(e.button!==0||MN)return;const r=e.target.closest&&e.target.closest(ROW);if(!r)return;lpEnd();
+  document.addEventListener('pointerdown',e=>{if(e.button!==0||MN||S.chSel)return;const r=e.target.closest&&e.target.closest(ROW);if(!r)return;lpEnd();
     const x=e.clientX,y=e.clientY;
     LP={r,x,y,id:e.pointerId,t1:setTimeout(()=>{if(LP&&LP.r===r)r.classList.add('cst-pr')},120),t2:setTimeout(()=>{if(!LP||LP.r!==r)return;lpEnd();fromRow(r)},460)}},true);
   document.addEventListener('pointermove',e=>{if(LP&&e.pointerId===LP.id&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>8)lpEnd()},true);
   document.addEventListener('pointerup',lpEnd,true);document.addEventListener('pointercancel',lpEnd,true);
   document.addEventListener('scroll',lpEnd,true);
-  document.addEventListener('contextmenu',e=>{const r=e.target.closest&&e.target.closest(ROW);if(!r)return;e.preventDefault();if(MN||Date.now()-LPF<700)return;lpEnd();fromRow(r)},true);
+  document.addEventListener('contextmenu',e=>{const r=e.target.closest&&e.target.closest(ROW);if(!r)return;e.preventDefault();if(MN||S.chSel||Date.now()-LPF<700)return;lpEnd();fromRow(r)},true);
 })();
 </script>
 <style id="v85">
@@ -21007,12 +21024,11 @@ html body section[data-type=chats] .ms-list .ms-nf>.cst-ni{flex:none;display:blo
   chList=function(items){const h=_cl.apply(this,arguments),by={};(items||[]).forEach(x=>{if(x&&x.c)by[String(x.c.sid)]=x});
     return h.replace(/<button type="button" class="ms-r([^"]*)" data-open="chat:([^"]*)">([\s\S]*?)<\/button>/g,(m,cl,sid,inner)=>{
       const x=by[sid];if(!x||!x.p)return m;
-      if(!x.buy){
-        const k=window.chStatus?chStatus.get(sid):'',L=k?chStatus.label(k):'';
-        inner=inner.replace(/<i class="cst-rd[^"]*"[^>]*><\/i>/,'');
-        inner=inner.replace(/<b class="ms-n">([\s\S]*?)<\/b>/,(q,nm)=>`<span class="ms-sa" aria-hidden="true">${slAv(x.sl)}</span><b class="ms-n${k?' ms-nf':''}">`+(k?`<span class="ms-nt">${nm}</span><i class="cst-ni cst-${k}" role="img" aria-label="${L}"></i>`:nm)+'</b>');
-        return `<button type="button" class="ms-r${cl} ms-pq ms-ia" data-open="chat:${sid}">${inner}</button>`}
-      return `<button type="button" class="ms-r${cl} ms-pq" data-open="chat:${sid}">${inner}</button>`})};
+      /* v107: the person's picture on the left (with the status on it), the product's photo small on the far right */
+      const who=x.buy?esc((x.nm||'?')[0].toUpperCase()):slAv(x.sl);let pic='';
+      inner=inner.replace(/<span class="ms-av">([\s\S]*?)<\/span>/,(q,g)=>{pic=g;return '<span class="ms-av">'+who+'</span>'});if(!pic)return m;
+      inner+='<span class="ms-pt" aria-hidden="true">'+pic+'</span>';
+      return `<button type="button" class="ms-r${cl} ms-pp" data-open="chat:${sid}">${inner}</button>`})};
 })();
 </script>
 <style id="v98">
@@ -21610,6 +21626,1018 @@ html body .cmx-rl>i.c>i{grid-area:1/1;display:block}
   /* leaving the Feed never leaves the video small */
   const _st=setTab;setTab=function(){if(R)vxClose(true);return _st.apply(this,arguments)};
 })();
+</script>
+<style id="v107">
+/* ===== v107 (2026-12-30): Messages — the product's photo small on the far right; tabs you add stay, each with its x;
+   ⋯ → Select (circles on the right, the lines slide left); Delete all · Status · Archive in the top bar; Archived ===== */
+
+/* ---- a conversation about a product: the person's picture on the left, the product's photo (44, soft corners) on the far right ---- */
+html body section[data-type=chats] .ms-list .ms-r.ms-pp{grid-template-columns:52px minmax(0,1fr) auto auto;grid-template-areas:"av n d pt" "av m d pt";column-gap:0}
+html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-n,html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-m{margin-inline-start:12px}
+html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-ud{margin-inline-start:12px}
+html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-pt{grid-area:pt;grid-row:1/3;align-self:center;position:relative;display:block;width:44px;height:44px;margin-inline-start:14px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-pt>:is(img,svg){display:block;width:100%;height:100%;object-fit:cover}
+html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-pt::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none}
+html body section[data-type=chats] .ms-list .ms-r.ms-pp>.ms-av{border-radius:50%}
+
+/* ---- the tabs: each added tab sits in a wrapper with its x (shown on the chosen tab only, as in Orders) ---- */
+html body section[data-type=chats] .cst-row .cst-w{position:relative;flex:none;display:flex}
+html body section[data-type=chats] .cst-row .cst-x{position:absolute;top:-5px;right:-4px;left:auto;z-index:1;display:none;place-items:center;width:15px;height:15px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 13%,var(--bg));color:var(--ink);box-shadow:0 0 0 2px var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body section[data-type=chats] .cst-row .cst-x::before{content:"";position:absolute;inset:-8px}
+html body section[data-type=chats] .cst-row .cst-x svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
+html body section[data-type=chats] .cst-row .cst-x:active{transform:scale(.88)}
+html body section[data-type=chats] .cst-row .cst-w:has(>.cst-c[aria-pressed=true]) .cst-x{display:grid;animation:chsXIn .26s cubic-bezier(.3,1.4,.5,1)}
+@keyframes chsXIn{from{opacity:0;transform:scale(.5)}}
+
+/* ---- ⋯ in the top bar ---- */
+html body section[data-type=chats] .ms-hd .chs-more{margin-inline-start:auto}
+html body section[data-type=chats] .ms-hd .chs-mi{width:24px;height:24px;fill:currentColor;stroke:none}
+html body section[data-type=chats] .ms-hd .chs-more[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+/* its small window: one line, Select */
+.cst-pop.chs-pop{width:196px;padding:5px}
+.cst-pop.chs-pop .cst-o{gap:12px;padding:0 12px 0 13px;font-weight:500}
+.cst-pop.chs-pop .chs-oi{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cst-scr.chs-scr{background:transparent}
+html[data-theme=dark] .cst-scr.chs-scr{background:rgba(0,0,0,.2)}
+
+/* ---- selecting: the lines make room on the right, a circle comes in from the right ---- */
+html body section[data-type=chats] #chRows .ms-r[data-open^="chat:"]{position:relative;transition:transform .38s cubic-bezier(.3,.9,.4,1),padding .42s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=chats].chs-on #chRows .ms-r[data-open^="chat:"]{padding-inline-end:36px}
+html body section[data-type=chats] .ms-r .chs-c{position:absolute;right:0;top:50%;z-index:2;display:grid;place-items:center;width:24px;height:24px;margin-top:-12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 24%,transparent);background:transparent;opacity:0;transform:translateX(22px) scale(.7);transition:opacity .22s ease,transform .42s cubic-bezier(.32,.72,0,1),background .2s ease,box-shadow .2s ease;pointer-events:none}
+html[data-theme=dark] body section[data-type=chats] .ms-r .chs-c{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 32%,transparent)}
+html body section[data-type=chats].chs-on .ms-r .chs-c{opacity:1;transform:none;transition-delay:calc(var(--chi,0) * 18ms),calc(var(--chi,0) * 18ms),0s,0s}
+html body section[data-type=chats] .ms-r .chs-c svg{width:20px;height:20px;fill:none;stroke:var(--bg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:17;stroke-dashoffset:17;transition:stroke-dashoffset .26s cubic-bezier(.4,0,.2,1)}
+html body section[data-type=chats] .ms-r.chs-sel .chs-c{background:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+html body section[data-type=chats] .ms-r.chs-sel .chs-c svg{stroke-dashoffset:0;transition-delay:.05s}
+html body section[data-type=chats].chs-on .ms-r.chs-sel .chs-c{animation:chsPop .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes chsPop{0%{transform:scale(.82)}100%{transform:none}}
+/* while selecting, what can't be selected rests */
+html body section[data-type=chats] :is(.ms-qw,.ms-ofw,.chs-arw){transition:opacity .25s ease}
+html body section[data-type=chats].chs-on :is(.ms-qw,.ms-ofw,.chs-arw){opacity:.38;pointer-events:none}
+
+/* ---- the top bar while selecting: the title goes, Delete all · Status · Archive come in from the left ---- */
+html body section[data-type=chats] .ms-hd h1,html body section[data-type=chats] .ms-hd .as-tt{transition:opacity .2s ease,transform .42s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=chats].chs-on .ms-hd h1,html body section[data-type=chats].chs-on .ms-hd .as-tt{opacity:0;transform:translateX(14px);pointer-events:none}
+html body section[data-type=chats].chs-on .ms-hd .as-tt h1{transform:none}
+html body section[data-type=chats] .ms-hd .chs-more{transition:opacity .2s ease,transform .3s cubic-bezier(.32,.72,0,1),background .2s}
+html body section[data-type=chats].chs-on .ms-hd .chs-more{opacity:0;transform:scale(.8);pointer-events:none}
+html body section[data-type=chats] .chs-bar{position:absolute;left:58px;right:16px;top:calc(var(--top) + 10px);height:44px;z-index:2;display:flex;align-items:center;gap:8px;visibility:hidden;pointer-events:none;transition:visibility 0s linear .3s}
+html body section[data-type=chats].chs-on .chs-bar{visibility:visible;pointer-events:auto;transition:none}
+html body section[data-type=chats] .chs-bar .chs-a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:34px;min-width:0;min-height:0;margin:0;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);box-shadow:none;font:inherit;font-size:14px;font-weight:600;letter-spacing:-.1px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateX(-18px);transition:opacity .16s ease,transform .3s cubic-bezier(.32,.72,0,1),background .2s,color .2s}
+html[data-theme=dark] body section[data-type=chats] .chs-bar .chs-a{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+html body section[data-type=chats] .chs-bar .chs-del{color:var(--bad,#D92D3A);background:color-mix(in srgb,var(--bad,#D92D3A) 8%,transparent)}
+html[data-theme=dark] body section[data-type=chats] .chs-bar .chs-del{background:color-mix(in srgb,var(--bad,#FF6B6B) 14%,transparent)}
+html body section[data-type=chats] .chs-bar .chs-st{padding:0 10px 0 14px}
+html body section[data-type=chats] .chs-bar .chs-dn{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+html body section[data-type=chats] .chs-bar .chs-st[aria-expanded=true] .chs-dn{transform:rotate(180deg)}
+html body section[data-type=chats].chs-on .chs-bar .chs-a{opacity:1;transform:none;transition:opacity .24s ease,transform .46s cubic-bezier(.32,.72,0,1),background .2s,color .2s}
+html body section[data-type=chats].chs-on .chs-bar .chs-a:nth-child(1){transition-delay:.04s,.04s,0s,0s}
+html body section[data-type=chats].chs-on .chs-bar .chs-a:nth-child(2){transition-delay:.08s,.08s,0s,0s}
+html body section[data-type=chats].chs-on .chs-bar .chs-a:nth-child(3){transition-delay:.12s,.12s,0s,0s}
+html body section[data-type=chats].chs-on .chs-bar .chs-a:disabled{opacity:.36;cursor:default}
+html body section[data-type=chats].chs-on .chs-bar .chs-a:not(:disabled):active{transform:scale(.95);transition-delay:0s}
+/* docked Messages (inside a niche): the back arrow shows while selecting or in Archived */
+html body section[data-type=chats].ch-dock:is(.chs-on,.chs-arcv) .ms-hd .ms-bk{opacity:1;pointer-events:auto}
+html body section[data-type=chats].ch-dock .chs-bar{left:62px}
+html body section[data-type=chats].ch-dock.chs-arcv .ms-hd :is(.as-tt,h1){transform:translateX(44px)}
+html body section[data-type=chats].ch-dock.chs-arcv .ms-hd .as-tt h1{transform:none}
+html body section[data-type=chats].ch-dock.chs-arcv.chs-on .ms-hd :is(.as-tt,h1){transform:translateX(58px)}
+
+/* ---- lines that leave fold away ---- */
+html body section[data-type=chats] #chRows .ms-r.chs-out{overflow:hidden;padding-top:0;padding-bottom:0;opacity:0;transition:height .3s cubic-bezier(.32,.72,0,1),padding .3s cubic-bezier(.32,.72,0,1),opacity .18s ease}
+
+/* ---- Archived: a line under Offers (same measures), and the view ---- */
+html body section[data-type=chats] .chs-arw{margin:0 16px}
+html body section[data-type=chats] .chs-arw .ms-ofr{grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;padding:6.5px 0}
+html body section[data-type=chats].chs-arcv :is(.ms-qw,.cst-row,.ms-ofw){display:none}
+html body section[data-type=chats].chs-arcv #chRows{margin-top:6px}
+html body section[data-type=chats] #chRows.chs-in{animation:chsIn .42s cubic-bezier(.32,.72,0,1)}
+html body section[data-type=chats] #chRows.chs-bk{animation:chsBk .42s cubic-bezier(.32,.72,0,1)}
+@keyframes chsIn{from{opacity:0;transform:translateX(28px)}}
+@keyframes chsBk{from{opacity:0;transform:translateX(-28px)}}
+html body section[data-type=chats] .chs-emp{display:flex;flex-direction:column;align-items:center;margin:64px 40px 0;text-align:center}
+html body section[data-type=chats] .chs-emp svg{width:44px;height:44px;margin-bottom:14px;fill:none;stroke:color-mix(in srgb,var(--ink) 42%,transparent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+html body section[data-type=chats] .chs-emp b{font-size:16px;font-weight:600;line-height:21px;color:var(--ink)}
+html body section[data-type=chats] .chs-emp p{margin:5px 0 0;font-size:14px;line-height:19px;color:var(--ink2)}
+
+@media (prefers-reduced-motion:reduce){
+  html body section[data-type=chats] :is(#chRows .ms-r[data-open^="chat:"],.ms-r .chs-c,.ms-r .chs-c svg,.chs-bar .chs-a,.ms-hd h1,.ms-hd .as-tt,.ms-hd .chs-more){transition:none!important}
+  html body section[data-type=chats] :is(#chRows.chs-in,#chRows.chs-bk,.ms-r.chs-sel .chs-c,.cst-row .cst-x){animation:none!important}}
+
+</style>
+<script id="v107-js">
+/* ===== v107: Messages — ⋯ in the top bar opens a small window with Select; selecting slides the conversations left and shows a
+   circle on the right of each; the top bar then shows Delete all · Status · Archive (Back returns the page as it was);
+   archived conversations are kept in an Archived view (a line under Offers). ===== */
+(function(){
+  if(typeof chList!=='function'||typeof chatsView!=='function'||typeof chRows!=='function'||typeof chItems!=='function')return;
+  const DK='blex.chdel',AK='blex.charc';
+  const rd=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+  const wr=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+  let DEL=rd(DK),ARC=rd(AK);
+  const SV=(d,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I={
+    more:'<circle cx="5.5" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="18.5" cy="12" r="1.65"/>',
+    sel:'<circle cx="12" cy="12" r="9.25"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1"/>',
+    ck:'<path d="m6.6 12.4 3.5 3.5 7.3-7.6"/>',
+    arc:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+    dn:'<path d="m6 9 6 6 6-6"/>',
+    chev:'<path d="m9 18 6-6-6-6"/>'};
+  const secC=()=>S.stack.find(e=>e.dataset.type==='chats');
+  const CHX={arc:false};
+  S.chSel=false;S.chArc=false;
+  let SEL=new Set();
+  const nMsgs=sid=>{try{return chatMsgs(sid).length}catch(e){return 0}};
+  /* a deleted conversation stays away until a new message comes */
+  const gone=s=>DEL[s]!=null&&nMsgs(s)<=DEL[s];
+  const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+
+  /* ---- the list: deleted conversations go; archived ones show only in Archived ---- */
+  const _ci=chItems;chItems=function(){const L=_ci.apply(this,arguments);
+    return L.filter(x=>{const s=String(x.c.sid);if(gone(s))return false;return CHX.arc?!!ARC[s]:!ARC[s]})};
+  const arcCount=()=>{CHX.arc=true;try{return chItems().length}catch(e){return 0}finally{CHX.arc=false}};
+  const ARR=n=>`<div class="chs-arw"><button type="button" class="ms-r ms-ofr chs-arr" data-chsarc aria-label="Archived, ${plural(n,'conversation')}"><span class="ms-ofa ms-ofi">${SV(I.arc)}</span><b class="ms-n">Archived</b><span class="ms-m"><span class="ms-mt">${plural(n,'conversation')}</span></span><span class="ms-ofe">${SV(I.chev,'ms-ofv')}</span></button></div>`;
+  const _cr=chRows;chRows=function(){
+    if(S.chArc){const f=S.cstF,pf=S.chPF;S.cstF='';S.chPF=[];CHX.arc=true;let h;try{h=_cr.apply(this,arguments)}finally{CHX.arc=false;S.cstF=f;S.chPF=pf}
+      if(!/class="ms-r/.test(h))h=`<div class="chs-emp">${SV(I.arc)}<b>No archived conversations</b><p>Conversations you archive are kept here, away from your Messages.</p></div>`;
+      return h}
+    let h=_cr.apply(this,arguments);
+    if(S.chPF&&S.chPF.length&&!/class="ms-r/.test(h)&&!(S.chQ||'').trim()&&window.chPFEmpty)h=chPFEmpty();
+    const n=!S.cstF&&!(S.chPF&&S.chPF.length)&&!(S.chQ||'').trim()?arcCount():0;
+    return n?(S.chSel?ARR(n).replace('<div class="chs-arw">','<div class="chs-arw chs-fold" style="height:0px">'):ARR(n))+h:h};
+  /* every conversation line carries its circle (shown only while selecting) */
+  const _cl=chList;chList=function(){const h=_cl.apply(this,arguments);let i=0;
+    return h.replace(/<button type="button" class="ms-r([^"]*)" data-open="chat:([^"]*)">([\s\S]*?)<\/button>/g,(m,cl,sid,inner)=>{const on=SEL.has(sid);
+      return `<button type="button" class="ms-r${cl}${on?' chs-sel':''}" data-open="chat:${sid}" style="--chi:${i++}"${S.chSel?` aria-pressed="${on}"`:''}>${inner}<i class="chs-c" aria-hidden="true">${SV(I.ck)}</i></button>`})};
+
+  /* ---- the top bar: ⋯ on the right; the actions wait, hidden, in the title's place ---- */
+  const MORE=`<button type="button" class="ms-new chs-more" data-chsm aria-label="More" aria-haspopup="menu" aria-expanded="false">${SV(I.more,'chs-mi')}</button>`;
+  /* v111: while selecting — (x) · Select chats / Tap a chat to select it · (o Select all) on top; Delete · Status · Archive in a bar at the bottom */
+  const BAR=`<div class="chs-bar" role="toolbar" aria-label="Select conversations" aria-hidden="true"><button type="button" class="chs-cx" data-chscx tabindex="-1" aria-label="Cancel" title="Cancel">${SV('<path d="M6 6l12 12M18 6 6 18"/>')}</button><div class="chs-tt" aria-live="polite"><b class="chs-n">Select chats</b><span class="chs-h">Tap a chat to select it</span></div><button type="button" class="chs-all" data-chsall tabindex="-1"><i class="chs-ai" aria-hidden="true">${SV(I.ck)}</i><span class="chs-al">Select all</span></button></div>`;
+  const TB=`<div class="chs-tb" role="toolbar" aria-label="Selected conversations" aria-hidden="true"><button type="button" class="chs-t chs-del" data-chsa="del" tabindex="-1" disabled>${SV('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>')}<span>Delete</span></button><button type="button" class="chs-t chs-st" data-chsa="st" aria-haspopup="menu" aria-expanded="false" tabindex="-1" disabled>${SV('<path d="M13.5 3.1c-.5 0-1-.1-1.5-.1s-1 .1-1.5.1"/><path d="M19.3 6.8a10.45 10.45 0 0 0-2.1-2.1"/><path d="M20.9 13.5c.1-.5.1-1 .1-1.5s-.1-1-.1-1.5"/><path d="M17.2 19.3a10.45 10.45 0 0 0 2.1-2.1"/><path d="M10.5 20.9c.5.1 1 .1 1.5.1s1-.1 1.5-.1"/><path d="M3.5 17.5 2 22l4.5-1.5"/><path d="M3.1 10.5c0 .5-.1 1-.1 1.5s.1 1 .1 1.5"/><path d="M6.8 4.7a10.45 10.45 0 0 0-2.1 2.1"/>')}<span>Status</span></button><button type="button" class="chs-t chs-ar" data-chsa="arc" tabindex="-1" disabled>${SV(I.arc)}<span class="chs-arl">Archive</span></button></div>`;
+  const _cv=chatsView;chatsView=function(){S.chSel=false;S.chArc=false;S.chPF=[];SEL=new Set();const h=_cv.apply(this,arguments),i=h.indexOf('</header>');return (i<0?h:h.slice(0,i)+BAR+MORE+h.slice(i))+TB};
+
+  const rowsOf=sec=>[...sec.querySelectorAll('#chRows .ms-r[data-open^="chat:"]')];
+  const sidOf=r=>(r.dataset.open||'').slice(5);
+  function hdrSync(sec){sec=sec||secC();if(!sec)return;const n=SEL.size,all=rowsOf(sec).length;
+    const full=all>0&&n===all;
+    const t=sec.querySelector('.chs-n');if(t)t.textContent=!n?'Select chats':full&&n>1?'All '+n+' selected':n+' selected';
+    const h=sec.querySelector('.chs-h');if(h)h.textContent=n?'Choose an action below':'Tap a chat to select it';
+    const a=sec.querySelector('[data-chsall]');if(a){a.classList.toggle('on',full);const l=a.querySelector('.chs-al');if(l)l.textContent=full?'Deselect all':'Select all';a.disabled=!all}
+    sec.querySelectorAll('.chs-tb [data-chsa]').forEach(b=>{b.disabled=!n});
+    const l=sec.querySelector('.chs-arl');if(l)l.textContent=S.chArc?'Unarchive':'Archive';
+    const d=sec.querySelector('.chs-tb [data-chsa=del]');if(d)d.setAttribute('aria-label',n?'Delete '+plural(n,'conversation'):'Delete');
+    sec.classList.toggle('chs-any',n>0)}
+  const bar=(sec,on)=>{[sec.querySelector('.chs-bar'),sec.querySelector('.chs-tb')].forEach(b=>{if(!b)return;b.setAttribute('aria-hidden',String(!on));b.querySelectorAll('button').forEach(x=>x.tabIndex=on?0:-1)})};
+  /* the search, the tabs, Offers and Archived lines fold away while selecting, and come back after */
+  const EASE='height .36s cubic-bezier(.32,.72,0,1),opacity .2s ease,margin .36s cubic-bezier(.32,.72,0,1),padding .36s cubic-bezier(.32,.72,0,1)';
+  function foldTop(sec,on){sec.querySelectorAll('.ms-qw,.cst-row,.ms-ofw,.chs-arw').forEach(el=>{
+    if(on){if(el.classList.contains('chs-fold')||!el.offsetHeight)return;el.style.transition=EASE;el.style.height=el.offsetHeight+'px';void el.offsetHeight;el.classList.add('chs-fold');el.style.height='0px'}
+    else{if(!el.classList.contains('chs-fold'))return;el.style.transition=EASE;el.classList.remove('chs-fold');el.style.height='auto';const h=el.offsetHeight;el.style.height='0px';void el.offsetHeight;el.style.height=h+'px';
+      clearTimeout(el._ft);el._ft=setTimeout(()=>{el.style.height='';el.style.transition=''},380)}})}
+  function selAll(sec){const R=rowsOf(sec),full=R.length>0&&R.every(r=>SEL.has(sidOf(r)));
+    R.forEach(r=>{const sid=sidOf(r);if(full)SEL.delete(sid);else SEL.add(sid);r.classList.toggle('chs-sel',!full);r.setAttribute('aria-pressed',String(!full))});hdrSync(sec)}
+  function enterSel(sec){if(!sec||S.chSel)return;closeMenu(true);S.chSel=true;SEL=new Set();
+    rowsOf(sec).forEach((r,i)=>{r.style.setProperty('--chi',i);r.setAttribute('aria-pressed','false');r.classList.remove('chs-sel')});
+    bar(sec,true);hdrSync(sec);sec.classList.add('chs-on');foldTop(sec,true);document.documentElement.classList.add('chs-selon')}
+  function exitSel(sec){sec=sec||secC();S.chSel=false;SEL=new Set();if(!sec)return;
+    try{if(window.chStatus&&chStatus.isOpen())chStatus.close(true)}catch(e){}
+    sec.classList.remove('chs-on','chs-any');rowsOf(sec).forEach(r=>{r.removeAttribute('aria-pressed');r.classList.remove('chs-sel')});bar(sec,false);foldTop(sec,false);document.documentElement.classList.remove('chs-selon')}
+  /* leaving the page ends the selection */
+  const _pop=pop;pop=function(){if(S.chSel){try{exitSel(secC())}catch(e){}}return _pop.apply(this,arguments)};
+  const _st=setTab;setTab=function(){if(S.chSel){try{exitSel(secC())}catch(e){}}return _st.apply(this,arguments)};
+  function toggle(r){const sid=sidOf(r);if(!sid)return;const on=!SEL.has(sid);if(on)SEL.add(sid);else SEL.delete(sid);
+    r.classList.toggle('chs-sel',on);r.setAttribute('aria-pressed',String(on));
+    try{if(on&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(6)}catch(e){}
+    hdrSync(r.closest('section'))}
+  /* what was selected may leave the list (a tab, a new message): keep only what is still shown */
+  const _rf=chRefresh;chRefresh=function(){const r=_rf.apply(this,arguments);try{const sec=secC();if(sec&&S.chSel){const v=new Set(rowsOf(sec).map(sidOf));SEL.forEach(s=>{if(!v.has(s))SEL.delete(s)});hdrSync(sec)}}catch(e){}return r};
+
+  function sync(){try{hdrUpdate()}catch(e){}try{window.msBadge&&msBadge()}catch(e){}try{window.hbRedraw&&hbRedraw()}catch(e){}try{typeof renderActivity==='function'&&renderActivity()}catch(e){}}
+  /* lines that leave fold away, then the list is drawn again and the rest slide back */
+  function fold(sec,L,done){const rs=rowsOf(sec).filter(r=>L.includes(sidOf(r)));
+    if(RM()||!rs.length){done();return}
+    rs.forEach(r=>{r.style.height=r.offsetHeight+'px';r.classList.add('chs-out')});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>rs.forEach(r=>{r.style.height='0px'})));
+    setTimeout(done,330)}
+  function finish(sec,msg){try{chRefresh()}catch(e){}sync();requestAnimationFrame(()=>{exitSel(sec);if(msg)try{toast(msg)}catch(e){}})}
+
+  /* ---- the actions ---- */
+  let PEND=null;
+  function delSheet(sec,L,all){const n=L.length,one=n===1;
+    openSheet(`<div class="hb-sheet ksh mxd chs-dl"><i class="ksh-gr" aria-hidden="true"></i><h3>${one?'Delete this conversation?':all?`Delete all ${n} conversations?`:`Delete ${n} conversations?`}</h3><p class="ksh-sp">${one?'It will be removed from your Messages.':'They will be removed from your Messages.'} This can’t be undone.</p><div class="mxd-b"><button type="button" class="mxd-go" data-chsd="go">${all&&!one?'Delete all':'Delete'}</button><button type="button" class="mxd-no" data-chsd="no">Cancel</button></div></div>`);
+    const sh=document.getElementById('sheet');if(sh)sh.setAttribute('aria-label','Delete conversations');PEND={sec,L}}
+  function doDelete(){const P=PEND;PEND=null;if(!P)return;const{sec,L}=P;
+    (P.sw?swFold:fold)(sec,L,()=>{L.forEach(s=>{DEL[s]=nMsgs(s);delete ARC[s]});wr(DK,DEL);wr(AK,ARC);
+      try{window.chStatus&&chStatus.setMany(L,'')}catch(e){}
+      const left=S.chArc&&!arcCount();if(left)arcView(sec,false,true);
+      finish(sec,L.length===1?'Chat deleted':plural(L.length,'chat')+' deleted')})}
+  function doArchive(sec,L,sw){const un=S.chArc;
+    (sw?swFold:fold)(sec,L,()=>{L.forEach(s=>{if(un)delete ARC[s];else ARC[s]=Date.now()});wr(AK,ARC);
+      if(un&&!arcCount())arcView(sec,false,true);
+      finish(sec,un?(L.length===1?'Chat unarchived':plural(L.length,'chat')+' unarchived'):(L.length===1?'Chat archived':plural(L.length,'chat')+' archived'))})}
+  function act(sec,k,btn){const L=[...SEL];
+    if(k==='del'){const T=L.length?L:rowsOf(sec).map(sidOf);if(T.length)delSheet(sec,T,L.length>1&&L.length===rowsOf(sec).length);return}
+    if(!L.length)return;
+    if(k==='st'){if(!window.chStatus||!chStatus.open)return;
+      chStatus.open({sec,anchor:btn,mode:'set',sids:L,ret:btn,onPick:st=>{chStatus.setMany(L,st);requestAnimationFrame(()=>exitSel(sec))}});return}
+    if(k==='arc')doArchive(sec,L)}
+
+  /* ---- the Archived view: the same page, with "Archived" for a title ---- */
+  function arcView(sec,on,quiet){if(!sec||S.chArc===on)return;closeMenu(true);if(S.chSel&&!quiet)exitSel(sec);
+    S.chArc=on;sec.classList.toggle('chs-arcv',on);
+    const h1=sec.querySelector('.ms-hd h1');if(h1){if(!h1.dataset.chsT)h1.dataset.chsT=h1.textContent;h1.textContent=on?'Archived':h1.dataset.chsT}
+    const pg=sec.querySelector('.ms-pg');if(pg)pg.scrollTop=0;
+    if(!quiet){try{chRefresh()}catch(e){}}
+    const w=sec.querySelector('#chRows');if(w&&!RM()){w.classList.remove('chs-in','chs-bk');void w.offsetWidth;w.classList.add(on?'chs-in':'chs-bk')}
+    hdrSync(sec)}
+
+  /* ---- the ⋯ window ---- */
+  let MN=null;
+  function closeMenu(fast){if(!MN)return;const m=MN;MN=null;if(m.anchor.isConnected)m.anchor.setAttribute('aria-expanded','false');
+    [m.pop,m.scr].forEach(x=>{if(fast){x.remove();return}x.classList.remove('on');x.classList.add('out');setTimeout(()=>x.remove(),230)});
+    if(!fast&&m.anchor.isConnected)try{m.anchor.focus({preventScroll:true})}catch(e){}}
+  window.chsMenuClose=f=>closeMenu(f);
+  function openMenu(sec,anchor){if(MN){closeMenu();return}
+    const sr=sec.getBoundingClientRect();
+    const scr=document.createElement('div');scr.className='cst-scr chs-scr';scr.setAttribute('aria-hidden','true');sec.appendChild(scr);
+    const pop=document.createElement('div');pop.className='cst-pop chs-pop';pop.setAttribute('role','menu');pop.setAttribute('aria-label','Messages options');pop.tabIndex=-1;
+    pop.innerHTML=window.chsMenuHTML?chsMenuHTML(sec):`<button type="button" role="menuitem" class="cst-o" data-chsmo="sel" style="--i:0">${SV(I.sel,'chs-oi')}<span class="cst-l">Select</span></button>`;sec.appendChild(pop);if(window.chsMenuInit)chsMenuInit(pop,sec);
+    const pw=pop.offsetWidth,ar=anchor.getBoundingClientRect(),ax=ar.left-sr.left;
+    const left=Math.max(12,Math.min(ar.right-sr.left-pw+4,sr.width-12-pw));
+    pop.style.left=left+'px';pop.style.top=(ar.bottom-sr.top+6)+'px';
+    pop.style.setProperty('--ox',Math.max(14,Math.min(pw-14,ax+ar.width/2-left))+'px');pop.style.setProperty('--oy','0px');
+    MN={sec,pop,scr,anchor};anchor.setAttribute('aria-expanded','true');
+    pop.offsetWidth;requestAnimationFrame(()=>{scr.classList.add('on');pop.classList.add('on')});
+    try{pop.focus({preventScroll:true})}catch(e){}}
+
+  /* ---- taps (window, capture: before the page's own handlers) ---- */
+  window.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+    const d=T.closest('#sheet .chs-dl [data-chsd]');if(d){e.preventDefault();e.stopPropagation();const go=d.dataset.chsd==='go';closeSheet();if(go)doDelete();else PEND=null;return}
+    if(MN){if(T.closest('.chs-pop [data-chsmo="sel"]')){e.preventDefault();e.stopPropagation();const s=MN.sec;closeMenu(true);enterSel(s);return}
+      if(T.closest('.chs-scr')){e.preventDefault();e.stopPropagation();closeMenu();return}
+      if(MN.pop.contains(T)){e.stopPropagation();return}}
+    const sec=T.closest('section[data-type=chats]');if(!sec)return;
+    const m=T.closest('[data-chsm]');if(m){e.preventDefault();e.stopPropagation();if(!S.chSel)openMenu(sec,m);return}
+    if(T.closest('[data-chsarc]')){e.preventDefault();e.stopPropagation();if(!S.chSel)arcView(sec,true);return}
+    if(T.closest('[data-chscx]')){e.preventDefault();e.stopPropagation();if(S.chSel)exitSel(sec);return}
+    if(T.closest('[data-chsall]')){e.preventDefault();e.stopPropagation();if(S.chSel)selAll(sec);return}
+    if(T.closest('.ms-hd .ms-bk')&&(S.chSel||S.chArc)){e.preventDefault();e.stopPropagation();if(S.chSel)exitSel(sec);else arcView(sec,false);return}
+    if(!S.chSel)return;
+    const a=T.closest('[data-chsa]');if(a){e.preventDefault();e.stopPropagation();if(!a.disabled)act(sec,a.dataset.chsa,a);return}
+    const r=T.closest('#chRows .ms-r[data-open^="chat:"]');if(r){e.preventDefault();e.stopPropagation();toggle(r);return}},true);
+  window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+    if(MN){e.preventDefault();e.stopPropagation();if(MN.pop.classList.contains('pf')&&window.chsMenuBack){chsMenuBack(MN.pop);return}closeMenu();return}
+    if(window.chStatus&&chStatus.isOpen&&chStatus.isOpen())return;
+    const sec=secC();if(!sec||S.stack[S.stack.length-1]!==sec)return;
+    if(document.getElementById('sheet')&&document.getElementById('sheet').classList.contains('on'))return;
+    if(S.chSel){e.preventDefault();e.stopPropagation();exitSel(sec);return}
+    if(S.chArc){e.preventDefault();e.stopPropagation();arcView(sec,false)}},true);
+  /* the ⋯ window's keys: Enter on Select, arrows stay inside */
+  document.addEventListener('keydown',e=>{if(!MN)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const b=MN.pop.querySelector('.cst-o');if(b)b.focus()}},true);
+
+  /* ===== v111: swipe a conversation to the left. A red Delete with its icon grows under the finger; let go after a short
+     drag and the line rests open with Archive (grey) and Delete (red); drag far and let go to delete (asked first). ===== */
+  I.trash='<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>';
+  I.unarc='<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/><path d="M12 12v6"/>';
+  const SWB=74,SWG=8,SWO=SWG*2+SWB*2,EZ='cubic-bezier(.32,.72,0,1)';
+  const ROWQ='#chRows .ms-r[data-open^="chat:"]';
+  let SW=null,GS=null,SWAL=false,swObs=null;
+  const rowAt=T=>T&&T.closest?T.closest(ROWQ):null;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const fullW=r=>{const p=r.closest('.ms-pg')||r.closest('section');return Math.round(r.getBoundingClientRect().right-p.getBoundingClientRect().left)};
+  const buzz=ms=>{try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(ms)}catch(e){}};
+  const sheetOn=()=>{const s=document.getElementById('sheet');return !!(s&&s.classList.contains('on'))};
+  const canSwipe=()=>!S.chSel&&!MN&&!sheetOn()&&!(window.chStatus&&chStatus.isOpen&&chStatus.isOpen());
+  function layOf(r){let l=r.querySelector(':scope>.chw');if(l)return l;
+    l=document.createElement('span');l.className='chw';l.setAttribute('aria-hidden','true');
+    l.innerHTML=`<span class="chw-b chw-ar"><span class="chw-in">${SV(S.chArc?I.unarc:I.arc)}<em>${S.chArc?'Unarchive':'Archive'}</em></span></span><span class="chw-b chw-dl"><span class="chw-in">${SV(I.trash)}<em>Delete</em></span></span>`;
+    r.appendChild(l);return l}
+  /* where the two buttons sit for a reveal d: the red one is held to the right edge, the grey one waits on its left */
+  function geo(m,d,g){
+    if(m==='two'){if(d<=SWO){const k=d/SWO;return{dW:SWB*k,aW:SWB*k,aR:(SWB+SWG)*k,aO:1,dO:1}}return{dW:d-SWB-2*SWG,aW:SWB,aR:d-SWB-SWG,aO:1,dO:1}}
+    if(m==='grey')return{dW:0,aW:Math.max(0,d-g),aR:0,aO:1,dO:0};
+    const w=Math.max(0,d-g);return{dW:w,aW:0,aR:w+g,aO:0,dO:1}}   /* grow / take: red alone */
+  function paint(s,d,dur){const r=s.row;s.d=d;const q=geo(s.mode,d,s.st==='full'?16:SWG);
+    const T=dur?`${dur}ms ${EZ}`:'';const soon=!dur&&performance.now()<s.tU;
+    r.style.transition=dur?`transform ${T}`:'none';r.style.transform=d?`translate3d(${-d}px,0,0)`:'translate3d(0,0,0)';
+    s.lay.style.transition=dur?`width ${T}`:'none';s.lay.style.width=d+'px';
+    const bt=dur?`width ${T},right ${T},opacity .2s ease`:soon?`width .22s ${EZ},right .22s ${EZ},opacity .18s ease`:'opacity .18s ease';
+    [[s.ar,q.aW,q.aO,q.aR],[s.dl,q.dW,q.dO,0]].forEach(([b,w,o,rt])=>{b.style.transition=bt;b.style.width=w+'px';b.style.right=rt+'px';b.style.opacity=o;
+      b.style.setProperty('--k',clamp((w-10)/34).toFixed(3));b.style.setProperty('--l',clamp((w-48)/16).toFixed(3))})}
+  function cleanup(s){if(SW===s)SW=null;const r=s.row;if(s.lay&&s.lay.parentNode)s.lay.remove();
+    r.style.transform='';r.style.transition='';r.style.height='';r.style.paddingTop='';r.style.paddingBottom='';r.classList.remove('chw-on')}
+  function begin(r,base){
+    if(!SW||SW.row!==r){if(SW)cleanup(SW);const l=layOf(r);SW={row:r,lay:l,ar:l.querySelector('.chw-ar'),dl:l.querySelector('.chw-dl'),d:0,tU:0}}
+    SW.st='drag';SW.base=base;SW.mode=base?'two':'grow';SW.arm=false;SW.fw=fullW(r);SW.lay.classList.remove('chw-arm');r.classList.add('chw-on')}
+  function swOpen(){const s=SW;if(!s)return;s.st='open';s.mode='two';s.arm=false;s.lay.classList.remove('chw-arm');paint(s,SWO,RM()?0:380)}
+  function swClose(fast){const s=SW;if(!s)return;SW=null;s.st='closing';
+    if(fast||RM()||!s.row.isConnected){cleanup(s);return}
+    paint(s,0,330);setTimeout(()=>{if(!(SW&&SW.row===s.row))cleanup(s)},350)}
+  /* far enough: the red takes the whole line, then the same question as Delete */
+  function commitDel(){const s=SW;if(!s)return;s.mode='take';s.st='full';s.kind='del';paint(s,s.fw,RM()?0:300);
+    const sec=s.row.closest('section');delSheet(sec,[sidOf(s.row)],false);if(PEND)PEND.sw=true;watchSheet()}
+  function commitArc(){const s=SW;if(!s)return;s.kind='arc';doArchive(s.row.closest('section'),[sidOf(s.row)],true)}
+  /* the question closed without deleting: the line comes back */
+  function watchSheet(){if(swObs)return;const sh=document.getElementById('sheet');if(!sh)return;
+    swObs=new MutationObserver(()=>{if(sh.classList.contains('on'))return;
+      setTimeout(()=>{if(SW&&SW.st==='full'&&!SW.dying&&!sheetOn()){SW.mode='take';swClose()}},40)});
+    swObs.observe(sh,{attributes:true,attributeFilter:['class']})}
+  /* Delete / Archive from the swipe: the coloured button fills the line, then the line folds away */
+  function swFold(sec,L,done){const s=SW;
+    if(!s||!s.row.isConnected||L.length!==1||sidOf(s.row)!==L[0]||RM()){if(s)cleanup(s);done();return}
+    s.dying=true;const r=s.row;
+    const go=()=>{r.style.height=r.offsetHeight+'px';r.style.transition=`height .3s ${EZ},padding .3s ${EZ}`;void r.offsetHeight;
+      s.lay.classList.add('chw-go');r.style.height='0px';r.style.paddingTop='0px';r.style.paddingBottom='0px';
+      setTimeout(()=>{if(SW===s)SW=null;done()},320)};
+    if(s.kind==='arc'){s.mode='grey';s.st='full';paint(s,s.fw,300);setTimeout(go,300)}else setTimeout(go,60)}
+
+  /* ---- the finger (window, capture: before the page's own swipe, which goes back) ---- */
+  window.addEventListener('pointerdown',e=>{if(e.button)return;SWAL=false;const T=e.target;
+    if(SW&&SW.st==='open'){const b=T.closest&&T.closest('.chw-b');if(b&&SW.lay.contains(b))return;
+      const o=rowAt(T);if(o!==SW.row){swClose();if(o){SWAL=true;setTimeout(()=>{try{window.cstLpEnd&&cstLpEnd()}catch(_){}},0)}}}   /* another line: it only closes; a button: it closes and the button works */
+    const r=rowAt(T);if(!r)return;
+    /* while selecting, a drag to the left on a line does nothing (it must not take the page back) */
+    if(S.chSel){GS={r,id:e.pointerId,x:e.clientX,y:e.clientY,dead:true,lock:false,base:0,h:[]};return}
+    if(!canSwipe()||(SW&&(SW.st==='full'||SW.dying)))return;
+    const base=SW&&SW.row===r&&SW.st==='open'?SWO:0;
+    GS={r,id:e.pointerId,x:e.clientX,y:e.clientY,x0:0,base,lock:false,h:[[performance.now(),e.clientX]]};
+    if(base)setTimeout(()=>{try{window.cstLpEnd&&cstLpEnd()}catch(_){}},0)},true);
+  window.addEventListener('pointermove',e=>{const g=GS;if(!g||e.pointerId!==g.id)return;
+    if(e.pointerType==='mouse'&&!e.buttons){GS=null;if(g.lock&&!g.dead)release(g,false);return}
+    const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.lock){
+      if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*.8){GS=null;return}
+      if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.2)return;
+      if(dx>0&&!g.base){GS=null;return}              /* to the right on a closed line: the page goes back, as before */
+      if(g.dead)g.lock=true;
+      else{if(!canSwipe()||!g.r.isConnected||fullW(g.r)<160){GS=null;return}   /* only a line that is on the screen */
+        g.lock=true;g.x0=e.clientX;try{window.cstLpEnd&&cstLpEnd()}catch(_){}
+        begin(g.r,g.base)}}
+    e.stopPropagation();if(e.cancelable)e.preventDefault();
+    if(g.dead)return;
+    const s=SW;if(!s||s.row!==g.r)return;
+    const n=performance.now();g.h.push([n,e.clientX]);while(g.h.length>2&&n-g.h[0][0]>100)g.h.shift();
+    let d=Math.max(0,g.base-(e.clientX-g.x0));if(d>s.fw)d=s.fw+(d-s.fw)*.22;
+    const T=Math.max(180,s.fw*.6);
+    if(!s.arm&&d>=T){s.arm=true;s.mode='take';s.tU=n+240;s.lay.classList.add('chw-arm');buzz(10)}
+    else if(s.arm&&d<T-24){s.arm=false;s.mode=g.base?'two':'grow';s.tU=n+240;s.lay.classList.remove('chw-arm')}
+    paint(s,d,0)},true);
+  window.addEventListener('touchmove',e=>{if(GS&&GS.lock){e.stopPropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false});
+  window.addEventListener('selectstart',e=>{if(GS&&GS.lock)e.preventDefault()},true);
+  function release(g,cancel){const s=SW;SWAL=true;if(!s||s.row!==g.r)return;
+    const a=g.h[0],b=g.h[g.h.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]),d=s.d;   /* v < 0: to the left */
+    if(cancel){g.base?swOpen():swClose();return}
+    if(s.arm){commitDel();return}
+    if(!g.base){if(v>.45||(d<36&&!(v<-.45&&d>14))){swClose();return}swOpen();return}
+    if(v>.35||d<SWO*.5){swClose();return}swOpen()}
+  const swUp=(e,cancel)=>{const g=GS;if(!g||e.pointerId!==g.id)return;GS=null;if(g.lock&&!g.dead)release(g,cancel)};
+  window.addEventListener('pointerup',e=>swUp(e,false),true);
+  window.addEventListener('pointercancel',e=>swUp(e,true),true);
+  /* taps: the buttons act; a tap on another line that only closed the open one (or a drag) opens nothing */
+  window.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+    if(SW&&SW.st==='open'){const b=T.closest('.chw-b');if(b&&SW.lay.contains(b)){e.preventDefault();e.stopPropagation();SWAL=false;if(b.classList.contains('chw-dl'))commitDel();else commitArc();return}}
+    if(SWAL){SWAL=false;if(rowAt(T)||T.closest('section[data-type=chats]')){e.preventDefault();e.stopPropagation()}return}
+    if(SW&&SW.st==='open'&&rowAt(T)===SW.row){e.preventDefault();e.stopPropagation();swClose()}},true);
+  /* scrolling the list closes the open line */
+  document.addEventListener('scroll',e=>{if(SW&&SW.st==='open'&&!GS&&e.target&&e.target.contains&&e.target!==document&&e.target.contains(SW.row))swClose()},true);
+  /* a new page, Select, or the list drawn again: nothing stays open */
+  const _cvS=chatsView;chatsView=function(){SW=null;GS=null;return _cvS.apply(this,arguments)};
+  const _esS=enterSel;enterSel=function(sec){if(SW)cleanup(SW);GS=null;return _esS.apply(this,arguments)};
+  const _rfS=chRefresh;chRefresh=function(){const r=_rfS.apply(this,arguments);if(SW&&!SW.row.isConnected&&!SW.dying)SW=null;return r};
+})();
+
+</script>
+<style id="v108">
+/* ===== v108 (2026-12-30): Messages — ⋯ → Filter › (your products slide in, inside the small window; choose one or more, All products to go back); the Offers tab ===== */
+
+/* ---- the ⋯ window: two pages side by side, the second slides in from the right; the height follows the page ---- */
+.cst-pop.chs-pop{width:248px}
+.cst-pop.chs-pop .chs-vp{overflow:hidden;transition:height .42s cubic-bezier(.32,.72,0,1)}
+.cst-pop.chs-pop .chs-tr{display:flex;align-items:flex-start;transition:transform .42s cubic-bezier(.32,.72,0,1)}
+.cst-pop.chs-pop .chs-pg{flex:0 0 100%;min-width:0;box-sizing:border-box;transition:opacity .26s ease}
+.cst-pop.chs-pop.pf .chs-tr{transform:translateX(-100%)}
+.cst-pop.chs-pop.pf .chs-p1,.cst-pop.chs-pop:not(.pf) .chs-p2{opacity:0}
+/* page 1: Filter with its arrow (and the product shown, if one is) */
+.cst-pop.chs-pop .chs-fl .chs-oc{flex:none;width:17px;height:17px;margin-inline-end:-3px;fill:none;stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cst-pop.chs-pop .chs-fl .chs-fv{flex:0 1 auto;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* page 2: back + "Your products", then the list */
+.cst-pop.chs-pop .chs-ph{display:flex;align-items:center;gap:4px;height:42px;padding:0 8px 0 0;margin:0 0 2px}
+.cst-pop.chs-pop .chs-ph b{font-size:15px;font-weight:600;letter-spacing:-.15px;color:var(--ink)}
+.cst-pop.chs-pop .chs-bk{flex:none;display:grid;place-items:center;width:36px;height:36px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.cst-pop.chs-pop .chs-bk svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.cst-pop.chs-pop .chs-bk:active,.cst-pop.chs-pop .chs-bk:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);outline:none}
+.cst-pop.chs-pop .chs-pl{max-height:var(--plh,360px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.cst-pop.chs-pop .chs-pl::-webkit-scrollbar{display:none}
+.cst-pop.chs-pop .chs-pr{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;min-width:0;margin:0;padding:7px 10px 7px 7px;border:0;border-radius:13px;background:none;box-shadow:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.cst-pop.chs-pop .chs-pr:active,.cst-pop.chs-pop .chs-pr:focus-visible{background:color-mix(in srgb,var(--ink) 5%,transparent);outline:none}
+html[data-theme=dark] .cst-pop.chs-pop .chs-pr:active,html[data-theme=dark] .cst-pop.chs-pop .chs-pr:focus-visible{background:rgba(255,255,255,.07)}
+.cst-pop.chs-pop.pf .chs-pr{animation:cstO .32s cubic-bezier(.3,1,.5,1) calc(var(--i,0) * 20ms + 80ms) both}
+.cst-pop.chs-pop .chs-pim{position:relative;flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.cst-pop.chs-pop .chs-pim>:is(img,svg){display:block;width:100%;height:100%;object-fit:cover}
+.cst-pop.chs-pop .chs-pim::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 9%,transparent)}
+.cst-pop.chs-pop .chs-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cst-pop.chs-pop .chs-pt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:500;line-height:18px;letter-spacing:-.1px}
+.cst-pop.chs-pop .chs-pt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:16px;color:var(--ink2)}
+.cst-pop.chs-pop .chs-pr.on .chs-pt b{font-weight:600}
+/* the choice: a circle on the right (the Select circle's look) — black with a check when chosen; All products first, a hairline under it */
+.cst-pop.chs-pop .chs-ck{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-inline-end:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 24%,transparent);transition:background .2s ease,box-shadow .2s ease}
+html[data-theme=dark] .cst-pop.chs-pop .chs-ck{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 32%,transparent)}
+.cst-pop.chs-pop .chs-ck svg{width:15px;height:15px;fill:none;stroke:var(--bg);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .24s cubic-bezier(.4,0,.2,1)}
+.cst-pop.chs-pop .chs-pr.on .chs-ck{background:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cst-pop.chs-pop .chs-pr.on .chs-ck svg{stroke-dashoffset:0;transition-delay:.04s}
+.cst-pop.chs-pop .chs-ck.chs-pop1{animation:chsPop .34s cubic-bezier(.3,1.5,.5,1)}
+/* All products: one line, its icon on its own (no tile), in the photos' column so the names line up */
+.cst-pop.chs-pop .chs-pa{min-height:48px}
+.cst-pop.chs-pop .chs-pai{display:grid;place-items:center;height:24px;background:none;border-radius:0;color:var(--ink)}
+.cst-pop.chs-pop .chs-pai::after{display:none}
+.cst-pop.chs-pop .chs-pai svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cst-pop.chs-pop .chs-phr{height:.5px;margin:3px 10px 3px 58px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.cst-pop.chs-pop .chs-fl .chs-fv:empty{display:none}
+.cst-pop.chs-pop .chs-pe{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 14px 18px;text-align:center}
+.cst-pop.chs-pop .chs-pe svg{width:30px;height:30px;margin-bottom:8px;fill:none;stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cst-pop.chs-pop .chs-pe b{font-size:14.5px;font-weight:600;color:var(--ink)}
+.cst-pop.chs-pop .chs-pe small{font-size:12.5px;line-height:17px;color:var(--ink2)}
+
+html body section[data-type=chats] .chs-pfe .chs-pfi{display:block;width:56px;height:56px;margin-bottom:14px;border-radius:14px;overflow:hidden;background:var(--fill)}
+html body section[data-type=chats] .chs-pfe .chs-pfi>:is(img,svg){display:block;width:100%;height:100%;object-fit:cover}
+html body section[data-type=chats] .chs-pfe .chs-pfi.chs-pfm{display:grid;place-items:center}
+html body section[data-type=chats] .chs-pfe .chs-pfi.chs-pfm>svg{width:28px;height:28px;fill:none;stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html body section[data-type=chats] .chs-pfe .chs-pfx{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:0;min-height:0;margin:18px 0 0;padding:0 18px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);box-shadow:none;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+html body section[data-type=chats] .chs-pfe .chs-pfx:active{transform:scale(.96)}
+/* ---- ⋯ while a product choice is on: a small dot at its corner ---- */
+html body section[data-type=chats] .ms-hd .chs-more::after{content:"";position:absolute;top:5px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg);opacity:0;transform:scale(.3);transition:opacity .2s ease,transform .32s cubic-bezier(.3,1.5,.5,1)}
+html body section[data-type=chats] .ms-hd .chs-more.chs-fon::after{opacity:1;transform:none}
+
+/* ---- the Offers tab: the tag icon (ink), in the tab, the window and the empty page ---- */
+html body section[data-type=chats] .cst-c .cst-ti{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.cst-pop .cst-ti{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+html body section[data-type=chats] .cst-emo .cst-ti{width:44px;height:44px;margin-bottom:14px;fill:none;stroke:color-mix(in srgb,var(--ink) 42%,transparent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:reduce){.cst-pop.chs-pop :is(.chs-vp,.chs-tr,.chs-pg,.chs-ck,.chs-ck svg){transition:none}.cst-pop.chs-pop.pf .chs-pr,.cst-pop.chs-pop .chs-ck.chs-pop1{animation:none}html body section[data-type=chats] .ms-hd .chs-more::after{transition:none}}
+
+</style>
+<script id="v108-js">
+/* ===== v108: Messages — ⋯ → "Filter ›" slides in a page of your products (choose one, two or more: only their conversations;
+   the choice is marked in that page, All products goes back; a dot on ⋯ while it is on); the Offers tab shows only the conversations where an offer was made, each with its latest offer. ===== */
+(function(){
+  if(typeof chList!=='function'||typeof chItems!=='function')return;
+  const SV=(d,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I={
+    sel:'<circle cx="12" cy="12" r="9.25"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1"/>',
+    flt:'<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+    chev:'<path d="m9 18 6-6-6-6"/>',back:'<path d="m15 18-6-6 6-6"/>',
+    ck:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',x:'<path d="M7 7l10 10M17 7 7 17"/>',
+    grid:'<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>',
+    box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>'};
+  const prod=id=>DB.products.find(p=>p.id===id);
+  const offersOf=sid=>{try{return window.blexHub?blexHub.offers().filter(o=>o.chat===sid):[]}catch(e){return []}};
+  const msgs=sid=>{try{return chatMsgs(sid)}catch(e){return []}};
+  const RX={of:/^Offer for .+: ([^:]+)$/,acc:/^I accept your offer of (.+?)\.?$/,rej:/^I can.t accept (.+?)\.?$/,cnt:/^I can do (.+?)\.?$/};
+  const OST={pending:'Waiting',accepted:'Accepted',rejected:'Declined',countered:'Countered'};
+
+  /* ---- offers: the latest one in a conversation, written for the line under the name ---- */
+  function lastOffer(x){const sid=String(x.c.sid);let b=null;
+    const put=(ts,t,slack)=>{ts=ts||0;if(!b||ts>=b.ts-(slack||0))b={ts:Math.max(ts,b?b.ts:0),t}};
+    msgs(sid).forEach(m=>{const t=m.text||'',me=m.from==='me';let r;
+      if(m.so)put(m.ts,(me?'You: ':'')+'Special offer · '+money(m.so.pr));
+      else if(r=t.match(RX.of))put(m.ts,(me?'You offered ':'Offered ')+r[1]);
+      else if(r=t.match(RX.acc))put(m.ts,me?'You accepted '+r[1]:'Offer accepted · '+r[1]);
+      else if(r=t.match(RX.rej))put(m.ts,me?'You declined '+r[1]:'Offer declined · '+r[1]);
+      else if(r=t.match(RX.cnt))put(m.ts,(me?'You countered · ':'Counter offer · ')+r[1])});
+    /* an offer kept by the app (with its state) wins over the line written when it was sent */
+    offersOf(sid).forEach(o=>{const p=prod(o.pid),mine=!p||p.seller!==DB.me.id,st=OST[o.status]||'';put(o.at,(mine?'You offered ':'Offered ')+money(o.amount)+(st?' · '+st:''),5000)});
+    return b}
+  window.chHasOffer=x=>!!(x&&x.c&&lastOffer(x));
+  /* the Offers tab: each line shows its latest offer and when */
+  const _cl=chList;chList=function(items){const h=_cl.apply(this,arguments);if(S.cstF!=='offers')return h;
+    const by={};(items||[]).forEach(x=>{if(x&&x.c)by[String(x.c.sid)]=x});
+    const t=document.createElement('template');t.innerHTML=h;
+    t.content.querySelectorAll('.ms-r[data-open^="chat:"]').forEach(r=>{const x=by[(r.dataset.open||'').slice(5)];if(!x)return;const o=lastOffer(x);if(!o)return;
+      const mt=r.querySelector('.ms-mt'),tm=r.querySelector('.ms-tm');if(mt)mt.textContent=o.t;if(tm&&o.ts)try{tm.textContent='· '+chClock(o.ts)}catch(e){}});
+    return t.innerHTML};
+
+  /* ---- products: a conversation is about a product if it talked about it, ordered it, or made an offer on it ---- */
+  window.chAbout=(x,pid)=>{if(!x||!x.c||!pid)return false;if(x.p&&x.p.id===pid)return true;const sid=String(x.c.sid);
+    if((x.c.orders||[]).some(r=>r&&r.p&&r.p.id===pid))return true;
+    if(offersOf(sid).some(o=>o.pid===pid))return true;
+    return msgs(sid).some(m=>m.pid===pid||(m.so&&m.so.pid===pid))};
+  const mine=()=>{let L=[];try{L=myProducts().filter(p=>!window.asOwn||asOwn(p)===(S.as||null))}catch(e){}return L};
+  const PF=()=>Array.isArray(S.chPF)?S.chPF:(S.chPF=[]);
+  const CIRC=`<i class="chs-ck" aria-hidden="true">${SV(I.ck)}</i>`;
+  /* ---- the products page: All products, then your products; tap to choose one, two or more; the circle marks the choice ---- */
+  function prodList(){let C=[];try{C=chItems()}catch(e){}const cur=PF();
+    const L=mine().map((p,i)=>{const cs=C.filter(x=>chAbout(x,p.id));return {p,i,n:cs.length,ts:cs.reduce((a,x)=>Math.max(a,(x.last&&x.last.ts)||0),0)}});
+    if(!L.length)return `<div class="chs-pe">${SV(I.box)}<b>No products yet</b><small>The products you publish show here.</small></div>`;
+    /* with conversations first (latest first), then the rest; sold or hidden ones last */
+    L.sort((a,b)=>(b.n>0)-(a.n>0)||b.ts-a.ts||((a.p.sold||a.p.hidden)?1:0)-((b.p.sold||b.p.hidden)?1:0)||b.i-a.i);
+    const all=!cur.length;
+    return `<button type="button" role="menuitemradio" aria-checked="${all}" class="chs-pr chs-pa${all?' on':''}" data-chspa style="--i:0"><span class="chs-pim chs-pai">${SV(I.grid)}</span><span class="chs-pt"><b>All products</b></span>${CIRC}</button><div class="chs-phr" aria-hidden="true"></div>`+
+      L.map(({p,n},i)=>{const on=cur.includes(p.id);
+      return `<button type="button" role="menuitemcheckbox" aria-checked="${on}" class="chs-pr${on?' on':''}" data-chspf="${esc(p.id)}" style="--i:${i+1}"><span class="chs-pim">${pimg(p)}</span><span class="chs-pt"><b>${esc(p.name)}</b><small>${money(p.price)}${p.sold?' · Sold':p.hidden?' · Hidden':''}${n?' · '+n+' chat'+(n>1?'s':''):p.sold||p.hidden?'':' · No chats'}</small></span>${CIRC}</button>`}).join('')}
+  /* what Filter says on page 1 */
+  const fLabel=()=>{const c=PF().filter(prod);return !c.length?'':c.length===1?prod(c[0]).name:c.length+' products'};
+
+  /* ---- the ⋯ window: page 1 Select + Filter ›, page 2 your products (slides in from the right) ---- */
+  window.chsMenuHTML=sec=>{const arc=!!S.chArc,fl=fLabel();
+    const p1=`<div class="chs-pg chs-p1"><button type="button" role="menuitem" class="cst-o" data-chsmo="sel" style="--i:0">${SV(I.sel,'chs-oi')}<span class="cst-l">Select</span></button>`+
+      (arc?'':`<button type="button" role="menuitem" class="cst-o chs-fl" data-chsmo="flt" aria-haspopup="menu" style="--i:1">${SV(I.flt,'chs-oi')}<span class="cst-l">Filter</span><em class="chs-fv">${esc(fl)}</em>${SV(I.chev,'chs-oc')}</button>`)+`</div>`;
+    const p2=arc?'':`<div class="chs-pg chs-p2" aria-hidden="true"><div class="chs-ph"><button type="button" class="chs-bk" data-chsmb aria-label="Back">${SV(I.back)}</button><b>Your products</b></div><div class="chs-pl" role="group" aria-label="Your products">${prodList()}</div></div>`;
+    return `<div class="chs-vp"><div class="chs-tr">${p1}${p2}</div></div>`};
+  window.chsMenuInit=pop=>{const vp=pop.querySelector('.chs-vp'),p1=pop.querySelector('.chs-p1'),p2=pop.querySelector('.chs-p2');if(!vp||!p1)return;
+    vp.style.height=p1.offsetHeight+'px';if(p2)p2.inert=true};
+  function flip(pop,to2){const vp=pop.querySelector('.chs-vp'),p1=pop.querySelector('.chs-p1'),p2=pop.querySelector('.chs-p2');if(!vp||!p1||!p2)return;
+    if(to2){const sec=pop.closest('section'),sr=sec.getBoundingClientRect(),pr=pop.getBoundingClientRect(),ph=p2.querySelector('.chs-ph');
+      const bot=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bot'))||0;
+      p2.style.setProperty('--plh',Math.max(170,Math.min(392,sr.bottom-pr.top-28-bot-(ph?ph.offsetHeight:40)-12))+'px')}
+    vp.style.height=(to2?p2:p1).offsetHeight+'px';pop.classList.toggle('pf',to2);
+    p1.inert=to2;p2.inert=!to2;p1.setAttribute('aria-hidden',String(to2));p2.setAttribute('aria-hidden',String(!to2));
+    if(to2){const l=p2.querySelector('.chs-pl'),o=l&&l.querySelector('.chs-pr.on:not(.chs-pa)');if(l&&o&&o.offsetTop+o.offsetHeight>l.clientHeight)l.scrollTop=Math.max(0,o.offsetTop-l.clientHeight/2)}
+    try{pop.focus({preventScroll:true})}catch(e){}}
+
+  /* ---- the choice shows at once in the list behind; the ⋯ gets a small dot while a choice is on ---- */
+  function dot(sec){const b=sec&&sec.querySelector('[data-chsm]');if(!b)return;const on=PF().length>0;b.classList.toggle('chs-fon',on);b.setAttribute('aria-label',on?'More, filtered by product':'More')}
+  function marks(pop){const cur=PF();
+    pop.querySelectorAll('.chs-pr[data-chspf]').forEach(r=>{const on=cur.includes(r.dataset.chspf);r.classList.toggle('on',on);r.setAttribute('aria-checked',String(on))});
+    const a=pop.querySelector('.chs-pa');if(a){a.classList.toggle('on',!cur.length);a.setAttribute('aria-checked',String(!cur.length))}
+    const v=pop.querySelector('.chs-fv');if(v)v.textContent=fLabel()}
+  function applyPF(sec,pop){S.chPF=PF().filter(prod);try{chStatus.applyF(sec)}catch(e){}
+    if(pop)marks(pop);dot(sec);
+    const pg=sec&&sec.querySelector('.ms-pg');if(pg&&pg.scrollTop>0)pg.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  window.chPFEmpty=()=>{const c=PF().filter(prod),one=c.length===1?prod(c[0]):null;
+    return `<div class="cst-emp chs-pfe"><span class="chs-pfi${one?'':' chs-pfm'}">${one?pimg(one):SV(I.box)}</span><b>${one?'No messages about this product':'No messages about these products'}</b><p>${one?`When a buyer writes to you about “${esc(one.name)}”, the conversation shows here.`:'When a buyer writes to you about one of them, the conversation shows here.'}</p><button type="button" class="chs-pfx" data-chspfx>Show all products</button></div>`};
+
+  window.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+    const x=T.closest('section[data-type=chats] [data-chspfx]');if(x){e.preventDefault();e.stopPropagation();S.chPF=[];applyPF(x.closest('section'),null);return}
+    const pop=T.closest('.chs-pop');if(!pop)return;const sec=pop.closest('section');
+    if(T.closest('[data-chsmo="flt"]')){e.preventDefault();e.stopPropagation();flip(pop,true);return}
+    if(T.closest('[data-chsmb]')){e.preventDefault();e.stopPropagation();flip(pop,false);return}
+    if(T.closest('[data-chspa]')){e.preventDefault();e.stopPropagation();if(PF().length){S.chPF=[];applyPF(sec,pop)}return}
+    const r=T.closest('[data-chspf]');if(!r)return;e.preventDefault();e.stopPropagation();
+    const pid=r.dataset.chspf,cur=PF();S.chPF=cur.includes(pid)?cur.filter(y=>y!==pid):cur.concat(pid);
+    if(S.chPF.includes(pid)){const c=r.querySelector('.chs-ck');if(c){c.classList.remove('chs-pop1');void c.offsetWidth;c.classList.add('chs-pop1')}}
+    applyPF(sec,pop)},true);
+  /* in the products page, Escape goes back to the first page (v107's Escape asks for it) */
+  window.chsMenuBack=pop=>flip(pop,false);
+})();
+
+</script>
+<style id="v106">
+/* ===== v106 (2026-12-29): a feed video can be posted alone, without a product ===== */
+/* New feed sheet: "Video only" first, then "Or link one of your products" and the list */
+html body #sheet .ksh.fsx .fsx-g .ksh-r{gap:14px;min-height:68px}
+html body #sheet .ksh.fsx .fsx-g .ksh-r::after{display:none}
+html body #sheet .ksh .ksh-r>span.ksh-th.fsx-ic{display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body #sheet .ksh .ksh-th.fsx-ic>svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.78;stroke-linecap:round;stroke-linejoin:round}
+html body #sheet .ksh .fsx-lb{position:relative;margin:0;padding:18px 18.5px 6px;font-size:14px;font-weight:600;line-height:18px;letter-spacing:-.1px;color:var(--ink2);text-align:start}
+html body #sheet .ksh .fsx-lb::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+html body #sheet .ksh .fsx-no{position:relative;margin:0;padding:18px 28px 8px;font-size:14px;line-height:19px;color:var(--ink2);text-align:center}
+html body #sheet .ksh .fsx-no::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+html body #sheet .ksh .fsx-no button{display:inline;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-weight:650;color:var(--ink);cursor:pointer}
+/* New feed page: the account the video is posted as, in place of the linked product */
+html body .fp .fp-r.fsx-who .th{border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+html body .fp .fp-r.fsx-who .th>.ic{width:20px;height:20px;color:var(--ink2)}
+/* Button on the video: two choices (Button, None) when there is no product */
+html body #cte .cte-ks:not(:has(.cte-k:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* the video: your photo in the round */
+html body .reel .rv-id .av3>img.fsx-me{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+</style>
+<script id="v106-js">
+/* ===== v106 (2026-12-29): a feed video can be posted alone, without a product.
+   New feed sheet: "Video only" opens the gallery straight away. The New feed page shows the account instead of a
+   linked product; Button on the video offers Button (niche or chat) or None. Shared: in a niche the video belongs to
+   the niche (ref niche); in your profile it is your own (ref ['solo', id], by = you). ===== */
+(function(){
+  const mePic=()=>{const i=document.querySelector('#dkAv img');return i&&i.getAttribute('src')?i.src:''};
+  window.fdMePic=mePic;
+  /* your name as the Profile shows it */
+  const meName=()=>{try{const u=typeof AUTH!=='undefined'&&AUTH.user,m=meGet();return (u&&u.name)||[m.fn,m.ln].filter(Boolean).join(' ')||DB.me.name||'You'}catch(e){return DB.me.name||'You'}};
+  window.fdMeName=meName;
+
+  /* 1. "Video only": the phone gallery, then the editor, like a product video */
+  function fdSolo(){
+    if(ED.active()){ED.expand();return}
+    if(document.getElementById('fp'))return;
+    const as=S.as||null;
+    const f=document.createElement('input');f.type='file';f.accept='video/*';f.style.display='none';document.body.appendChild(f);
+    const gone=()=>setTimeout(()=>f.remove(),400);
+    f.onchange=()=>{const file=f.files[0];gone();if(!file)return;
+      pickMedia(file,{max:300},m=>{FDR={pid:null,solo:true,as,res:null,cap:'',cover:null,auto:true};feedEdit(FDR,{media:m})})};
+    f.addEventListener('cancel',gone);
+    f.click()}
+  window.fdSolo=fdSolo;
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#sheet [data-fsolo]');if(!t)return;
+    e.preventDefault();e.stopPropagation();closeSheet();setTimeout(()=>{try{fdSolo()}catch(err){console.error(err)}},60)},true);
+
+  /* 2. the New feed page: who posts it, in place of the linked product */
+  window.fdSoloRow=D=>{const n=D&&D.as?DB.niches.find(x=>x.id===D.as):null,pic=mePic();
+    const av=n?(typeof vxAv==='function'?vxAv(n):''):pic?`<img src="${pic}" alt="">`:ic('user','sm');
+    return `<div class="fp-r fsx-who"><span class="th">${av}</span><span class="ti"><b dir="auto">${esc(n?n.name:meName())}</b><span class="s">Video only · No product linked</span></span></div>`};
+
+  /* 3. Share: the page shrinks into the card at the top, as for a product video */
+  const _fsh=feedShare;
+  feedShare=async function(D){
+    if(!D||!D.solo)return _fsh.apply(this,arguments);
+    const r=D.res;if(!r)return;
+    const go=document.getElementById('fpGo');if(go&&go.disabled)return;if(go)go.disabled=true;
+    document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+    if(!D.cover){try{const c=await fdAutoCover(D);if(c)D.cover=c}catch(_){}}
+    const fp=document.getElementById('fp'),im=fp&&fp.querySelector('#fpImg'),dur=Math.round(r.media.dur||0);
+    const n=D.as?DB.niches.find(x=>x.id===D.as&&x.seller===DB.me.id):null,who=n?n.name:meName();
+    const cap=(D.cap||'').trim(),line=cap.split('\n')[0].trim(),id='v'+Date.now().toString(36);
+    /* spots stay only when they open one of your products */
+    const tags=fdTags(r).filter(t=>t.ref&&TAG.target(t)).map(t=>{const c=JSON.parse(JSON.stringify(t));delete c.id;return c});
+    const v={id,ref:n?['niche',n.id]:['solo',id],by:DB.me.id,solo:true,title:line?line.slice(0,60):who,text:cap,likes:'0',mine:true,at:Date.now(),media:r.media};
+    if(D.cover)v.cover=D.cover.url;if(tags.length)v.tags=tags;
+    if(D.cta&&D.cta.k==='btn')v.cta=JSON.parse(JSON.stringify(D.cta));
+    const job=pubStart({name:who,price:0,photos:[{url:D.cover?D.cover.url:''}]},{
+      el:fp,ph:im&&!im.hidden?im:null,t:'Sharing to Feed',ok:'Shared',sub:'Video only · 0:'+String(dur).padStart(2,'0'),
+      drop:()=>['fp','fc'].forEach(k=>{const x=document.getElementById(k);x&&x.remove()}),
+      banner:()=>({title:'Your video is in Feed',body:cap||who,onTap:()=>{openSide(false);showReel(v.id)}}),
+      open:()=>showReel(v.id)});
+    ED.free(r,new Set([r.media.url]));D.res=null;if(FDR===D)FDR=null;
+    job.done({id:v.id},()=>{DB.videos.unshift(v);try{mgRefresh()}catch(e){}try{refreshFeed(true)}catch(e){}})};
+
+  /* 4. its link is the video's own */
+  const _vu=vxUrl;
+  vxUrl=function(v){return v&&v.ref&&v.ref[0]==='solo'?LINK_BASE+'v/'+v.id:_vu.apply(this,arguments)};
+})();
+</script>
+<style id="v109">
+/* ===== v109 (2026-12-30): New feed asks first — link a product to this video, or the video only ===== */
+/* the question: the Feed icon in a soft circle, a title, one line, then two buttons (the Delete-message sheet's buttons) */
+html body #sheet .ksh.fsq .fsq-b{display:flex;flex-direction:column;align-items:center;padding:24px 30px 6px;text-align:center}
+html body #sheet .ksh.fsq .fsq-ic{display:grid;place-items:center;width:58px;height:58px;margin-bottom:14px;border-radius:50%;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+html body #sheet .ksh.fsq .fsq-ic>svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body #sheet .ksh.fsq .fsq-t{font-size:18px;font-weight:650;line-height:23px;letter-spacing:-.2px;color:var(--ink)}
+html body #sheet .ksh.fsq .fsq-p{margin:6px 0 0;font-size:14.5px;line-height:20px;color:var(--ink2)}
+html body #sheet .ksh .fsq-a{display:flex;flex-direction:column;gap:8px;padding:18px 16px 6px}
+html body #sheet .ksh .fsq-a button{height:50px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:14px;box-shadow:none;font:inherit;font-size:16px;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+html body #sheet .ksh .fsq-a button:active{transform:scale(.98)}
+html body #sheet .ksh .fsq-a .fsq-go{background:var(--ink);color:var(--bg)}
+html body #sheet .ksh .fsq-a .fsq-no{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+/* Choose a product: a back arrow beside the title */
+html body #sheet .ksh.fsp .fsp-h{position:relative}
+html body #sheet .ksh.fsp .fsp-bk{position:absolute;left:8px;top:50%;z-index:1;display:grid;place-items:center;width:40px;height:40px;min-width:0;min-height:0;margin:-20px 0 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #sheet .ksh.fsp .fsp-bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+html body #sheet .ksh.fsp .fsp-bk:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body #sheet .ksh .fsx-no.fsp-no::before{display:none}
+html body #sheet .ksh .fsx-no.fsp-no{padding-top:22px}
+/* the products slide in from the right; back slides the question in from the left */
+html body #sheet .ksh.fsp>:not(.ksh-gr){animation:fsqIn .36s cubic-bezier(.32,.72,0,1) both}
+html body #sheet .ksh.fsq.fsx-bk>:not(.ksh-gr){animation:fsqBk .36s cubic-bezier(.32,.72,0,1) both}
+@keyframes fsqIn{from{opacity:0;transform:translateX(28px)}}
+@keyframes fsqBk{from{opacity:0;transform:translateX(-28px)}}
+@media (prefers-reduced-motion:reduce){html body #sheet .ksh:is(.fsp,.fsq.fsx-bk)>:not(.ksh-gr){animation:none}}
+
+</style>
+<style id="v110">
+/* ===== v110 (2026-12-30): New feed in one tap; a tidier New feed page (cover beside the caption, one-line options, an optional
+   "Link a product"); Feed in the chat's + and its card in the conversation ===== */
+
+/* ---- New feed page: the cover on the left, the caption beside it ---- */
+html body #fp .fp-s{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"cv cap" "ls ls";column-gap:14px;align-content:start;padding:16px 16px 28px}
+html body #fp .fp-cv{grid-area:cv;width:104px;margin:0;border-radius:12px;box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 12%,transparent)}
+html body #fp .fp-du{top:6px;right:6px;padding:2px 6px;border-radius:7px;font-size:10.5px}
+html body #fp .fp-ec{bottom:7px;padding:5px 9px;border-radius:11px;font-size:11.5px}
+html body #fp .fp-c{grid-area:cap;display:flex;flex-direction:column;min-width:0;padding:2px 0 0}
+html body #fp .fp-ta{flex:1;min-height:150px;padding:0 0 22px;font-size:16px;line-height:1.42}
+html body #fp .fp-n{right:0;bottom:0}
+/* ---- the options: one line each — icon, name, value on the right, arrow ---- */
+html body #fp .fp-l{grid-area:ls;margin:24px -16px 0;border-top:.5px solid var(--line)}
+html body #fp .fp-l .fp-r{gap:14px;min-height:56px;padding:0 16px;border-bottom:.5px solid var(--line)}
+html body #fp .fp-l .fp-r .th.ico{width:24px;height:24px;border-radius:0;background:none;overflow:visible}
+html body #fp .fp-l .fp-r .th.ico :is(.ic,svg){width:22px;height:22px}
+html body #fp .fp-l .fp-r .ti{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+html body #fp .fp-l .fp-r .ti b{flex:none;font-size:16px;font-weight:500;letter-spacing:-.1px}
+html body #fp .fp-l .fp-r .ti .s{flex:1 1 auto;min-width:0;margin:0;font-size:15px;line-height:20px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:end}
+html body #fp .fp-l .fp-r>.ic{margin-inline-start:-4px}
+/* Link a product, once linked: the product's photo, its name and price, an x to take it off */
+html body #fp .fp-l .fp-lk.on{gap:4px;padding:0 6px 0 16px}
+html body #fp .fp-lk .fp-lkb{flex:1;display:flex;align-items:center;gap:12px;min-width:0;height:60px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #fp .fp-lk .fp-lkb .th{flex:none;width:38px;height:38px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+html body #fp .fp-lk .fp-lkb .th>*{display:block;width:100%;height:100%;object-fit:cover}
+html body #fp .fp-lk .fp-lkb .ti{flex:1}
+html body #fp .fp-lk .fp-lkb .ti b{flex:0 1 auto;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #fp .fp-lk .fp-lkb .ti .s{flex:none;color:var(--ink);font-weight:600}
+html body #fp .fp-lk .fp-lkx{flex:none;display:grid;place-items:center;width:40px;height:40px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #fp .fp-lk .fp-lkx svg{width:18px;height:18px}
+html body #fp .fp-lk .fp-lkx:active{background:var(--line)}
+html body #fp .fp-l .fp-lk.on:active{background:none}
+/* who shares it, small above Share */
+html body #fp .fp-f .fp-as{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px;font-size:13px;line-height:18px;color:var(--ink2)}
+html body #fp .fp-f .fp-as b{font-weight:600;color:var(--ink)}
+html body #fp .fp-f .fp-asv{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--ink) 7%,var(--bg));color:var(--ink2)}
+html body #fp .fp-f .fp-asv>:is(img,span,svg){display:block;width:100%;height:100%;object-fit:cover}
+html body #fp .fp-f .fp-asv>svg{width:13px;height:13px}
+
+/* ---- Link a product: a panel that rises inside the page ---- */
+html body #fp .fpk{position:absolute;inset:0;z-index:20}
+html body #fp .fpk-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity .28s ease}
+html body #fp .fpk-p{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:78%;padding:0 0 calc(10px + var(--bot,0px));border-radius:24px 24px 0 0;background:var(--card);box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,0,1);outline:none}
+html body #fp .fpk.on .fpk-bg{opacity:1}
+html body #fp .fpk.on .fpk-p{transform:none}
+html body #fp .fpk-gr{display:block;width:36px;height:5px;margin:8px auto 0;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+html body #fp .fpk-h{padding:14px 20px 12px;text-align:center;border-bottom:1px solid color-mix(in srgb,var(--ink) 5%,transparent)}
+html body #fp .fpk-h h3{margin:0;font-size:18px;font-weight:700;line-height:22px;color:var(--ink)}
+html body #fp .fpk-h p{margin:4px 0 0;font-size:14px;line-height:19px;color:var(--ink2)}
+html body #fp .fpk-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 0}
+html body #fp .fpk-r{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;margin:0;padding:0 18px;border:0;background:none;box-shadow:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #fp .fpk-r:active{background:var(--line)}
+html body #fp .fpk-th{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+html body #fp .fpk-th>*{display:block;width:100%;height:100%;object-fit:cover}
+html body #fp .fpk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #fp .fpk-t b{font-size:16px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #fp .fpk-t small{font-size:14px;line-height:18px;color:var(--ink2)}
+html body #fp .fpk-r.on .fpk-t b{font-weight:600}
+html body #fp .fpk-ck{flex:none;width:20px;height:20px;color:var(--ink)}
+html body #fp .fpk-cv{flex:none;width:16px;height:16px;color:color-mix(in srgb,var(--ink) 30%,transparent)}
+html body #fp .fpk-no{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 30px 22px;text-align:center}
+html body #fp .fpk-no svg{width:32px;height:32px;margin-bottom:8px;color:color-mix(in srgb,var(--ink) 40%,transparent)}
+html body #fp .fpk-no b{font-size:16px;font-weight:600;color:var(--ink)}
+html body #fp .fpk-no span{font-size:14px;line-height:19px;color:var(--ink2)}
+html body #fp .fpk-rm{flex:none;height:48px;margin:6px 16px 0;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none;color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+
+/* ---- the chat's + → Feed: your videos, three across; one is chosen with its circle ---- */
+html body #sheet .ksh.cpx-sh .fvs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-height:min(46vh,400px);margin:2px 16px 0;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;scrollbar-width:none}
+html body #sheet .ksh.cpx-sh .fvs-g::-webkit-scrollbar{display:none}
+html body #sheet .ksh.cpx-sh .fvs-t{position:relative;display:block;aspect-ratio:9/16;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#15171d;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #sheet .ksh.cpx-sh .fvs-t>:is(img,video,svg){display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .2s ease}
+html body #sheet .ksh.cpx-sh .fvs-t::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--ink);transition:box-shadow .15s ease;pointer-events:none}
+html body #sheet .ksh.cpx-sh .fvs-t.on::after{box-shadow:inset 0 0 0 3px var(--ink)}
+html body #sheet .ksh.cpx-sh .fvs-ck{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.3);color:transparent;transition:background .15s,color .15s,transform .2s cubic-bezier(.3,1.5,.5,1)}
+html body #sheet .ksh.cpx-sh .fvs-ck svg{width:12px;height:12px}
+html body #sheet .ksh.cpx-sh .fvs-t.on .fvs-ck{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:scale(1.06)}
+html body #sheet .ksh.cpx-sh .fvs-go{margin-top:14px}
+
+/* ---- the Feed card in the conversation (the product card's frame) ---- */
+html body section[data-type=chat] .mr.k-fv{max-width:86%}
+html body section[data-type=chat] .prc.fvc{width:228px}
+html body section[data-type=chat] .prc.fvc .prc-im{aspect-ratio:3/4;background:#15171d}
+html body section[data-type=chat] .prc.fvc .prc-im>video{display:block;width:100%;height:100%;object-fit:cover}
+html body section[data-type=chat] .prc.fvc .fvc-pl{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(10,11,15,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;pointer-events:none}
+html body section[data-type=chat] .prc.fvc .fvc-pl svg{width:20px;height:20px;margin-left:3px}
+html body section[data-type=chat] .prc.fvc .prc-t:empty{display:none}
+html body section[data-type=chat] .prc.fvc .prc-t b{font-weight:500}
+
+@media (prefers-reduced-motion:reduce){html body #fp :is(.fpk-bg,.fpk-p){transition:none}}
+
+</style>
+<script id="v110-js">
+/* ===== v110: New feed in one tap — the product is a second, optional choice on the New feed page;
+   the chat's + can send one of your Feed videos, shown as a card that opens it. ===== */
+(function(){
+  const SV=(d,c,sw)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I={
+    bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    x:'<path d="M18 6 6 18M6 6l12 12"/>',chevR:'<path d="m9 18 6-6-6-6"/>',chevL:'<path d="m15 18-6-6 6-6"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+    feed:'<rect x="4.5" y="2.5" width="15" height="19" rx="4.5"/><path d="M10.3 9v6l4.7-3z"/>',
+    play:'<path d="M7 5.1v13.8a1.1 1.1 0 0 0 1.66.95l11.3-6.9a1.1 1.1 0 0 0 0-1.9L8.66 4.15A1.1 1.1 0 0 0 7 5.1z"/>'};
+  const prod=id=>DB.products.find(p=>p.id===id);
+  const nicheOf=id=>id?DB.niches.find(n=>n.id===id)||null:null;
+  /* the account a draft belongs to: the linked product's (your profile or one of your niches), else the one it was started in */
+  const acct=(D,p)=>p?(window.asOwn?asOwn(p):null):(D&&D.as)||null;
+  const ownLive=(p,a)=>p&&p.seller===DB.me.id&&!p.sold&&!p.hidden&&(!window.asOwn||asOwn(p)===(a||null));
+
+  /* ================= the New feed page ================= */
+  /* Link a product: one line, "Optional"; once linked, the product with an x to take it off */
+  window.fpLinkRow=(D,p)=>p
+    ?`<div class="fp-r fp-lk on"><button type="button" class="fp-lkb" data-fp="link" aria-label="Linked product: ${esc(p.name)}, ${money(p.price)}. Change it"><span class="th">${pimg(p)}</span><span class="ti"><b dir="auto">${esc(p.name)}</b><span class="s">${money(p.price)}</span></span></button><button type="button" class="fp-lkx" data-fp="unlink" aria-label="Take the product off">${SV(I.x,'',2.2)}</button></div>`
+    :`<button type="button" class="fp-r fp-lk" data-fp="link"><span class="th ico">${SV(I.bag)}</span><span class="ti"><b>Link a product</b><span class="s">Optional</span></span>${ic('chevr','sm')}</button>`;
+  /* who shares it: a small line above Share */
+  window.fpAsLine=(D,p)=>{const n=nicheOf(acct(D,p));let av='';
+    try{av=n?(typeof vxAv==='function'?vxAv(n):''):(window.fdMePic&&fdMePic()?`<img src="${fdMePic()}" alt="">`:'')}catch(e){}
+    const nm=n?n.name:(window.fdMeName?fdMeName():'You');
+    return `<p class="fp-as"><span class="fp-asv">${av||SV(I.user)}</span><span>Sharing as <b dir="auto">${esc(nm)}</b></span></p>`};
+  /* drawing the page again in place (no slide), keeping where it was scrolled */
+  const _fp=feedPost;feedPost=function(D){const re=D&&D._re,old=document.getElementById('fpS'),top=old?old.scrollTop:0;if(D)D._re=false;
+    const r=_fp.apply(this,arguments);
+    if(re){const el=document.getElementById('fp');if(el){el.style.transition='none';el.classList.add('in');void el.offsetWidth;el.style.transition='';const sc=el.querySelector('#fpS');if(sc)sc.scrollTop=top}}
+    try{short()}catch(e){}
+    return r};
+  /* Button on the video: on one line only its first part ("Product card", "Send a message"); the full words stay in its label */
+  function short(){const b=document.querySelector('#fp .fp-cta');if(!b)return;
+    const cut=()=>{const s=b.querySelector('.ti .s');if(s&&s.textContent.includes(' · '))s.textContent=s.textContent.split(' · ')[0]};
+    cut();if(!b._mo){b._mo=new MutationObserver(cut);b._mo.observe(b,{childList:true})}}
+  function relink(D,pid){const cap=document.getElementById('fpCap');if(cap)D.cap=cap.value;
+    if(pid){const p=prod(pid);if(!p)return;D.pid=pid;D.solo=false;
+      /* the spots marked before a product was linked now open it */
+      try{fdTags(D.res).forEach(t=>{if(!t.ref)t.ref=['product',pid]})}catch(e){}}
+    else{const p=prod(D.pid);D.as=acct(D,p);D.pid=null;D.solo=true}
+    D.cta=undefined;D._re=true;feedPost(D)}
+  /* the products, in a panel that rises inside the page */
+  function picker(D){const el=document.getElementById('fp');if(!el||el.querySelector('.fpk'))return;
+    const cur=D.solo?null:prod(D.pid),a=acct(D,cur);
+    const L=DB.products.filter(p=>ownLive(p,a)).sort((x,y)=>(y.at||0)-(x.at||0));
+    const ov=document.createElement('div');ov.className='fpk';
+    ov.innerHTML=`<div class="fpk-bg" data-fpk="x"></div><div class="fpk-p" role="dialog" aria-modal="true" aria-label="Link a product" tabindex="-1"><i class="fpk-gr" aria-hidden="true"></i>`
+      +`<div class="fpk-h"><h3>Link a product</h3><p>People who watch the video can open it and buy.</p></div>`
+      +(L.length?`<div class="fpk-l">${L.map(p=>{const on=cur&&cur.id===p.id;return `<button type="button" class="fpk-r${on?' on':''}" data-fpk="p" data-pid="${esc(p.id)}" aria-pressed="${!!on}"><span class="fpk-th">${pimg(p)}</span><span class="fpk-t"><b dir="auto">${esc(p.name)}</b><small>${money(p.price)}</small></span>${on?SV(I.check,'fpk-ck',2.4):SV(I.chevR,'fpk-cv',2)}</button>`}).join('')}</div>`
+        :`<div class="fpk-no">${SV(I.bag,'',1.5)}<b>No product to link</b><span>${DB.products.some(p=>p&&p.seller===DB.me.id)?'Your products are sold or hidden.':'Publish a product, then link it to your next video.'}</span></div>`)
+      +(cur?`<button type="button" class="fpk-rm" data-fpk="rm">Take the product off</button>`:'')+`</div>`;
+    el.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
+    try{ov.querySelector('.fpk-p').focus({preventScroll:true})}catch(e){}}
+  function pickerClose(fn){const ov=document.querySelector('#fp .fpk');if(!ov){fn&&fn();return}ov.classList.remove('on');setTimeout(()=>{ov.remove();fn&&fn()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:300)}
+  document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const D=window.FDR||(typeof FDR!=='undefined'?FDR:null);
+    const k=T.closest('#fp .fpk [data-fpk]');if(k){e.preventDefault();e.stopPropagation();if(!D)return;const a=k.dataset.fpk;
+      if(a==='x'){pickerClose();return}
+      if(a==='rm'){pickerClose(()=>relink(D,null));return}
+      if(a==='p'){const pid=k.dataset.pid;if(!D.solo&&D.pid===pid){pickerClose();return}pickerClose(()=>relink(D,pid));return}}
+    const b=T.closest('#fp [data-fp="link"],#fp [data-fp="unlink"]');if(!b||!D)return;e.preventDefault();e.stopPropagation();
+    if(b.dataset.fp==='unlink')relink(D,null);else picker(D)},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('#fp .fpk.on')){e.preventDefault();e.stopPropagation();pickerClose()}},true);
+
+  /* ================= the chat: + → Feed ================= */
+  const mineV=()=>{const a=S.as||null;return (DB.videos||[]).filter(v=>v&&v.mine&&(window.asVidOwn?asVidOwn(v):null)===a).sort((x,y)=>(y.at||0)-(x.at||0))};
+  const vById=id=>(DB.videos||[]).find(v=>v&&v.id===id)||null;
+  const coverOf=v=>{if(v.cover)return `<img src="${v.cover}" alt="">`;const r=v.ref||[];const p=r[0]==='product'?prod(r[1]):null;
+    if(p){try{return pimg(p)}catch(e){}}return v.media&&v.media.url?`<video src="${v.media.url}#t=0.1" muted playsinline preload="metadata"></video>`:''};
+  const whoOf=v=>{const r=v.ref||[];let n=null;if(r[0]==='niche')n=nicheOf(r[1]);else if(r[0]==='product'){const p=prod(r[1]);n=p&&p.niche?nicheOf(p.niche):null}
+    return n?n.name:(v.mine?(window.fdMeName?fdMeName():'You'):'')};
+  /* the caption written for the video; a product video without one shows its product's name */
+  const capOf=v=>{const t=(v.text||'').trim();if(t)return t;const r=v.ref||[],p=r[0]==='product'?prod(r[1]):null;return p?p.name:''};
+  let SEL=null;
+  window.fvsPage=function(){const A=window.cpxApi,SH=A&&A.sh();const sh=document.querySelector('#sheet .cpx-sh');if(!sh||!SH)return;SEL=null;
+    const pg=sh.querySelectorAll('.cpx-pg')[4];if(!pg)return;const L=mineV(),nm=((A.peer(SH.sid)||'').trim().split(' ')[0]);
+    pg.innerHTML=`<div class="cpx-hd"><button type="button" class="cpx-bk" data-cpxs="back" aria-label="Back">${SV(I.chevL,'',2.2)}</button><h3>Feed</h3></div>`+(L.length
+      ?`<p class="ksh-sp">Choose a video to show ${esc(nm||'them')}. They can watch it from the chat.</p><div class="fvs-g" role="group" aria-label="Your Feed videos">${L.map(v=>`<button type="button" class="fvs-t" data-fvsv="${esc(v.id)}" aria-pressed="false" aria-label="${esc(capOf(v)||'Feed video')}">${coverOf(v)}<span class="fvs-ck" aria-hidden="true">${SV(I.check,'',3)}</span></button>`).join('')}</div><button type="button" class="sof-go fvs-go" data-fvss disabled>Choose a video</button>`
+      :`<div class="ksh-em"><b>No Feed videos yet</b><span>Post a video to Feed, then you can send it here.</span><button type="button" data-cx="feed">New feed</button></div>`)};
+  function fvsSync(){const sh=document.querySelector('#sheet .cpx-sh');if(!sh)return;
+    sh.querySelectorAll('[data-fvsv]').forEach(b=>{const on=b.dataset.fvsv===SEL;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+    const g=sh.querySelector('[data-fvss]');if(g){g.disabled=!SEL;g.textContent=SEL?'Send video':'Choose a video'}}
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#sheet .cpx-sh [data-fvsv],#sheet .cpx-sh [data-fvss]');if(!t)return;e.preventDefault();e.stopPropagation();
+    const A=window.cpxApi,SH=A&&A.sh();if(!SH)return;
+    if(t.dataset.fvsv){SEL=SEL===t.dataset.fvsv?null:t.dataset.fvsv;fvsSync();return}
+    if(!SEL)return;const sid=SH.sid,id=SEL;SEL=null;closeSheet();
+    setTimeout(()=>{try{A.say(sid,{text:'Feed video',fv:{id}})}catch(err){console.error(err)}},260)},true);
+  /* the card in the conversation: the cover with a play button, the caption, who posted it; it opens the video */
+  window.fvHTML=(m,nw)=>{const v=vById(m.fv&&m.fv.id),me=m.from==='me';
+    const lab=`<span class="sof-l">${SV(I.feed,'',2)}Feed</span>`;
+    if(!v)return `<div class="prc one fvc ${me?'me':'th'}${nw||''}" role="group" aria-label="Feed video no longer on Blex">${lab}<div class="prc-im fvc-im prc-0">${SV(I.feed,'',1.6)}</div><div class="prc-t"><b>Feed video</b><small>No longer on Blex</small></div></div>`;
+    const who=whoOf(v),c0=capOf(v),cap=c0&&c0!==who?c0:'';
+    return `<div class="prc one fvc ${me?'me':'th'}${nw||''}" role="group" aria-label="Feed video${cap?': '+esc(cap):''}">${lab}`
+      +`<button type="button" class="prc-im fvc-im" data-reel="${esc(v.id)}" data-rctx="${esc(v.id)}" aria-label="Watch the video">${coverOf(v)}<span class="fvc-pl" aria-hidden="true">${SV(I.play,'',0).replace('fill="none"','fill="currentColor"')}</span></button>`
+      +`<div class="prc-t">${cap?`<b dir="auto">${esc(cap)}</b>`:''}${who?`<small>${esc(who)}</small>`:''}</div>`
+      +`<button type="button" class="prc-go" data-reel="${esc(v.id)}" data-rctx="${esc(v.id)}">Watch video</button></div>`};
+})();
+
+</script>
+<style id="v111">
+/* ===== v111 (2026-12-30): the Feed card in the chat, simpler; Messages Select like the big apps ===== */
+
+/* ---- the Feed card: the video with a small Feed mark, a little caption, who posted it, Watch video › ---- */
+html body section[data-type=chat] .mr.k-fv{max-width:78%}
+html body section[data-type=chat] .fvx{display:flex;flex-direction:column;width:204px;max-width:100%;margin:2px 0;color:var(--ink)}
+html body section[data-type=chat] .fvx-im{position:relative;display:block;width:100%;aspect-ratio:3/4;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#15171d;box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 8%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+html body section[data-type=chat] .fvx-im:active{transform:scale(.985)}
+html body section[data-type=chat] .fvx-im>:is(img,video,svg):not(.fvx-mk svg){display:block;width:100%;height:100%;object-fit:cover}
+html body section[data-type=chat] .fvx-mk{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:20px;height:20px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));pointer-events:none}
+html body section[data-type=chat] .fvx-mk svg{width:20px;height:20px}
+html body section[data-type=chat] .fvx-0{display:grid;place-items:center;background:var(--fill);color:var(--ink2);cursor:default}
+html body section[data-type=chat] .fvx-0>svg{width:30px;height:30px}
+html body section[data-type=chat] .fvx-cap{margin:9px 2px 0;font-size:14.5px;font-weight:500;line-height:19px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body section[data-type=chat] .fvx-cap.fvx-gone{font-weight:400;color:var(--ink2)}
+html body section[data-type=chat] .fvx-by{display:flex;align-items:center;gap:6px;margin:5px 2px 0;min-width:0;font-size:12.5px;line-height:16px;color:var(--ink2)}
+html body section[data-type=chat] .fvx-by>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body section[data-type=chat] .fvx-av{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+html body section[data-type=chat] .fvx-av>:is(img,span,svg){display:block;width:100%;height:100%;object-fit:cover}
+html body section[data-type=chat] .fvx-av>svg{width:11px;height:11px}
+html body section[data-type=chat] .fvx-go{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;min-width:0;min-height:0;margin:10px 0 0;padding:0 12px 0 14px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
+html body section[data-type=chat] .fvx-go svg{width:17px;height:17px;color:color-mix(in srgb,var(--ink) 45%,transparent)}
+html body section[data-type=chat] .fvx-go:active{transform:scale(.97);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+html[data-theme=dark] body section[data-type=chat] .fvx-go{background:rgba(255,255,255,.09)}
+
+/* ---- Select: the top bar becomes  (x) · Select chats / Tap a chat to select it · (o Select all) ---- */
+html body section[data-type=chats] .ms-hd .ms-bk{transition:opacity .2s ease,transform .2s var(--spring,ease),background .2s}
+html body section[data-type=chats].chs-on .ms-hd .ms-bk,html body section[data-type=chats].ch-dock.chs-on .ms-hd .ms-bk{opacity:0;pointer-events:none}
+html body section[data-type=chats] .chs-bar,html body section[data-type=chats].ch-dock .chs-bar{left:0;right:0;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 16px 0 12px;opacity:0;transition:visibility 0s linear .22s,opacity .18s ease}
+html body section[data-type=chats].chs-on .chs-bar{opacity:1;transition:opacity .24s ease .06s}
+html body section[data-type=chats] .chs-bar>button{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:0;margin:0;border:0;box-shadow:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s,opacity .15s}
+html body section[data-type=chats] .chs-bar>button:not(:disabled):active{transform:scale(.92)}
+html body section[data-type=chats] .chs-bar>button:disabled{opacity:.35;cursor:default}
+/* Cancel: an x in a soft circle, where the back arrow was */
+html body section[data-type=chats] .chs-bar .chs-cx{width:36px;height:36px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body section[data-type=chats] .chs-bar .chs-cx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* the title, and under it what to do */
+html body section[data-type=chats] .chs-bar .chs-tt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+html body section[data-type=chats] .chs-bar .chs-n{font-size:17px;font-weight:650;letter-spacing:-.2px;line-height:21px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+html body section[data-type=chats] .chs-bar .chs-h{margin-top:1px;font-size:12.5px;font-weight:400;line-height:16px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Select all: a pill that carries the same circle as the lines */
+html body section[data-type=chats] .chs-bar .chs-all{gap:7px;height:34px;padding:0 14px 0 9px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:14px;font-weight:600;letter-spacing:-.1px;line-height:1;white-space:nowrap}
+html[data-theme=dark] body section[data-type=chats] .chs-bar :is(.chs-cx,.chs-all){background:color-mix(in srgb,var(--ink) 12%,transparent)}
+html body section[data-type=chats] .chs-bar .chs-ai{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s ease,box-shadow .2s ease}
+html body section[data-type=chats] .chs-bar .chs-ai svg{width:14px;height:14px;fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:17;stroke-dashoffset:17;transition:stroke-dashoffset .26s cubic-bezier(.4,0,.2,1)}
+html body section[data-type=chats] .chs-bar .chs-all.on .chs-ai{background:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+html body section[data-type=chats] .chs-bar .chs-all.on .chs-ai svg{stroke-dashoffset:0;transition-delay:.05s}
+/* the search, the tabs, Offers and Archived lines fold away (the height is set by the script) */
+html body section[data-type=chats] .chs-fold,html body section[data-type=chats].chs-on :is(.ms-qw,.cst-row,.ms-ofw,.chs-arw).chs-fold{overflow:hidden!important;opacity:0;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;pointer-events:none}
+
+/* ---- Select: Delete · Status · Archive in a bar at the bottom ---- */
+html body section[data-type=chats] .chs-tb{position:absolute;left:16px;right:16px;bottom:calc(var(--bot,0px) + 14px);z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:64px;padding:0 6px;border-radius:22px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 2px 8px rgba(0,0,0,.04),0 18px 40px -14px rgba(0,0,0,.28);opacity:0;transform:translateY(calc(100% + 28px));visibility:hidden;transition:transform .42s cubic-bezier(.32,.72,0,1),opacity .2s ease,visibility 0s linear .42s}
+html[data-theme=dark] body section[data-type=chats] .chs-tb{background:#1E2125;box-shadow:0 0 0 .5px rgba(255,255,255,.09),0 18px 40px -14px rgba(0,0,0,.7)}
+html body section[data-type=chats].chs-on .chs-tb{opacity:1;transform:none;visibility:visible;transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .2s ease}
+html body section[data-type=chats] .chs-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:16px;background:none;box-shadow:none;color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.1px;line-height:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}
+html body section[data-type=chats] .chs-t svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+html body section[data-type=chats] .chs-t.chs-del{color:var(--bad,#D92D3A)}
+html body section[data-type=chats] .chs-t:disabled{opacity:.3;cursor:default}
+html body section[data-type=chats] .chs-t:not(:disabled):active{transform:scale(.93)}
+/* room under the last line for the bar */
+html body section[data-type=chats].chs-on #chRows{padding-bottom:96px}
+/* inside a niche, the app's bottom bar steps aside while selecting */
+html.chs-selon body #bar{opacity:0!important;visibility:hidden;pointer-events:none!important;transition:opacity .2s ease,visibility 0s linear .2s}
+
+/* ---- swipe a conversation to the left: Delete (red) grows under the finger; resting open: Archive (grey) · Delete (red) ---- */
+html body section[data-type=chats] #chRows .ms-r[data-open^="chat:"]{touch-action:pan-y}
+/* the select circles wait just inside the screen (they stood 2px outside: the page took it for a sideways scroll and the swipe back stopped) */
+html body section[data-type=chats] .ms-r .chs-c{transform:translateX(14px) scale(.7)}
+html body section[data-type=chats] #chRows .ms-r.chw-on{z-index:1;overflow:visible}
+html body section[data-type=chats] .ms-r>.chw{position:absolute;top:0;bottom:0;left:100%;width:0;pointer-events:none}
+html body section[data-type=chats] .ms-r>.chw>.chw-b{position:absolute;top:4px;bottom:4px;right:0;width:0;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;border-radius:16px;color:#fff;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body section[data-type=chats] .ms-r>.chw>.chw-dl{background:#D92D3A}
+html body section[data-type=chats] .ms-r>.chw>.chw-ar{background:#8E8E93}
+html[data-theme=dark] body section[data-type=chats] .ms-r>.chw>.chw-dl{background:#E5484D}
+html[data-theme=dark] body section[data-type=chats] .ms-r>.chw>.chw-ar{background:#636366}
+html body section[data-type=chats] .ms-r>.chw .chw-in{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:74px;max-width:100%;height:100%;transition:opacity .15s ease}
+html body section[data-type=chats] .ms-r>.chw .chw-in svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:var(--k,1);transform:scale(calc(.55 + .45 * var(--k,1)))}
+html body section[data-type=chats] .ms-r>.chw .chw-in em{font-style:normal;font-size:12px;font-weight:600;line-height:14px;letter-spacing:.1px;white-space:nowrap;opacity:var(--l,1)}
+html body section[data-type=chats] .ms-r>.chw .chw-b:active .chw-in{opacity:.72}
+html body section[data-type=chats] .ms-r>.chw.chw-arm .chw-dl svg{animation:chwPop .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes chwPop{45%{transform:scale(1.2)}}
+html body section[data-type=chats] .ms-r>.chw.chw-go .chw-in{opacity:0}
+
+@media (prefers-reduced-motion:reduce){html body section[data-type=chats] :is(.chs-tb,.chs-bar){transition:none}html body section[data-type=chats] .ms-r>.chw.chw-arm .chw-dl svg{animation:none}}
+
+</style>
+<script id="v111-js">
+/* ===== v111: the Feed card in the chat — only the video (a small Feed mark at its corner, no frame, no play button),
+   a little caption, who posted it, then "Watch video ›" ===== */
+(function(){
+  const SV=(d,c,sw)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const FEED='<rect x="4.5" y="2.5" width="15" height="19" rx="4.5"/><path d="M10.3 9v6l4.7-3z"/>',CHEV='<path d="m9 18 6-6-6-6"/>',USER='<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>';
+  const prod=id=>DB.products.find(p=>p.id===id);
+  const nicheOf=id=>id?DB.niches.find(n=>n.id===id)||null:null;
+  const vById=id=>(DB.videos||[]).find(v=>v&&v.id===id)||null;
+  const coverOf=v=>{if(v.cover)return `<img src="${v.cover}" alt="">`;const r=v.ref||[],p=r[0]==='product'?prod(r[1]):null;
+    if(p){try{return pimg(p)}catch(e){}}return v.media&&v.media.url?`<video src="${v.media.url}#t=0.1" muted playsinline preload="metadata"></video>`:''};
+  /* who posted it: the niche (of the video or of its product), else you */
+  function whoOf(v){const r=v.ref||[];let n=null;if(r[0]==='niche')n=nicheOf(r[1]);else if(r[0]==='product'){const p=prod(r[1]);n=p&&p.niche?nicheOf(p.niche):null}
+    let av='';try{av=n?(typeof vxAv==='function'?vxAv(n):''):(v.mine&&window.fdMePic&&fdMePic()?`<img src="${fdMePic()}" alt="">`:'')}catch(e){}
+    return {name:n?n.name:(v.mine?(window.fdMeName?fdMeName():'You'):''),av}}
+  const capOf=v=>{const t=(v.text||'').trim();if(t)return t;const r=v.ref||[],p=r[0]==='product'?prod(r[1]):null;return p?p.name:''};
+  window.fvHTML=(m,nw)=>{const v=vById(m.fv&&m.fv.id),me=m.from==='me',side=me?'me':'th';
+    if(!v)return `<div class="fvx ${side}${nw||''}" role="group" aria-label="Feed video no longer on Blex"><span class="fvx-im fvx-0">${SV(FEED,'',1.6)}</span><p class="fvx-cap fvx-gone">This video is no longer on Blex</p></div>`;
+    const w=whoOf(v),c0=capOf(v),cap=c0&&c0!==w.name?c0:'',lab=`Feed video${cap?': '+esc(cap):''}${w.name?', by '+esc(w.name):''}`;
+    return `<div class="fvx ${side}${nw||''}" role="group" aria-label="${lab}">`
+      +`<button type="button" class="fvx-im" data-reel="${esc(v.id)}" data-rctx="${esc(v.id)}" aria-label="Watch the video">${coverOf(v)}<span class="fvx-mk" aria-hidden="true">${SV(FEED,'',2)}</span></button>`
+      +(cap?`<p class="fvx-cap" dir="auto">${esc(cap)}</p>`:'')
+      +(w.name?`<span class="fvx-by"><span class="fvx-av" aria-hidden="true">${w.av||SV(USER)}</span><span dir="auto">${esc(w.name)}</span></span>`:'')
+      +`<button type="button" class="fvx-go" data-reel="${esc(v.id)}" data-rctx="${esc(v.id)}"><span>Watch video</span>${SV(CHEV,'',2.2)}</button></div>`};
+})();
+
+</script>
+<style id="v112">
+/* ===== v112 (2026-12-30): the status icons in two looks. A small swap button (two arrows, light grey) beside "Filter by status"
+   switches the coloured dashed bubbles (v97) to black icons in plain circles — only Confirmed green and Rejected red; the choice is kept
+   and shows everywhere a status shows (the window, the tabs, the photo in the list, the top of the chat). ===== */
+/* ---- the black icons: same three weights as v97 ---- */
+html.cst-mono .cst-wait{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M12 6.5V12l3.5 2'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M12 6.5V12l3.5 2'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M12 6.5V12l3.5 2'/%3E%3C/svg%3E")}html.cst-mono .cst-conf{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m8.5 12.2 2.4 2.4 4.6-4.8'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m8.5 12.2 2.4 2.4 4.6-4.8'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m8.5 12.2 2.4 2.4 4.6-4.8'/%3E%3C/svg%3E")}html.cst-mono .cst-unconf{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E")}html.cst-mono .cst-rej{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E")}html.cst-mono .cst-lost{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m8.5 8.5 7 7'/%3E%3Cpath d='M15.5 10v5.5H10'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m8.5 8.5 7 7'/%3E%3Cpath d='M15.5 10v5.5H10'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m8.5 8.5 7 7'/%3E%3Cpath d='M15.5 10v5.5H10'/%3E%3C/svg%3E")}html.cst-mono .cst-noint{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M8.5 15h7'/%3E%3Cpath d='M9 9.5h.01'/%3E%3Cpath d='M15 9.5h.01'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M8.5 15h7'/%3E%3Cpath d='M9 9.5h.01'/%3E%3Cpath d='M15 9.5h.01'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='M8.5 15h7'/%3E%3Cpath d='M9 9.5h.01'/%3E%3Cpath d='M15 9.5h.01'/%3E%3C/svg%3E")}html.cst-mono .cst-none{--ci:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m4.93 4.93 14.14 14.14'/%3E%3C/svg%3E");--cib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m4.93 4.93 14.14 14.14'/%3E%3C/svg%3E");--cil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z'/%3E%3Cpath d='m4.93 4.93 14.14 14.14'/%3E%3C/svg%3E")}
+html.cst-mono :is(.cst-wait,.cst-unconf,.cst-lost,.cst-noint){--c:var(--ink,#0E1016)}html.cst-mono .cst-conf{--c:var(--ok,#1E9E5A)}html.cst-mono .cst-rej{--c:#D92D3A}html.cst-mono .cst-none{--c:color-mix(in srgb,var(--ink) 34%,transparent)}
+html[data-theme=dark].cst-mono :is(.cst-wait,.cst-unconf,.cst-lost,.cst-noint){--c:var(--ink,#F2F2F2)}html[data-theme=dark].cst-mono .cst-conf{--c:var(--ok,#3CC47C)}html[data-theme=dark].cst-mono .cst-rej{--c:#F0565C}
+/* ---- the swap button: on the right of "Filter by status" ---- */
+.cst-pop .cst-h.cst-hx{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:6px}
+.cst-pop .cst-h.cst-hx>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cst-pop .cst-sw{position:relative;flex:none;display:grid;place-items:center;width:28px;height:28px;min-width:0;min-height:0;margin:-6px 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:color-mix(in srgb,var(--ink) 34%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s ease,color .2s ease}
+.cst-pop .cst-sw::before{content:"";position:absolute;inset:-6px}
+.cst-pop .cst-sw svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r,0deg));transition:transform .55s cubic-bezier(.3,1.25,.5,1)}
+.cst-pop .cst-sw:active{background:color-mix(in srgb,var(--ink) 7%,transparent);color:color-mix(in srgb,var(--ink) 52%,transparent)}
+.cst-pop .cst-sw:focus-visible{outline:2px solid color-mix(in srgb,var(--ink) 40%,transparent);outline-offset:1px}
+html[data-theme=dark] .cst-pop .cst-sw{color:color-mix(in srgb,var(--ink) 40%,transparent)}
+/* ---- the icons change with a small turn, one after the other ---- */
+.cst-pop.cst-swp .cst-dt{animation:cstSwp .44s cubic-bezier(.3,1.3,.5,1) calc(var(--i,0) * 30ms) both}
+@keyframes cstSwp{0%{opacity:0;transform:scale(.5) rotate(-70deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cst-pop .cst-sw svg{transition:none}.cst-pop.cst-swp .cst-dt{animation:none}}
+
+</style>
+<script id="v112-js">
+/* ===== v112: the swap button beside "Filter by status" — coloured icons ⇄ black icons (Confirmed green, Rejected red), kept ===== */
+(function(){
+  const K='blex.cstic',H=document.documentElement;
+  let on=false;try{on=localStorage.getItem(K)==='mono'}catch(e){}
+  H.classList.toggle('cst-mono',on);
+  const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+  const lab=m=>m?'Show coloured icons':'Show black icons';
+  window.cstSwapBtn=()=>{const m=H.classList.contains('cst-mono');return `<button type="button" class="cst-sw" data-cstsw aria-pressed="${m}" aria-label="${lab(m)}" title="${lab(m)}">${ICO}</button>`};
+  /* window, capture: before the window's own taps (which would close it) */
+  window.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.cst-pop [data-cstsw]');if(!b)return;e.preventDefault();e.stopPropagation();
+    const m=!H.classList.contains('cst-mono');H.classList.toggle('cst-mono',m);try{localStorage.setItem(K,m?'mono':'')}catch(_){}
+    b.setAttribute('aria-pressed',String(m));b.setAttribute('aria-label',lab(m));b.title=lab(m);
+    const r=(parseFloat(b.style.getPropertyValue('--r'))||0)+180;b.style.setProperty('--r',r+'deg');
+    const pop=b.closest('.cst-pop');if(pop&&!matchMedia('(prefers-reduced-motion:reduce)').matches){pop.classList.remove('cst-swp');void pop.offsetWidth;pop.classList.add('cst-swp');clearTimeout(pop._csw);pop._csw=setTimeout(()=>pop.classList.remove('cst-swp'),720)}
+    try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(6)}catch(_){}},true);
+})();
+
 </script>
 </body>
 
